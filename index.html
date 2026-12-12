@@ -686,6 +686,68 @@ details.how summary{min-height:44px;display:flex;align-items:center;font-weight:
 details.how p{font-size:13px;line-height:1.35}
 .confetti{z-index:54!important}
 
+
+/* ================= v8: compact above-the-fold service floor ================= */
+.hdr{padding:calc(6px + env(safe-area-inset-top)) 10px 6px!important}
+.hrow{gap:6px}.stats{margin-top:2px!important;gap:6px}
+.stats .chip{padding:5px 8px}.lvl{padding:5px 8px}
+.rname{min-width:0;flex:1 1 auto}
+#hday{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.2;font-size:12px;padding:3px 8px;white-space:nowrap;flex:0 0 auto}
+#hday i{display:none}
+.clockbar{margin:0 2px 8px!important}
+.goalchip{margin:0 2px 8px!important}
+.room{padding:8px!important}
+.ticker{display:flex;align-items:center;gap:6px;height:40px;padding:0 8px;margin:0 2px 8px;background:#fffdf7;box-shadow:var(--bd2);overflow:hidden}
+.ticker .dic{font-size:20px;flex:0 0 auto;line-height:1}
+.ticker #queue{display:flex;gap:4px;align-items:center;flex:0 0 auto}
+.ticker .qc{font-size:20px}
+.ticker .tkx{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker .tkx.bad b{color:var(--red)}.ticker .tkx.good b{color:var(--dgrn)}
+.strip{margin:0 2px 8px!important;padding:4px 6px 5px!important}
+.strip .xrow{display:flex;flex-wrap:nowrap;overflow:hidden;gap:4px;margin:0 0 4px;align-items:center;height:30px}
+.strip .xlab{font-size:14px;margin:0;letter-spacing:0;flex:0 0 auto}
+.strip .st{height:30px;width:auto!important;min-width:0!important;padding:2px 6px!important;flex-direction:row!important;align-items:center;gap:3px;flex:0 1 auto;font-size:16px;overflow:hidden}
+.strip .st .r{gap:2px}.strip .st .sk{font-size:13px}
+.strip .st .nm{font-size:12px;margin:0!important;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .st .pb{left:4px;right:4px;bottom:1px;height:3px}
+.strip .combo{margin-left:auto;font-weight:800;color:#ffd27a;font-size:13px;font-family:var(--N);white-space:nowrap}
+.strip .combo.bump{animation:cbump .35s steps(4)}
+@keyframes cbump{0%{transform:scale(1.7)}100%{transform:scale(1)}}
+.pass{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;height:52px;min-height:0;padding:3px 4px;margin:0;align-items:center}
+.pi{flex:0 0 auto;width:54px;min-width:54px;height:44px;min-height:44px;padding:1px 2px 7px;animation:pop .2s steps(2)}
+.pi .pe{font-size:19px;line-height:1}
+.pi small{font-size:12px;line-height:1.1}
+.pi .hb{left:3px;right:3px;bottom:2px;height:4px}
+.pi.urgent{animation:urg .5s steps(2) infinite;box-shadow:0 0 0 3px #ff6a00}
+.pi.cold{opacity:.8;box-shadow:0 0 0 2px #7a9cc7}
+@keyframes urg{0%{background:#fff3df}100%{background:#ffc98a}}
+.pempty{font-size:12px;color:#a99fb5;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.area,.a-diner{padding-top:34px!important}
+.area{margin-bottom:10px!important}
+.tables{row-gap:26px!important}
+.tbl .rush{top:-9px;background:var(--org);color:#fff8ec;font-size:12px;font-weight:800;font-family:var(--N);padding:1px 6px;z-index:3;white-space:nowrap;box-shadow:0 0 0 2px var(--ink)}
+.tbl .rush.tap{animation:pulse .5s steps(2) infinite;background:var(--red)}
+.tbl .rush.done{background:var(--grn)}.tbl .rush.gone{background:var(--gry);color:var(--dgry);box-shadow:none}
+.fl.cmb{font-size:18px;font-family:var(--N);font-weight:900;animation:floatup 1.2s steps(6) forwards,pop .25s steps(3)}
+.fl.cmb.c3{font-size:21px;color:#d64545!important}.fl.cmb.c4{font-size:24px;color:#8e3ccf!important}
+.banner.walk{width:calc(100% - 4px);text-align:left;font-family:var(--B);background:#fde7c8;box-shadow:var(--bd2),inset 5px 0 0 0 var(--org)}
+#coach{height:44px;padding:0 6px 0 12px!important;white-space:nowrap}
+#coach .ctext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#coach .sbtn{height:44px;font-size:12px}
+.nw{white-space:nowrap}
+/* type: 12px+ on controls, consistent rounded font on buttons */
+.btn,.sbtn,.seg button,.heatsel button,.segb{font-family:var(--N);font-weight:800;letter-spacing:.2px}
+.btn{font-size:15px;text-transform:none;line-height:1.3}
+.sbtn,.btnrow .sbtn,.sbtn.wide,.seg button,.heatsel button small,.lbl,.ccard b,.ghd,.bhd,.dd h4,.press .hd,.slot small,.ach small,.evcur,.eqi small,.fr small,.alab,.klab,.tbl .nm,.st .nm,.slot .pp,.eqcard .pp{font-size:12px}
+.sbtn{padding-left:10px;padding-right:10px}
+.buys{flex-direction:row!important;gap:6px!important}
+.buys .sbtn{min-width:52px;min-height:44px;margin:0;font-size:13px;text-align:center}
+
+.room.dense .say,.room.compact .say{font-size:11px}
+
+.rname{font-size:12px}.de .info,.mcard small,.toggle small{font-size:12px!important}
+.banner.walk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;min-height:44px}
+
 </style>
 </head>
 <body>
@@ -1308,7 +1370,7 @@ const staples = d => 0.2 * d.cost * wasteMult();
 const monthOf = day => Math.floor((cday(day) - 1) / 7) % 12;
 const dayOfMonth = day => (cday(day) - 1) % 7 + 1;
 const weekOf = day => Math.floor((cday(day) - 1) / 7) % 12 + 1;
-const dateStr = day => `Wk ${weekOf(day)}/12 · Day ${dayOfMonth(day)} · ${seasonOf(day).n}`;
+const dateStr = day => `Wk ${weekOf(day)}/12 · Day ${day || S.day} · ${seasonOf(day).n}`;
 const seasonOf = day => SEASONS[MONTH_SEASON[monthOf(day)]];
 const dayOfSeason = dayOfMonth;
 const dayKind = day => dayOfMonth(day) === 7 ? 'fest' : dayOfMonth(day) === 6 ? 'weekend' : '';
@@ -1509,7 +1571,7 @@ function startDay() {
   const chefs = onDuty('chef');
   const storyCritic = S.story && S.story.criticDay === S.day;
   const criticToday = storyCritic || (S.day >= 5 && S.day - (S.lastCritic || 0) >= 4 && Math.random() < 0.13);
-  sim = {running:true, t:0, m0, queue:[], tables:new Array(tableArea.length).fill(null), dirty:new Array(tableArea.length).fill(0), dirtyAt:new Array(tableArea.length).fill(0), busyBus:new Array(tableArea.length).fill(0), pass:[], hot:0, chat:[], chatN:0, tableArea, tasks:[], kq:[],
+  sim = {running:true, t:0, rt:0, m0, queue:[], tables:new Array(tableArea.length).fill(null), dirty:new Array(tableArea.length).fill(0), dirtyAt:new Array(tableArea.length).fill(0), busyBus:new Array(tableArea.length).fill(0), pass:[], hot:0, chat:[], chatN:0, tableArea, tasks:[], kq:[],
     chefs:chefs.map(s => ({s, c:null, left:0, tot:1})), waiters:onDuty('waiter').map(s => ({s, task:null, busy:0})), evAt:25 + Math.random() * 40, evDone:false,
     T:{served:0, lost:0, turned:0, sales:0, drinks:0, tips:0, food:0, ratingSum:0, xp:0, critic:null, events:[], newRegs:[], drinkCount:{}, dish:{}, specials:0, waste:0, bestStreak:0, goals:0, oosLost:0},
     lastSpawn:0, nid:1, ended:false, buzz:1, nextQuip:4, doorSay:'', coins:{}, streak:0, oos:{},
@@ -1617,7 +1679,7 @@ function custLeaveAngry(c) {
 }
 function step(dt) {
   const T = sim.T;
-  sim.t += dt;
+  sim.t += dt; sim.rt = (sim.rt || 0) + dt / (speed || 1);
   // arrivals
   if (sim.t < DAY) {
     const rate = custPerDay() * sim.buzz / DAY;
@@ -1644,9 +1706,9 @@ function step(dt) {
     let qi = 0;
     if (sim.tableArea[i] === 'vip') { const v = sim.queue.findIndex(c => c.arch === 'celeb' || c.arch === 'critic'); if (v > 0) qi = v; }
     const c = sim.queue.splice(qi, 1)[0];
-    c.state = 'seated'; c.table = i; c.wait = 0; if (c.rush) c.rushBy = sim.t + 34; sim.tables[i] = c; sim.tasks.push({type:'order', c});
+    c.state = 'seated'; c.table = i; c.wait = 0; if (c.rush) { c.rushBy = (sim.rt || 0) + 34; c.rushTapBy = (sim.rt || 0) + 15; } sim.tables[i] = c; sim.tasks.push({type:'order', c});
   }
-  for (let i = 0; i < sim.dirty.length; i++) if (sim.dirty[i] > 0) sim.dirty[i] -= dt;
+  for (let i = 0; i < sim.dirty.length; i++) if (sim.dirty[i] > 0) sim.dirty[i] -= dt / (speed || 1);
   // seated patience
   const decorPat = 40 * (1 + 0.1 * S.up.decor) * bm('pat');
   for (const c of sim.tables) {
@@ -1703,14 +1765,14 @@ function step(dt) {
           T.events.push(`🔥 ${k.s.name} burnt a ${d.name}`);
         } else {
           k.c = null;
-          if (!c.gone) { c.state = 'ready'; c.quality = chefQual(k.s) + catQual(d.cat) + 0.05 * mastery(d.id) - (c.stale ? (c.special === 'clear' ? 0.12 : 0.3) : 0) - (c.cheapStock ? 0.08 : 0) + (c.special === 'chef' && TRAITS[k.s.trait].creative ? 0.1 : 0); c.chef = k.s.name; c.readyAt = sim.t; sim.pass.push(c); }
+          if (!c.gone) { c.state = 'ready'; c.quality = chefQual(k.s) + catQual(d.cat) + 0.05 * mastery(d.id) - (c.stale ? (c.special === 'clear' ? 0.12 : 0.3) : 0) - (c.cheapStock ? 0.08 : 0) + (c.special === 'chef' && TRAITS[k.s.trait].creative ? 0.1 : 0); c.chef = k.s.name; c.readyAt = sim.rt || 0; sim.pass.push(c); }
         }
       }
     }
     if (!k.c) {
       while (sim.kq.length && sim.kq[0].gone) sim.kq.shift();
       if (sim.kq.length) {
-        let ri = sim.kq.findIndex(x => x.rush && !x.gone); if (ri < 0) ri = 0;
+        let ri = sim.kq.findIndex(x => x.rush && x.expedite && !x.gone); if (ri < 0) ri = 0;
         const c = sim.kq.splice(ri, 1)[0], d = DISH[c.dish];
         k.c = c; c.state = 'cooking';
         k.tot = k.left = d.prep * (c.portions > 1 ? 1.4 : 1) * (reqMet(d) ? 1 : 1.5) * (1 - 0.05 * mastery(d.id)) / catSpeed(d.cat) / staffSpeed(k.s);
@@ -1736,7 +1798,7 @@ function step(dt) {
     else if (c.state === 'eating') { c.t -= dt; if (c.t <= 0) pay(c); }
     else if (c.state === 'paid' || c.state === 'angry') {
       c.t -= dt;
-      if (c.t <= 0) { sim.tables[c.table] = null; sim.dirty[c.table] = 16 / (1 + 0.6 * eqLvl('dishwasher')); sim.dirtyAt[c.table] = sim.t; sim.busyBus[c.table] = 0; c.gone = true; c.state = 'done'; }
+      if (c.t <= 0) { sim.tables[c.table] = null; sim.dirty[c.table] = 16 / (1 + 0.6 * eqLvl('dishwasher')); sim.dirtyAt[c.table] = sim.rt || 0; sim.busyBus[c.table] = 0; c.gone = true; c.state = 'done'; }
     }
   }
   if (sim.t >= DAY && (!sim.tables.some(c => c) || sim.t > DAY + 30) && !sim.ended) endDay();
@@ -1770,9 +1832,9 @@ function pay(c) {
   let bill = c.price * c.portions; if (area === 'vip') bill *= 1.25;
   let tipRate = rating >= 4.5 ? 0.18 : rating >= 4 ? 0.1 : rating >= 3.6 ? 0.05 : 0;
   let tip = bill * tipRate * bm('tips') * A.tip * (wt.tip || 1) * (1 + 0.1 * ((c.waiter ? c.waiter.skill : 1) - 1));
-  tip *= (1 + 0.5 * (c.hot || 0) * (c.byYou ? 1 : 0.4)) * (c.rushMade ? 1.5 : 1);
+  tip *= (1 + 0.5 * (c.hot || 0) * (c.byYou ? 1 : 0.4)) * (c.rushMade ? 1.5 : 1) * (1 + 0.15 * Math.max(0, (c.combo || 0) - 1));
   tip = Math.round(tip * 2) / 2;
-  if (c.rush) setTimeout(() => floatAt(tableEl(c.table), c.rushMade ? '⚡ Rush made! Big tip' : '⚡ Too slow for the rush', c.rushMade ? '#e8892b' : '#d64545'), 500);
+  if (c.rush) setTimeout(() => floatAt(tableEl(c.table), c.rushMade ? '⚡ Burst bonus! Big tip' : c.expedite ? '⚡ Too slow for the rush' : '⚡ Rush ignored', c.rushMade ? '#e8892b' : '#d64545'), 500);
   const dr = pickDrink(c); let drink = 0;
   if (dr) { const n = dr.n === 'cocktail' ? 1 : c.portions; drink = dr.p * n; T.drinks += drink; T.food += dr.c * n; S.money -= dr.c * n; T.drinkCount[dr.e] = (T.drinkCount[dr.e] || 0) + n; }
   S.money += bill + tip + drink; T.sales += bill; T.tips += tip; T.served++; T.ratingSum += rating;
@@ -1920,6 +1982,7 @@ function endDay() {
     ${mk ? row('🔧 Upkeep <span class="muted">marketing, equipment, projects</span>', '-' + fmt(mk), 'neg') : ''}${it ? row('🏦 Loan interest', '-' + fmt(it), 'neg') : ''}${dv ? row('👨🏽‍🦳 Repaying Uncle Dev', '-' + fmt(dv), 'neg') : ''}${tax ? row('🏛️ Business tax <span class="muted">25% over $500 · 45% over $1.5k</span>', '-' + fmt(tax), 'neg') : ''}${share ? row('🤝 Uncle Dev\'s 10% share', '-' + fmt(share), 'neg') : ''}
     ${devDef ? row('👨🏽‍🦳 Uncle Dev <span class="muted">pay me when you are back in the black</span>', 'deferred') : ''}<div class="kv" style="font-size:18px"><span><b>Operating profit</b></span><b class="${profit >= 0 ? 'pos' : 'neg'}">${fmt(profit)}</b></div>${cashRows(profit, row)}
     ${row('✨ XP earned', '+' + T.xp)}${row('⭐ Reputation', S.rep.toFixed(2) + ' / 5')}${T.specials ? row('⭐ Specials sold', T.specials) : ''}${T.bestStreak >= 3 ? row('🔥 Best 4★+ streak', '×' + T.bestStreak) : ''}${T.goals ? row('🎯 Daily goals completed', T.goals) : ''}${row('🥫 Pantry stock left', fmt(pantryValue()))}`;
+  if (!badWord) html += walkTipCard(T);
   if (badWord) html += `<div class="card danger">🗣️ <b>${T.lost} guests walked out.</b> People are talking: −12% guests for 3 days. Hire staff, add equipment or trim the menu to speed up service.</div>`;
   if (newCombos.length) html += newCombos.map(c => `<div class="card combo">🔗 <b>Combo discovered: ${c[3]} ${esc(c[2])}</b><div class="muted">${DISH[c[0]].emoji} ${esc(DISH[c[0]].name)} + ${DISH[c[1]].emoji} ${esc(DISH[c[1]].name)}: both now earn better ratings & more orders while on the menu together.</div></div>`).join('');
   const evc = {}; T.events.forEach(e => evc[e] = (evc[e] || 0) + 1);
@@ -2568,7 +2631,7 @@ function showEnding(id, again) {
   showModal(`<div class="ending ${E0.fail ? 'fail' : ''}"><div class="evtag">${E0.fail ? 'GAME OVER' : 'THE END · YEAR ' + (Math.floor((days - 1) / YEAR_DAYS) + 1)}</div>
     <div class="big">${E0.e}</div><h2>${esc(E0.t)}</h2><p class="muted" style="text-align:center;margin:-2px 0 10px">${esc(E0.sub)}</p>
     <div class="epi">${epilogue(id).map(l => `<p>${esc(l)}</p>`).join('')}</div>
-    ${E0.fail || id === 'sold' ? '' : `<div class="card"><h3>🍴 Golden Fork score: ${sc.total} / ${awardThreshold()} needed</h3>${sc.rows.map(r => `<div class="kv"><span>${r[0]}</span><b>${r[1]} / ${r[2]}</b></div>`).join('')}</div>`}
+    ${E0.fail || id === 'sold' ? '' : `<div class="card"><h3>🍴 Golden Fork score: <span class="nw">${sc.total} / ${awardThreshold()}</span> needed</h3>${sc.rows.map(r => `<div class="kv"><span>${r[0]}</span><b>${r[1]} / ${r[2]}</b></div>`).join('')}</div>`}
     <div class="card"><h3>📊 Your run</h3>
       <div class="kv"><span>Days open</span><b>${days}</b></div><div class="kv"><span>Guests served</span><b>${st.served.toLocaleString()}</b></div>
       <div class="kv"><span>Walk-outs</span><b>${st.lost.toLocaleString()}</b></div><div class="kv"><span>Lifetime revenue</span><b>${fmt(st.revenue)}</b></div>
@@ -2843,7 +2906,7 @@ let lastMoney = null;
 function renderHeader() {
   if (!document.getElementById('hname')) return;
   setT(document.getElementById('hname'), `${S.cuisines.map(x => CUISINES[x].flag).join('')} ${S.name}`);
-  setT(document.getElementById('hday'), `${seasonOf().e} ${S.freePlay || S.ending ? 'Day ' + S.day : 'Wk ' + weekOf() + '/12 · Day ' + dayOfMonth()}${S.ng ? ' · NG+' + S.ng : ''}`);
+  setDayChip();
   setT(document.getElementById('hmute'), MUTE ? '🔇' : '🔊');
   const m = document.getElementById('hmoney');
   setT(m, '💰 ' + fmt(S.money));
@@ -2928,7 +2991,7 @@ function renderFloor(force) {
   // banners
   const bn = document.getElementById('banners');
   const oosNow = S.menu.filter(m => !canCook(DISH[m.id]));
-  const bk = (running ? [sim.criticAt > 0 && !sim.T.critic, sim.buzz > 1.2].join() : 'c' + S.day) + (S.money < 0 ? 'd' + Math.round(S.money) + S.redDays : '') + S.buffs.map(b => b.id + b.days).join() + S.specials.map(s => s.id + s.kind).join() + '|' + oosNow.map(m => m.id).join() + '|' + Math.round(100 * rouxMul()) + (S.newDish || []).join();
+  const bk = (running ? [sim.criticAt > 0 && !sim.T.critic, sim.buzz > 1.2].join() : 'c' + S.day) + (S.money < 0 ? 'd' + Math.round(S.money) + S.redDays : '') + S.buffs.map(b => b.id + b.days).join() + S.specials.map(s => s.id + s.kind).join() + '|' + oosNow.map(m => m.id).join() + '|' + Math.round(100 * rouxMul()) + (S.newDish || []).join() + (running && sim.T.lost >= 1 ? '|w' + sim.T.lost + '/' + sim.T.served : '');
   if (bn.dataset.k !== bk || force) {
     bn.dataset.k = bk;
     let h = '';
@@ -2949,12 +3012,12 @@ function renderFloor(force) {
   const qk = running ? sim.queue.map(c => c.id).join(',') : 'x';
   if (q.dataset.k !== qk || force) {
     q.dataset.k = qk;
-    q.innerHTML = running && sim.queue.length ? sim.queue.slice(0, 4).map(c => `<span class="qc" id="q${c.id}">${c.emoji}<i class="pt"></i></span>`).join('') + (sim.queue.length > 4 ? `<b style="align-self:center">+${sim.queue.length - 4}</b>` : '') : '';
+    q.innerHTML = running && sim.queue.length ? sim.queue.slice(0, 3).map(c => `<span class="qc" id="q${c.id}">${c.emoji}<i class="pt"></i></span>`).join('') + (sim.queue.length > 3 ? `<b style="align-self:center">+${sim.queue.length - 3}</b>` : '') : '';
   }
   const ds = document.getElementById('doorsay');
   const dtext = running ? (sim.doorSay || (t >= DAY ? 'Doors closed' : 'Waiting for guests…')) : 'Closed – open to let guests in';
   setT(ds, dtext);
-  if (running) sim.queue.slice(0, 4).forEach(c => { const e = document.querySelector(`#q${c.id} .pt`); if (e) { const p = c.pat / c.pat0; e.style.right = (3 + (1 - p) * 20) + 'px'; e.style.background = p > .5 ? '#4caf6a' : p > .25 ? '#f2c14e' : '#d64545'; } });
+  if (running) sim.queue.slice(0, 3).forEach(c => { const e = document.querySelector(`#q${c.id} .pt`); if (e) { const p = c.pat / c.pat0; e.style.right = (3 + (1 - p) * 20) + 'px'; e.style.background = p > .5 ? '#4caf6a' : p > .25 ? '#f2c14e' : '#d64545'; } });
   // tables
   const decorPat = 40 * (1 + 0.1 * S.up.decor) * bm('pat') * ngPat();
   const n = running ? sim.tables.length : tablesCount();
@@ -2965,7 +3028,7 @@ function renderFloor(force) {
     const dirty = running && !c && sim.dirty[i] > 0;
     const sayOn = c && c.say && tn < c.sayUntil;
     const tapme = c && !c.checked && ['seated','ordered','cooking'].includes(c.state) && c.wait > decorPat * ARCH[c.arch].pat * 0.18;
-    const k = c ? c.id + c.state + (sayOn ? 's' + c.sayN : '') + (tapme ? 't' : '') : dirty ? 'd' : 'e';
+    const k = c ? c.id + c.state + (sayOn ? 's' + c.sayN : '') + (tapme ? 't' : '') + rushState(c) : dirty ? 'd' : 'e';
     if (el.dataset.k !== k || force) {
       el.dataset.k = k;
       el.classList.toggle('leaving', !!c && (c.state === 'paid' || c.state === 'angry'));
@@ -2977,7 +3040,7 @@ function renderFloor(force) {
         const bub = c.state === 'eating' ? '😋' : BUB[c.state] || '';
         const plate = c.state === 'eating' ? d.emoji : (c.state === 'paid' ? '✨' : '🍽️');
         const badge = c.reg ? '💖' : c.arch === 'critic' ? '📝' : c.arch === 'influencer' ? '📱' : c.arch === 'celeb' ? '🌟' : c.portions > 1 ? '×3' : '';
-        el.innerHTML = `${sayOn ? '<span class="talk">💬</span>' : ''}${c.rush ? '<span class="rush">⚡</span>' : ''}<span class="cu">${c.emoji}</span>${badge ? `<span class="badge">${badge}</span>` : ''}${bub ? `<span class="bb${['seated','ready'].includes(c.state) ? ' anim' : ''}">${bub}</span>` : ''}<span class="pl">${plate}</span><span class="nm">${esc(c.name)}</span>${tapme ? '<span class="tapme">👆</span>' : ''}${['seated','ordered','cooking','ready','serving'].includes(c.state) ? '<div class="wb"><i></i></div>' : ''}`;
+        el.innerHTML = `${sayOn ? '<span class="talk">💬</span>' : ''}${c.rush ? rushBadge(c) : ''}<span class="cu">${c.emoji}</span>${badge ? `<span class="badge">${badge}</span>` : ''}${bub ? `<span class="bb${['seated','ready'].includes(c.state) ? ' anim' : ''}">${bub}</span>` : ''}<span class="pl">${plate}</span><span class="nm">${esc(c.name)}</span>${tapme ? '<span class="tapme">👆</span>' : ''}${['seated','ordered','cooking','ready','serving'].includes(c.state) ? '<div class="wb"><i></i></div>' : ''}`;
       }
     }
     const coin = running && sim.coins[i];
@@ -3152,7 +3215,7 @@ function renderPantry() {
       const p = ingPrice(k), nd = Math.ceil(need[k] || 0);
       h += `<div class="ing"><span class="ie">${ING[k][1]}</span><div class="grow"><div class="dn">${ING[k][0]}${inSeason(k) ? ` <span class="tag g">${sn.e}</span>` : ''}</div>
         <div class="muted">${fmt1(Math.round(p * 100) / 100)}/portion · lasts ${shelfLife(k)}d${nd ? ` · need ~${nd}/day` : ' · not on menu'}</div><div class="frs">${freshChips(k)}</div></div>
-        <div class="buys"><button class="sbtn ghost" data-act="buyIng" data-k="${k}" data-q="5" data-cost="${Math.ceil(p * 5)}">+5</button><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="10" data-cost="${Math.ceil(p * 10)}">+10</button></div></div>`;
+        <div class="buys"><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="5" data-cost="${Math.ceil(p * 5)}">+5</button><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="10" data-cost="${Math.ceil(p * 10)}">+10</button></div></div>`;
     }
     h += `</div>`;
   }
@@ -3242,7 +3305,7 @@ function renderUp() {
   const v = document.getElementById('v-up');
   const running = sim && sim.running;
   const nx = STAGES[S.stage + 1];
-  let h = `<div class="card"><h3>🏗️ Expansion · ${STAGES[S.stage].e} ${STAGES[S.stage].n}</h3>
+  let h = runnerCard(running) + `<div class="card"><h3>🏗️ Expansion · ${STAGES[S.stage].e} ${STAGES[S.stage].n}</h3>
     <div class="stages">${STAGES.map((st, i) => `<div class="stg ${i <= S.stage ? 'own' : i === S.stage + 1 ? 'next' : ''}"><span class="se">${i <= S.stage ? st.e : i === S.stage + 1 ? st.e : '🔒'}</span>${st.n}<br>${i <= S.stage ? '✅' : 'Lv ' + st.lvl + (st.mon ? ' · ' + 'Wk ' + (st.mon + 1) : '')}</div>`).join('')}</div>
     <div class="blue">${areas().map(a => `<span class="a-${a.id}" style="border-radius:10px">${a.e} ${a.count} ${a.id === 'bar' ? 'seats' : 'tables'}</span>`).join('')}</div>`;
   if (nx) {
@@ -3272,6 +3335,7 @@ function renderUp() {
   }
   h += `</div>` + projectsCard(running) + `<div class="card"><h3>✨ Dining room upgrades</h3>`;
   for (const [k, u] of Object.entries(UPG)) {
+    if (k === 'runner') continue;
     const lv = S.up[k], mx = u.max(), max = lv >= mx, c = u.cost(lv), blocked = u.closed && running;
     h += `<div class="up"><div class="ui">${u.icon}</div><div class="grow"><b>${u.name}</b>
       <div class="pips">${Array.from({length:mx}, (_, i) => `<i class="${i < lv ? 'f' : ''}"></i>`).join('')}</div>
@@ -3580,7 +3644,7 @@ const RECIPE_IDEAS = {
   french:['Duck Confit Croquettes','Brown Butter Madeleines','Saffron Bouillabaisse','Roquefort Soufflé','Tarte Tatin Royale']
 };
 SFX.whoosh = [[523,0.04,'triangle'],[784,0.05,'triangle']]; SFX.clink = [[1760,0.04,'triangle'],[2349,0.05,'triangle']];
-const heatOfC = c => clamp(1 - (sim.t - (c.readyAt == null ? sim.t : c.readyAt)) / 16, 0, 1);
+
 function autoDelay() { const ws = (sim && sim.waiters) || []; const sk = ws.length ? ws.reduce((a, w) => a + w.s.skill, 0) / ws.length : 1; return Math.max(0.6, 7.5 - 1.8 * (S.up.runner || 0) - 1.4 * Math.max(0, ws.length - 1) - 0.5 * (sk - 1)); }
 function busDelay() { const ws = (sim && sim.waiters) || []; return Math.max(0.8, 9 - 2.2 * (S.up.runner || 0) - 1.5 * Math.max(0, ws.length - 1) - 1.5 * eqLvl('dishwasher')); }
 function waiterPick(w) {
@@ -3598,7 +3662,7 @@ function deliver(c, ws) {
   if (c.rush) c.rushMade = sim.t <= (c.rushBy || 0);
   if (Math.random() < 0.35) say(c, 'eat', 'good');
 }
-const hotAdj = c => (c.hot == null ? 0 : 0.35 * (c.hot - 0.5)) + (c.byYou ? 0.08 : 0) + (c.rush ? (c.rushMade ? 0.2 : -0.15) : 0);
+
 function flyDish(from, to, emoji) {
   if (!from || !to || window.AUTO_EV) return;
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(); if (!a.width || !b.width) return;
@@ -3744,7 +3808,8 @@ function showDebtWarn() {
 }
 function v7Act(a, b, id) {
   if (a === 'run') { const c = sim && sim.running && (sim.pass || []).find(x => String(x.id) === id); if (c) runDish(c, b); return true; }
-  if (a === 'tableTap') { if (!sim || !sim.running) return true; const i = +b.dataset.i, c = sim.tables[i]; if (c && c.state === 'ready' && !c.gone) { runDish(c, document.getElementById('pi' + c.id)); return true; } if (!c && sim.dirty[i] > 0) { busTable(i); return true; } return false; }
+  if (a === 'walkTip') { setTab('up'); const vu = document.getElementById('v-up'); if (vu) vu.scrollTop = 0; return true; }
+  if (a === 'tableTap') { if (!sim || !sim.running) return true; const i = +b.dataset.i, c = sim.tables[i]; if (c && c.rush && !c.expedite && !c.gone && ['seated','ordered','cooking'].includes(c.state) && (sim.rt || 0) <= (c.rushTapBy || 0)) { expedite(c); return true; } if (c && c.state === 'ready' && !c.gone) { runDish(c, document.getElementById('pi' + c.id)); return true; } if (!c && sim.dirty[i] > 0) { busTable(i); return true; } return false; }
   if (a === 'goalsTog') { S.goalsOpen = !S.goalsOpen; renderGoals(); return true; }
   if (a === 'addDishQ') { const d = DISH[id]; if (d && !onMenu(id) && S.menu.length < menuSlots() && reqMet(d)) { S.menu.push({id, price:d.fair, season:d.rec.heat, blend:false}); S.newDish = (S.newDish || []).filter(x => x !== id); toast(`${d.emoji} ${esc(d.name)} added to the menu!`, 'good'); sfx('buy'); save(); if (modalOpen()) { b.textContent = '✅ Added'; b.disabled = true; } else renderAll(); } return true; }
   if (a === 'dismissNew') { S.newDish = (S.newDish || []).filter(x => x !== id); save(); renderFloor(true); return true; }
@@ -3795,7 +3860,7 @@ function introOnOpen() { if (!S.intro) return; if (S.intro.step <= 1) introStep(
 // ---- live mid-shift snapshot: reload or iOS tab-kill resumes the shift exactly where it was ----
 function serSim() {
   const cs = {}, add = c => { if (!c) return null; if (!cs[c.id]) cs[c.id] = Object.assign({}, c, {waiter:c.waiter ? c.waiter.id : null, say:'', sayUntil:0}); return c.id; };
-  const o = {t:sim.t, queue:sim.queue.map(add), tables:sim.tables.map(add), dirty:sim.dirty, dirtyAt:sim.dirtyAt, tableArea:sim.tableArea,
+  const o = {t:sim.t, rt:sim.rt || 0, speed:(S.speed = speed), queue:sim.queue.map(add), tables:sim.tables.map(add), dirty:sim.dirty, dirtyAt:sim.dirtyAt, tableArea:sim.tableArea,
     tasks:sim.tasks.filter(x => !x.c.gone).map(x => ({type:x.type, c:add(x.c)})), kq:sim.kq.filter(c => !c.gone).map(add), pass:(sim.pass || []).map(add),
     chefs:sim.chefs.map(k => ({s:k.s.id, c:add(k.c), left:k.left, tot:k.tot})),
     waiters:sim.waiters.map(w => ({s:w.s.id, task:w.task ? (w.task.type === 'bus' ? {type:'bus', i:w.task.i} : {type:w.task.type, c:add(w.task.c)}) : null, busy:w.busy})),
@@ -3808,7 +3873,7 @@ function deserSim(o) {
   for (const id in o.cs) { const c = o.cs[id]; c.waiter = c.waiter ? sf(c.waiter) || null : null; cs[id] = c; }
   const g = id => id == null ? null : cs[id] || null;
   if (o.tables.length !== tablesCount()) throw new Error('layout changed');
-  sim = {running:true, ended:false, t:o.t, queue:o.queue.map(g).filter(Boolean), tables:o.tables.map(g), dirty:o.dirty, dirtyAt:o.dirtyAt || o.dirty.map(() => 0), busyBus:o.dirty.map(() => 0), tableArea:o.tableArea,
+  sim = {running:true, ended:false, t:o.t, rt:o.rt == null ? o.t : o.rt, queue:o.queue.map(g).filter(Boolean), tables:o.tables.map(g), dirty:o.dirty, dirtyAt:o.dirtyAt || o.dirty.map(() => 0), busyBus:o.dirty.map(() => 0), tableArea:o.tableArea,
     tasks:o.tasks.map(x => ({type:x.type, c:g(x.c)})).filter(x => x.c), kq:o.kq.map(g).filter(Boolean), pass:o.pass.map(g).filter(Boolean),
     chefs:o.chefs.map(k => ({s:sf(k.s), c:g(k.c), left:k.left, tot:k.tot})).filter(k => k.s),
     waiters:o.waiters.map(w => ({s:sf(w.s), task:w.task ? (w.task.type === 'bus' ? w.task : {type:w.task.type, c:g(w.task.c)}) : null, busy:w.busy})).filter(w => w.s && (!w.task || w.task.type === 'bus' || w.task.c)),
@@ -3858,13 +3923,186 @@ function renderPantry() {
       return `<div class="ing"><span class="ie">${ING[k][1]}</span><div class="grow"><div class="dn">${ING[k][0]}${inSeason(k) ? ` <span class="tag g">${sn.e}</span>` : ''}</div>
         <div class="muted"><b class="num">${Math.floor(s)}</b> left${nd ? ` · need ~${Math.ceil(nd)}/day` : ' · not on menu'} · ${fmt1(Math.round(pr * 100) / 100)} each · lasts ${shelfLife(k)}d</div>
         <div class="sbar"><i style="width:${Math.round(p * 100)}%;background:${col}"></i></div><div class="frs">${freshChips(k)}</div></div>
-        <div class="buys"><button class="sbtn ghost" data-act="buyIng" data-k="${k}" data-q="5" data-cost="${Math.ceil(pr * 5)}">+5</button><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="10" data-cost="${Math.ceil(pr * 10)}">+10</button></div></div>`; }).join('')}
+        <div class="buys"><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="5" data-cost="${Math.ceil(pr * 5)}">+5</button><button class="sbtn" data-act="buyIng" data-k="${k}" data-q="10" data-cost="${Math.ceil(pr * 10)}">+10</button></div></div>`; }).join('')}
     <details class="how"><summary>ℹ️ How the pantry works</summary><p>Each delivery has a use-by date: fridge items last a few days, freezer about two weeks, dry goods a month. <i class="fd soon"></i>Use-soon stock tastes a little worse; <i class="fd exp"></i>expired stock is wasted money. Put use-soon dishes on a 🏷️ Clearance special. ${esc(sn.tag)} (−25% price).</p><div class="legend">${Object.values(FRESH).map(([e, n]) => `<span>${e}${n}</span>`).join('')}</div></details></div>`;
   h += `<div class="card"><h3>🧂 Spice rack · signature blend</h3>${S.blend ? `<p class="muted" style="margin:0 0 6px">House blend: <b>${BLENDS[S.blend].e} ${esc(BLENDS[S.blend].n)}</b>. Toggle it per dish in the dish detail.</p>` : '<p class="muted" style="margin:0 0 6px">Pick a signature blend (first one free). Sprinkle it on dishes to win over its fans.</p>'}
     ${Object.entries(BLENDS).map(([id, B]) => `<div class="blend ${S.blend === id ? 'on' : ''}"><span class="be">${B.e}</span><div class="grow"><b>${esc(B.n)}</b><div class="muted">${esc(B.mix)}</div><div class="muted">😍 ${B.fans.map(archE).join('')} · 😖 ${B.hates.map(archE).join('')}</div></div>${S.blend === id ? '<span class="tag g">House</span>' : `<button class="sbtn ghost" data-act="pickBlend" data-k="${id}" ${S.blend ? 'data-cost="60"' : ''}>${S.blend ? '$60' : 'Free'}</button>`}</div>`).join('')}</div>`;
   return h;
 }
 function showModal(html) { document.querySelectorAll('#toasts .toast').forEach(t => t.remove()); const m = document.getElementById('modal'); m.innerHTML = '<div class="mcard">' + html + '</div>'; m.classList.remove('hidden'); }
+
+/* =================== v8: above-the-fold floor, real-time expo timers, combo, rush taps =================== */
+function decayOf(c) { const d = DISH[c.dish]; return ({soup:11, fry:11, grill:13, wok:14, pizza:15, tandoor:15, oven:16, stove:16, bread:20, raw:28, dessert:30})[d && d.cat] || 16; }
+function heatOfC(c) { const rt = sim.rt == null ? sim.t : sim.rt; return clamp(1 - (rt - (c.readyAt == null ? rt : c.readyAt)) / decayOf(c), 0, 1); }
+function hotAdj(c) { return (c.hot == null ? 0 : 0.35 * (c.hot - 0.5)) + (c.byYou ? 0.08 : 0) + (c.combo > 1 ? 0.05 * (c.combo - 1) : 0) + (c.rush ? (c.rushMade ? 0.25 : c.expedite ? -0.1 : -0.15) : 0); }
+function waiterPick(w) {
+  const rt = sim.rt || 0;
+  sim.pass = (sim.pass || []).filter(c => !c.gone && c.state === 'ready');
+  sim.tasks = sim.tasks.filter(t => !t.c.gone);
+  const ad = autoDelay();
+  const pi = sim.pass.findIndex(c => rt - c.readyAt >= ad * (c.rush && c.expedite ? 0.5 : 1));
+  if (pi >= 0) { const c = sim.pass.splice(pi, 1)[0]; c.state = 'serving'; w.task = {type:'serve', c}; w.busy = 1.0 / staffSpeed(w.s); return; }
+  if (sim.tasks.length) { let ti = sim.tasks.findIndex(t => t.c && t.c.expedite); if (ti < 0) ti = 0; const task = sim.tasks.splice(ti, 1)[0]; w.task = task; w.busy = 1.6 / staffSpeed(w.s); return; }
+  const bd = busDelay();
+  for (let i = 0; i < sim.dirty.length; i++) if (sim.dirty[i] > 0 && !sim.busyBus[i] && rt - (sim.dirtyAt[i] || 0) >= bd) { sim.busyBus[i] = 1; w.task = {type:'bus', i}; w.busy = 1.4 / staffSpeed(w.s); return; }
+}
+function deliver(c, ws) {
+  c.hot = heatOfC(c); c.byYou = !ws; c.state = 'eating'; c.t = c.portions > 1 ? 6.5 : 5; c.waiter = ws || null;
+  if (c.rush) c.rushMade = !!c.expedite && (sim.rt || 0) <= (c.rushBy || 0);
+  if (Math.random() < 0.35) say(c, 'eat', 'good');
+}
+function expedite(c) {
+  c.expedite = true; S.stats.expedites = (S.stats.expedites || 0) + 1;
+  const i = sim.kq.indexOf(c); if (i > 0) { sim.kq.splice(i, 1); sim.kq.unshift(c); }
+  sfx('whoosh'); floatAt(tableEl(c.table), '⚡ Expedited!', '#e8892b'); chat('⚡ ' + c.name, 'Rush order! Kitchen, move it!', 'good');
+  renderFloor(true);
+}
+function rushBadge(c) {
+  const rt = sim.rt || 0;
+  if (c.expedite) return '<span class="rush done">⚡ ✓</span>';
+  if (rt <= (c.rushTapBy || 0) && ['seated', 'ordered', 'cooking'].includes(c.state)) return '<span class="rush tap">⚡ TAP</span>';
+  return '<span class="rush gone">⚡</span>';
+}
+function rushState(c) { return c.rush ? (c.expedite ? 'X' : ((sim.rt || 0) <= (c.rushTapBy || 0) ? 'R' : 'r')) : ''; }
+function comboPop(n, el) {
+  if (!el || tab !== 'floor') return; const r = el.getBoundingClientRect(); if (!r.width) return;
+  const f = document.createElement('div'); f.className = 'fl cmb c' + n; f.textContent = '🔥 ' + n + '× COMBO!';
+  const nav = document.querySelector('.nav'), mx = (nav ? nav.getBoundingClientRect().top : innerHeight) - 40;
+  f.style.left = clamp(r.left + r.width / 2, 70, innerWidth - 70) + 'px'; f.style.top = clamp(r.top - 6, 120, mx) + 'px';
+  document.getElementById('fx').appendChild(f); setTimeout(() => f.remove(), 1300);
+}
+function runDish(c, srcEl) {
+  if (!sim || !c || c.state !== 'ready' || c.gone) return false;
+  sim.pass = sim.pass.filter(x => x !== c);
+  const heat = heatOfC(c), rt = sim.rt || 0;
+  if (sim.comboAt != null && rt - sim.comboAt > 12) sim.hot = 0;
+  if (heat >= 0.6) { sim.hot = (sim.hot || 0) + 1; sim.comboAt = rt; } else sim.hot = 0;
+  c.combo = heat >= 0.6 ? Math.min(4, sim.hot) : 0;
+  c.state = 'serving'; c.flyT = 0.45;
+  flyDish(srcEl || document.getElementById('pi' + c.id), tableEl(c.table), DISH[c.dish].emoji);
+  sfx('whoosh'); setTimeout(() => sfx(heat >= 0.6 ? 'cash' : 'pop'), 380);
+  if (c.combo >= 2) { S.stats.bestCombo = Math.max(S.stats.bestCombo || 0, c.combo); setTimeout(() => comboPop(c.combo, tableEl(c.table)), 400); }
+  else setTimeout(() => floatAt(tableEl(c.table), heat >= 0.6 ? '🔥 Served hot!' : '🍽️ Served', '#e8892b'), 430);
+  goalTick('run', 1); S.stats.runs = (S.stats.runs || 0) + 1;
+  if (S.intro && S.intro.step === 2) introStep(3);
+  const cb = document.getElementById('combo'); if (cb && c.combo >= 2) { cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+  renderExpo(true);
+  return true;
+}
+function staffBadge(el, r, busyIcon) {
+  const key = (busyIcon || 'idle') + '|' + Math.round(r.s.mood / 10) + '|' + r.s.name;
+  if (el.dataset.k === key) return;
+  el.dataset.k = key; el.classList.toggle('busy', !!busyIcon);
+  el.innerHTML = `<span class="r">${r.s.emoji}<span class="sk">${busyIcon || '💤'}</span></span><span class="nm">${esc(r.s.name)} ${moodFace(r.s.mood)}</span>${busyIcon && r.c ? '<div class="pb"><i></i></div>' : ''}`;
+}
+function renderChatter() {
+  const el = document.getElementById('chatter'); if (!el) return;
+  const running = sim && sim.running;
+  if (!running) { if (el.dataset.k !== 'x') { el.dataset.k = 'x'; el.className = 'tkx'; el.innerHTML = '💬 Closed. Open up to hear your guests'; } return; }
+  const cn = sim.chatN || 0, ds = sim.doorSay || '';
+  if (el._cn !== cn && (el._cn !== undefined || (sim.chat || []).length)) el._last = 'chat'; else if (el._ds !== ds && ds) el._last = 'door';
+  el._cn = cn; el._ds = ds;
+  const L = (sim.chat || [])[0];
+  const mode = el._last === 'door' || !L ? 'd' : 'c', k = mode + (mode === 'c' ? cn : ds);
+  if (el.dataset.k === k) return; el.dataset.k = k;
+  if (mode === 'c') { el.className = 'tkx ' + (L.cls || ''); el.innerHTML = `<b>${esc(L.who)}:</b> ${esc(L.text)}`; }
+  else { el.className = 'tkx'; el.innerHTML = esc(ds || 'Waiting for guests…'); }
+}
+function renderExpo(running) {
+  const el = document.getElementById('pass'); if (!el) return;
+  const items = running ? (sim.pass || []).filter(c => !c.gone && c.state === 'ready') : [];
+  const k = running ? items.map(c => c.id + (c.rush ? 'r' : '')).join(',') || 'empty' : 'x';
+  if (el.dataset.k !== k) {
+    el.dataset.k = k;
+    el.innerHTML = items.length ? items.map(c => `<button class="pi${c.rush ? ' rush' : ''}${decayOf(c) <= 13 ? ' fast' : ''}" id="pi${c.id}" data-act="run" data-id="${c.id}"><span class="pe">${DISH[c.dish].emoji}</span><small>T${c.table + 1}${c.rush ? '⚡' : ''}</small><span class="hb"><i></i></span></button>`).join('')
+      : `<span class="pempty">${running ? 'Ready dishes land here · tap to run hot 🔥' : 'Pass is clear · staff auto-run after ' + autoDelay().toFixed(0) + 's'}</span>`;
+  }
+  items.forEach(c => { const p = document.getElementById('pi' + c.id); if (!p) return; const h = heatOfC(c), b = p.querySelector('.hb i');
+    if (b) { b.style.width = h * 100 + '%'; b.style.background = h > .6 ? '#e8892b' : h > .3 ? '#f2c14e' : '#7a9cc7'; }
+    p.classList.toggle('urgent', h < 0.5 && h > 0); p.classList.toggle('cold', h <= 0); });
+  const cb = document.getElementById('combo');
+  if (cb) { const live = running && (sim.hot || 0) >= 2 && sim.comboAt != null && (sim.rt || 0) - sim.comboAt <= 12; setT(cb, live ? '🔥 ' + Math.min(4, sim.hot) + '× combo' : ''); }
+}
+function buildFloor() {
+  const v = document.getElementById('v-floor'); if (!v) return;
+  const running = sim && sim.running;
+  const nChef = running ? sim.chefs.length : staffOf('chef').length;
+  const nW = running ? sim.waiters.length : staffOf('waiter').length;
+  let ti = 0;
+  const areaHtml = areas().map(a => `<div class="area a-${a.id}"><div class="alab">${a.e} ${a.n}</div><div class="tables">${Array.from({length:a.count}, () => { const i = ti++; return `<div class="tbl${a.id === 'bar' ? ' bar' : ''}${a.id === 'vip' ? ' vip' : ''}" id="tb${i}" data-act="tableTap" data-i="${i}"><span class="tt">${a.id === 'bar' ? '🍸' : a.id === 'vip' ? '🥂' : '🍽️'}</span></div>`; }).join('')}</div></div>`).join('');
+  v.innerHTML = `<div class="clockbar"><div class="clock" id="clk">🕚 11:00</div><div class="dprog"><i id="dprog"></i></div>
+    <div class="speeds" id="speeds">${['⏸', 1, 2, 3].map(s => `<button data-sp="${s}" aria-label="speed ${s}">${s === '⏸' ? s : s + 'x'}</button>`).join('')}</div></div>
+    <div id="chapstrip"></div><div id="openWrap"></div><div id="banners"></div><div id="goals"></div>
+    <div class="room d${S.up.decor}${tablesCount() > 8 ? ' compact' : ''}${tablesCount() > 14 ? ' dense' : ''}" id="room"><div class="decor">${['🪴','🖼️','💡','🎶','🕯️'].slice(0, S.up.decor).join('')}</div>
+      <div class="ticker" id="ticker"><span class="dic">🚪</span><div id="queue"></div><div class="tkx" id="chatter"></div><div class="doorsay" id="doorsay" hidden></div></div>
+      <div class="kitchen expo strip">
+        <div class="xrow"><span class="xlab">🔥</span>${Array.from({length:nChef}, (_, i) => `<div class="st" id="ch${i}"></div>`).join('')}<span class="xlab">🛎️</span>${Array.from({length:nW}, (_, i) => `<div class="st" id="wt${i}"></div>`).join('')}<span class="combo" id="combo"></span></div>
+        <div class="pass" id="pass"></div>
+      </div>
+      ${areaHtml}
+    </div>
+    <div class="today" id="today"></div>
+    <div class="card"><h3>💬 Latest reviews</h3><div id="reviews"></div></div>`;
+  v.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const s = b.dataset.sp; if (s === '⏸') paused = !paused; else { speed = +s; paused = false; S.speed = speed; } renderSpeeds(); save(); });
+  renderSpeeds(); renderReviews(); renderFloor(true);
+}
+function walkRate(T) { const tot = (T.served || 0) + (T.lost || 0); return tot ? T.lost / tot : 0; }
+function walkHigh(T) { return !!T && (T.lost >= 2 || (T.lost >= 1 && walkRate(T) > 0.15)); }
+const WALK_TIP = 'High walk-outs: hire a server or buy Expo Runner in Build'; const WALK_SHORT = 'High walk-outs: hire a server or buy Expo Runner';
+function walkTipCard(T) { return walkHigh(T) ? `<div class="card"><b>🚶 ${WALK_TIP}</b><div class="muted">${T.lost} walked out (${Math.round(100 * walkRate(T))}% of visits). A second server or the 🏃 Expo Runner upgrade (top of the Build tab) gets dishes to tables sooner.</div></div>` : ''; }
+function v7Banners(running) {
+  let h = '';
+  const rm = rouxMul(); if (rm < 0.995) h += `<button class="banner rival" data-act="goStory">👩‍🦰 Maison Roux is pulling −${Math.round(100 * (1 - rm))}% guests · tap to fight back</button>`;
+  if (running && walkHigh(sim.T)) h += `<button class="banner walk" data-act="walkTip" title="${WALK_TIP}">🚶 ${WALK_SHORT}</button>`;
+  (S.newDish || []).filter(id => DISH[id] && !onMenu(id)).slice(0, 2).forEach(id => { const d = DISH[id], free = S.menu.length < menuSlots() && reqMet(d);
+    h += `<div class="banner newd"><span class="grow">🆕 ${d.emoji} <b>${esc(d.name)}</b> unlocked!</span>${free ? `<button class="sbtn teal" data-act="addDishQ" data-id="${id}">➕ Add to menu</button>` : `<button class="sbtn" data-act="goMenu">${reqMet(d) ? 'Menu full' : 'Needs ' + EQUIP[d.req].n}</button>`}<button class="sbtn ghost" data-act="dismissNew" data-id="${id}" aria-label="dismiss">✕</button></div>`; });
+  if (!running && S.specials.length < specialSlots()) { const soon = S.menu.filter(m => !isSpecial(m.id) && dishSoon(DISH[m.id]) >= 3)[0]; if (soon) h += `<button class="banner sp" data-act="quickClear" data-id="${soon.id}">🏷️ ${DISH[soon.id].emoji} ${esc(DISH[soon.id].name)} uses stock about to spoil · tap to put it on Clearance (−25%)</button>`; }
+  return h;
+}
+function cashRows(profit, row) {
+  if (!sim || sim.m0 == null) return '';
+  const bonus = Math.round(S.bonusAcc || 0), net = Math.round(S.money - sim.m0), other = net - Math.round(profit) - bonus;
+  const lbl = other >= 0 ? '📦 Pantry stock used <span class="muted">(already paid)</span>' : '🧾 Restock & other spending';
+  return row('🎯 Bonuses <span class="muted">goals & achievements</span>', '+' + fmt(bonus), 'pos') + row(lbl, (other >= 0 ? '+' : '') + fmt(other), other >= 0 ? 'pos' : 'neg') + `<div class="kv" style="font-size:17px"><span><b>Net cash change</b> <span class="muted">${fmt(sim.m0)} → ${fmt(S.money)}</span></span><b class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : ''}${fmt(net)}</b></div>`;
+}
+function runnerCard(running) {
+  const u = UPG.runner, lv = S.up.runner || 0, mx = u.max(), max = lv >= mx, c = u.cost(lv);
+  return `<div class="card hl runner"><h3>🏃 Expo Runner</h3><div class="up"><div class="ui">${u.icon}</div><div class="grow"><b>${u.name}</b>
+    <div class="pips">${Array.from({length:mx}, (_, i) => `<i class="${i < lv ? 'f' : ''}"></i>`).join('')}</div>
+    <div class="muted">${max ? 'Maxed out! 🏆' : u.eff(lv)}</div><div class="muted">Staff auto-run dishes after ${autoDelay().toFixed(1)}s · bus after ${busDelay().toFixed(1)}s (real time, at any speed)</div></div>
+    ${max ? '<span class="tag g">MAX</span>' : `<button class="sbtn" data-act="buy" data-k="runner" data-cost="${c}">${fmt(c)}</button>`}</div></div>`;
+}
+function setDayChip() {
+  const el = document.getElementById('hday'); if (!el) return;
+  const se = seasonOf().e, wk = S.freePlay || S.ending ? '' : 'Wk ' + weekOf() + '/12', dy = 'Day ' + S.day + (S.ng ? ' · NG+' + S.ng : '');
+  const k = se + wk + dy; if (el.dataset.t !== k) { el.dataset.t = k; el.innerHTML = wk ? `<span>${se} ${wk}</span><i> · </i><span>${dy}</span>` : `<span>${se} ${dy}</span>`; }
+  const n = document.getElementById('hname'); if (n && n.dataset.fit !== n.textContent) { n.dataset.fit = n.textContent; let fs = 12; n.style.fontSize = fs + 'px'; while (n.scrollWidth > n.clientWidth + 1 && fs > 9) { fs -= 0.5; n.style.fontSize = fs + 'px'; } }
+}
+function floatAt(el, text, color) {
+  if (!el || tab !== 'floor') return;
+  const tn = now(), lastF = FLT.get(el) || 0; if (tn - lastF < 600 || document.querySelectorAll('#fx .fl').length >= 6) return; FLT.set(el, tn);
+  const r = el.getBoundingClientRect(); if (!r.width) return;
+  const f = document.createElement('div'); f.className = 'fl'; f.textContent = text; f.style.color = color || '#2a2238';
+  const vf = document.getElementById('v-floor'), nav = document.querySelector('.nav');
+  const top0 = (vf ? vf.getBoundingClientRect().top : 0) + 56, mx = (nav ? nav.getBoundingClientRect().top : innerHeight) - 36;
+  f.style.left = clamp(r.left + r.width / 2, 60, innerWidth - 60) + 'px'; f.style.top = clamp(r.top + 4, top0, mx) + 'px';
+  document.getElementById('fx').appendChild(f); setTimeout(() => f.remove(), 1300);
+}
+function resumeLive(live) {
+  if (!live || live.v !== 7 || !live.sim) return false;
+  try { deserSim(live.sim); } catch (e) { sim = null; return false; }
+  const sp = live.sim.speed; if (sp === 1 || sp === 2 || sp === 3) { speed = sp; S.speed = sp; }
+  paused = false; buildFloor(); renderAll(); save();
+  toast(`⏯️ Welcome back! Day ${S.day} service resumed at ${speed}x.`, 'good');
+  return true;
+}
+Object.assign(INTRO[1], {t:'👆 Tap <b>🔔 Open for Day 1</b>'});
+Object.assign(INTRO[2], {t:'🔔 Tap a ready dish to run it hot'});
+Object.assign(INTRO[3], {t:'🧽 Tap a dirty table to clear it'});
+Object.assign(INTRO[4], {t:'👆 Tap guests to calm them'});
+Object.assign(INTRO[6], {t:'📋 Open the <b>Menu</b> tab'});
+Object.assign(INTRO[7], {t:'🥫 Tap <b>Pantry</b> for stock'});
+Object.assign(INTRO[8], {t:'📖 Goal: win the <b>Golden Fork</b>'});
 
 /* =================== BOOT =================== */
 S = load();
