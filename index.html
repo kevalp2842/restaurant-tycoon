@@ -22,7 +22,7 @@ input{font-family:inherit}
 .cash{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:16px;line-height:1.2;padding:3px 11px;border-radius:999px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
 .cash.neg{background:var(--red)}
 .hday{font-size:13px;opacity:.9;margin-top:3px;white-space:nowrap;font-weight:600}
-.gear{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;flex:none}
+.gear{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;flex:none}
 /* body */
 .body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 .strip{flex:none;display:flex;align-items:center;gap:8px;width:100%;height:38px;white-space:nowrap;overflow:hidden;cursor:pointer;padding:0 12px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:left;line-height:1.35}
@@ -53,7 +53,7 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .sbar.up .v{color:var(--greend)}.sbar.down .v{color:var(--red)}
 /* nav */
 .nav{flex:none;height:70px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 100px 1fr 1fr;align-items:center;position:relative;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box;z-index:20}
-.tab{height:62px;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;color:var(--mute)}
+.tab{height:62px;min-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;color:var(--mute)}
 .tab i{font-style:normal;font-size:23px;line-height:1.1}
 .tab.on{color:var(--navy)}
 .tab.on i{transform:scale(1.08)}
@@ -67,7 +67,7 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10;animation:slide .22s ease both}
 @keyframes slide{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sbar2{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line)}
-.back{min-height:44px;padding:0 12px;border-radius:12px;background:#EEF1F6;font-weight:800;font-size:15px;color:var(--navy);flex:none}
+.back{min-height:46px;padding:0 12px;border-radius:12px;background:#EEF1F6;font-weight:800;font-size:15px;color:var(--navy);flex:none}
 .sbar2 h2{flex:1;font-size:19px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 96px;-webkit-overflow-scrolling:touch}
 .sec{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:16px 4px 8px}
@@ -84,7 +84,7 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .rctl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .rctl .lbl{font-size:13px;font-weight:700;color:var(--mute);min-width:52px}
 .rctl .val{font-size:16px;font-weight:800;min-width:44px;text-align:center}
-.btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:15px;background:var(--green);color:#fff;white-space:nowrap}
+.btn{min-height:46px;min-width:46px;padding:0 14px;border-radius:12px;font-weight:800;font-size:15px;background:var(--green);color:#fff;white-space:nowrap}
 .btn.blue{background:var(--blue)}.btn.gray{background:#E9ECF2;color:var(--ink)}.btn.red{background:var(--red)}.btn.orange{background:var(--orange)}.btn.purple{background:var(--purple)}.btn.navy{background:var(--navy)}
 .btn.wide{width:100%;min-height:52px;font-size:16px;border-radius:14px}
 .btn:disabled{opacity:.42}
@@ -138,6 +138,10 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .note{background:#FFF8E1;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px;color:#6B4E00}
 /* fx */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#modal:not(.hidden) ~ #fx .toast{display:none}
+.scue{flex:none;height:46px;margin-top:-46px;position:relative;z-index:2;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 70%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.scue span{font-size:12px;font-weight:800;background:var(--navy);color:#fff;border-radius:99px;padding:4px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .toast{position:absolute;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);width:max-content;text-align:center;animation:toast 2.4s ease both}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .float{position:absolute;z-index:80;font-weight:900;font-size:15px;color:#fff;background:var(--greend);padding:2px 9px;border-radius:99px;animation:flt 1.1s ease-out forwards;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -156,11 +160,11 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 @keyframes conf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(300deg)}}
 @media (max-height:700px){.stats{padding:6px 14px 28px;gap:3px}.hdr{min-height:58px}.cbig{font-size:50px}}
 </style></head><body>
-<div id="app"></div><div id="modal" class="hidden"></div><div id="fx"></div>
+<div id="app"></div><div id="conf"></div><div id="modal" class="hidden"></div><div id="fx"></div>
 <script>
 'use strict';
 /* ===== Restaurant Tycoon v11 · BitLife-style, high-stakes dilemmas ===== */
-const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 11, YEAR_DAYS = 84;
+const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 12, YEAR_DAYS = 84;
 const $ = s => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -363,6 +367,8 @@ function effTxt(e, html) {
   if (e.m) P.push(w('😊 Morale ' + (e.m > 0 ? '+' : '−') + Math.abs(e.m), e.m > 0));
   if (e.h) P.push(w('🔥 Hype ' + (e.h > 0 ? '+' : '−') + Math.abs(e.h), e.h > 0));
   if (e.q) P.push(w('🍽️ Quality ' + (e.q > 0 ? '+' : '−') + Math.abs(e.q), e.q > 0));
+  if (e.sc) P.push(w('−$' + Math.abs(scash(e.sc)) + ' stock', false));
+  if (e.g) P.push(w('🧹 Grime +' + e.g, false));
   if (e.reg) P.push(w('💖 ' + (e.reg > 0 ? '+' : '−') + Math.abs(e.reg) + ' regulars', e.reg > 0));
   const md = e.mod || {};
   if (md.tips) P.push(w('Tips ×' + md.tips + ' today', md.tips > 1));
@@ -381,6 +387,7 @@ function applyEff(e, ctx) {
   if (!e) return '';
   if (e.c) E.money(scash(e.c)); if (e.r) E.rep(e.r); if (e.m) E.morale(e.m, e.who && ctx ? ctx.s : undefined); if (e.h) E.hype(e.h); if (e.q) E.q(e.q);
   if (e.reg) S.regulars = Math.max(0, S.regulars + e.reg);
+  if (e.sc) E.money(scash(e.sc)); if (e.g) S.wear = Math.min(30, (S.wear || 0) + e.g * 0.5);
   if (e.mod) for (const [k, v] of Object.entries(e.mod)) E.mod(k, v);
   if (e.ax) for (const [k, v] of Object.entries(e.ax)) E.ax(k, v);
   if (e.fu) { const [id, a, b, extra] = e.fu; S.followups.push({id, day:S.day + ri(a, b), ctx:Object.assign({}, ctx || {}, extra || {})}); }
@@ -388,8 +395,11 @@ function applyEff(e, ctx) {
   const ef = effTxt(e, true); return t + (ef ? ' ' + ef : '');
 }
 function applyOpt(o, ctx) {
+  const un = ((S.wear || 0) > 10 || morale() < 40 || !S.staff.length); if (un && o.c > 0) o = Object.assign({}, o, {c:Math.round(o.c * 0.6)});
   let t = applyEff(o, ctx);
-  if (o.risk) { const win = Math.random() < pOf(o.risk.p); t += (t ? ' ' : '') + (win ? '✅ ' : '❌ ') + applyEff(win ? o.risk.win : o.risk.lose, ctx); S.today && (S.today.risk = (S.today.risk || 0) + 1); sfx(win ? 'good' : 'bad'); }
+  if (o.risk) { const win = Math.random() < pOf(o.risk.p); const harsh = ((S.wear || 0) > 10 || morale() < 40) ? 1.35 : 1, lo = Object.assign({}, o.risk.lose); if (harsh > 1) { if (lo.c < 0) lo.c = Math.round(lo.c * harsh); if (lo.r < 0) lo.r = +(lo.r * harsh).toFixed(2); }
+    const wo = Object.assign({}, o.risk.win); if (harsh > 1 && wo.c > 0) wo.c = Math.round(wo.c * 0.6);
+    t += (t ? ' ' : '') + (win ? '✅ ' : '❌ ') + applyEff(win ? wo : lo, ctx); S.today && (S.today.risk = (S.today.risk || 0) + 1); sfx(win ? 'good' : 'bad'); }
   if (o.req) S.unlockUsed = (S.unlockUsed || 0) + 1;
   return t;
 }
@@ -401,7 +411,7 @@ const LUNCH = [
     {l:'🔥 Jump on the pass yourself', m:-15, r:0.15, mod:{tips:1.8, rating:0.3}, say:'You plated it piping hot.'},
     {l:'👨‍🍳 Trust the team', m:12, risk:{p:'m', win:{r:0.15, say:'Flawless!'}, lose:{r:-0.2, h:-10, say:'Cold plates on camera.'}}},
     {l:'🍷 Comp a round of drinks', c:-40, r:0.25, h:12, say:'They toast you on camera.'},
-    {l:'Run it out instantly', req:'runner', r:0.25, mod:{tips:2}, say:'Your runners had it there in 4 minutes.'}]},
+    {l:'Blitz the pass', req:'runner', r:0.3, mod:{tips:2.2}, m:-12, g:14, say:'Your runners had it there in 4 minutes.'}]},
   {id:'office', e:'💼', t:'Office lunch stampede', x:() => '40 office workers, 30 minutes each. Your kitchen will be slammed.', o:[
     {l:'⚡ Express menu, 15% off', m:-12, mod:{price:0.85, guests:1.4}, say:'Volume, volume, volume.'},
     {l:'🍽️ Normal service, full price', risk:{p:'m', win:{r:0.15, c:40, say:'Smooth as silk.'}, lose:{r:-0.25, say:'Orders got mixed up.'}}},
@@ -414,7 +424,7 @@ const LUNCH = [
     {l:'🎂 Free cake & the team sings', c:-45, r:0.3, h:12, say:'Grandma cried. The whole room clapped.'},
     {l:'💵 Add a $5-a-head party fee', c:70, r:-0.15, say:'They paid, but grumbled.'},
     {l:'🙅 Too busy for a party table', mod:{guests:1.1}, r:-0.2, say:'They left for Maison Roux.'},
-    {l:'Seat them in the sunshine', req:'patio', c:90, r:0.2, say:'Best photos of the year.'}]},
+    {l:'Seat them in the sunshine', req:'patio', c:110, r:0.15, m:-10, g:8, say:'Best photos of the year.'}]},
   {id:'truck', e:'🚚', t:'Food truck stealing lunch', x:() => 'A trendy food truck parked right outside is selling cheap wraps to YOUR lunch crowd.', o:[
     {l:'🏷️ Undercut: 25% off today', mod:{price:0.75, guests:1.25}, say:'Price war!'},
     {l:'🤝 Offer a collab', risk:{p:0.5, win:{c:80, h:15, say:'Joint menu sells out!'}, lose:{c:-50, r:-0.15, say:'Their food poisoned two people. Awkward.'}}},
@@ -434,7 +444,7 @@ const LUNCH = [
   {id:'celeb', e:'🌟', t:'Celebrity sighting!', x:() => 'A famous actor just slipped into the corner table, wearing sunglasses.', o:[
     {l:'🤳 Ask for a selfie', risk:{p:0.45, win:{h:25, say:'They posted it! You\'re trending.'}, lose:{r:-0.25, h:-5, say:'They were not amused.'}}},
     {l:'🤐 Give them total privacy', r:0.15, say:'They tip like royalty.', mod:{tips:1.3}},
-    {l:'Offer the private lounge', req:'vip', c:150, r:0.2, h:10, say:'They book it again for Friday.'}]},
+    {l:'Offer the private lounge', req:'vip', sc:-40, risk:{p:0.7, win:{c:220, r:0.2, h:10, say:'They book it again for Friday.'}, lose:{c:-60, r:-0.15, say:'Their bodyguard hated it.'}}}]},
   {id:'late', e:'⏰', t:'Supplier running late', x:() => 'Your delivery is stuck in traffic. Half the menu is missing.', o:[
     {l:'🚕 Pay for a rush courier', c:-60, say:'Ingredients arrive just in time.'},
     {l:'💡 Improvise a daily special', risk:{p:'q', win:{r:0.2, h:10, say:'The special is a hit!'}, lose:{r:-0.2, say:'The special was... special.'}}},
@@ -447,7 +457,7 @@ const LUNCH = [
     {l:'🧊 Free iced water & lollies', c:-35, r:0.2, say:'Heroes of the heatwave.'},
     {l:'💸 Raise drink prices', c:60, r:-0.15, say:'$6 lemonade. Bold.'},
     {l:'🥗 Switch to cold plates', mod:{guests:1.1, rating:-0.1}, m:-6, say:'Prep chaos, decent sales.'},
-    {l:'Frozen cocktails', req:'drinks', c:110, h:10, say:'The bar has a queue.'}]},
+    {l:'Frozen cocktails', req:'drinks', c:140, sc:-45, h:10, m:-8, g:10, say:'The bar has a queue.'}]},
   {id:'infl', e:'🤳', t:'Influencer wants a freebie', x:() => '"I\'ve got 120k followers. Free lunch for a post?"', o:[
     {l:'📸 Comp everything', c:-70, fu:['infl_post', 2, 4, {comped:1}], say:'They film every bite. The post goes up in a few days...'},
     {l:'💳 Full price, like everyone', ax:{integrity:1}, fu:['infl_post', 2, 4, {comped:0}], say:'They pay, unsmiling.'},
@@ -460,23 +470,23 @@ const LUNCH = [
     {l:'🌹 Set up roses & a ring cake', c:-40, r:0.25, h:15, say:'SHE SAID YES! 🎉'},
     {l:'🍾 Sell them champagne', c:70, say:'Pop! Kerching.'},
     {l:'🙅 Keep it low-key', say:'A quiet yes.'},
-    {l:'Champagne tower', req:'drinks', c:140, h:12, say:'The whole room joins the toast.'}]},
+    {l:'Champagne tower', req:'drinks', c:170, sc:-60, h:12, g:8, say:'The whole room joins the toast.'}]},
   {id:'fire', e:'🧯', t:'Small kitchen fire', x:() => 'A pan flares up. It\'s out, but smoke is everywhere.', o:[
     {l:'🚒 Stop service & clean properly', c:-80, mod:{guests:0.6}, r:0.1, say:'Safety first. Guests respect it.'},
     {l:'🍳 Open the windows, keep cooking', risk:{p:0.6, win:{say:'Crisis averted.'}, lose:{c:-180, r:-0.3, say:'The fire brigade came anyway.'}}}]},
   {id:'biz', e:'👔', t:'Big business lunch', x:() => 'A bank is hosting 12 clients and wants your best.', o:[
     {l:'💎 Premium set menu', risk:{p:'q', win:{c:150, r:0.15, say:'They booked a monthly lunch!'}, lose:{r:-0.2, c:-30, say:'One client sent theirs back.'}}},
     {l:'🍽️ Standard menu', c:40, say:'Fine. Forgettable.'},
-    {l:'Host a VIP tasting', req:'ctable', c:160, r:0.2, say:'The bank manager wants to invest!'}]},
+    {l:'Host a VIP tasting', req:'ctable', sc:-50, m:-10, risk:{p:'q', win:{c:200, r:0.25, say:'The bank manager wants to invest!'}, lose:{c:-40, r:-0.15, say:'Two courses fell flat.'}}}]},
   {id:'herbs', e:'🌿', t:'Herb shortage', x:() => 'The market is out of basil, coriander and parsley.', o:[
     {l:'🛒 Pay triple at the deli', c:-45, q:10, say:'Fragrant and fresh.'},
     {l:'🤷 Cook without herbs', q:-15, say:'Flat, flavourless food.'},
-    {l:'Plate a fresh herb special', req:'garden', q:20, r:0.15, say:'Straight from your garden. Free!'}]},
+    {l:'Plate a fresh herb special', req:'garden', q:20, r:0.15, m:-8, g:6, mod:{cap:0.9}, say:'Picking herbs mid-service slows you down.'}]},
   {id:'pizza', e:'🍕', t:'Pizza party order', x:() => 'An office wants 20 pizzas for a birthday, collected in an hour.', o:[
     {l:'🔥 Big batch, all hands', m:-12, c:90, say:'20 boxes out the door.'},
     {l:'🙅 Kitchen\'s too busy', say:'They order elsewhere.'},
     {l:'🎰 Promise 30-min delivery', risk:{p:'m', win:{c:140, h:10, say:'On time!'}, lose:{c:-40, r:-0.15, say:'Late and cold.'}}},
-    {l:'Wood-fired showpiece', req:'woodoven', c:120, h:15, say:'Leopard-spotted crusts. Stunning.'}]}
+    {l:'Wood-fired showpiece', req:'woodoven', c:140, h:15, m:-10, g:14, say:'Leopard-spotted crusts. Stunning.'}]}
 ];
 /* ---- 27 dinner events (with upgrade unlocks & chain starters) ---- */
 const EVL = [
@@ -490,7 +500,7 @@ const EVL = [
   {id:'critic', tag:'Guest', e:'🧐', w:() => S.day >= 3 ? 0.9 : 0, setup:() => ({}), t:() => 'A mysterious note-taker', x:() => 'A lone diner is scribbling notes between bites. Food blogger? Critic?', o:[
     {l:'⭐ Full VIP treatment', c:-60, fu:['critic_review', 2, 4, {vip:1}], say:'The review lands soon...'},
     {l:'🤝 Treat them like anyone', ax:{integrity:1}, fu:['critic_review', 2, 4, {vip:0}], say:'Fair is fair.'},
-    {l:'Pair a house cocktail flight', req:'drinks', c:-20, fu:['critic_review', 2, 4, {vip:2}], say:'They order a second flight.'}]},
+    {l:'Pair a house cocktail flight', req:'drinks', sc:-45, g:6, fu:['critic_review', 2, 4, {vip:2}], say:'They order a second flight.'}]},
   {id:'complaint', tag:'Guest', e:'😤', w:() => 1, setup:() => ({dish:topDish()}), t:() => 'A loud complaint', x:c => `A guest is shouting that the <b>${dn(c)}</b> is cold, and the whole room is watching.`, o:[
     {l:'🍽️ Comp the whole table', c:-75, r:0.2, say:'Grace under pressure.'},
     {l:'🙄 Stand your ground', risk:{p:0.35, win:{r:0.1, say:'The room takes your side!'}, lose:{r:-0.4, h:-15, say:'A video of the row goes viral.'}}},
@@ -499,7 +509,7 @@ const EVL = [
     {l:'🎶 Full show: cake & song', c:-50, h:15, r:0.15, m:-6, say:'Legendary night.'},
     {l:'🔇 Ask them to keep it down', r:-0.15, mod:{rating:0.15}, say:'Other diners are relieved.'},
     {l:'🍾 Sell them a party package', c:110, m:-10, say:'They spend big.'},
-    {l:'Move them to the lounge', req:'vip', c:180, say:'Bottle service!'}]},
+    {l:'Move them to the lounge', req:'vip', c:200, sc:-60, m:-12, say:'Bottle service!'}]},
   {id:'flash', tag:'Supplier', e:'📦', w:() => S.day >= 4 ? 0.7 : 0, setup:() => ({dish:topDish()}), t:() => 'Bulk stock offer', x:c => `A wholesaler offers 40 portions for <b>${dn(c)}</b> at half price, but you must buy all of it.`, o:[
     {l:'📦 Buy 40 portions', c:-80, fn:c => { S.dishes[c.dish].stock += 40; return '+40 portions.'; }, say:'Storeroom full.'},
     {l:'🙅 Pass', say:'Cash stays in the bank.'}]},
@@ -539,7 +549,7 @@ const EVL = [
   {id:'magazine', tag:'PR', e:'📰', w:() => S.day >= 6 ? 0.6 : 0, setup:() => ({}), t:() => 'Magazine feature offer', x:() => 'City Eats magazine offers a paid feature: $120 for a half-page. Results not guaranteed.', o:[
     {l:'📰 Buy the feature', c:-120, fu:['mag_result', 3, 4], say:'The issue hits stands in a few days.'},
     {l:'🙅 Save your money', say:'Maybe next time.'},
-    {l:'Get the agency to pitch it free', req:'pr', fu:['mag_result', 3, 4, {pr:1}], say:'Your PR agency works its magic.'}]},
+    {l:'Get the agency to pitch it', req:'pr', c:-60, m:-5, fu:['mag_result', 3, 4, {pr:1}], say:'Your PR agency bills a rush fee.'}]},
   {id:'poach', tag:'Staff', e:'🎣', w:() => S.day >= 8 && S.staff.length >= 2 ? 0.6 : 0, setup:() => ({s:pick(S.staff).id}), t:c => `Someone is poaching ${sn(c.s)}`, x:() => 'A hotel kitchen offered them 30% more money.', o:[
     {l:'💵 Match it: +$10/day', who:1, m:20, fn:c => { const s = st(c.s); if (s) s.wage += 10; return 'Wages +$10/day.'; }, say:'They stay!'},
     {l:'🤞 Appeal to loyalty', risk:{p:'m', win:{m:10, say:'"I\'m staying. This is home."'}, lose:{fn:c => { const s = st(c.s); if (s) { S.staff = S.staff.filter(x => x !== s); return `${esc(s.name)} left.`; } return ''; }, m:-10, say:'They hand in their apron.'}}},
@@ -564,7 +574,7 @@ const EVL = [
   {id:'noisy', tag:'Guest', e:'📢', w:() => 0.5, setup:() => ({}), t:() => 'Hen party chaos', x:() => 'A hen party of 12 is singing, spilling drinks and annoying every other table.', o:[
     {l:'🍹 Lean in: sell more drinks', c:100, mod:{rating:-0.3}, say:'Loud, but lucrative.'},
     {l:'🚪 Ask them to leave', c:-40, mod:{rating:0.3}, say:'Peace returns. Other diners tip well.'},
-    {l:'Bar party package', req:'drinks', c:150, say:'The bar takes the noise away from the room.'}]},
+    {l:'Bar party package', req:'drinks', c:170, sc:-50, g:10, mod:{rating:-0.2}, say:'The bar takes the noise away from the room.'}]},
   {id:'landlord', tag:'Business', e:'🏠', w:() => S.day >= 12 ? 0.5 : 0, setup:() => ({}), t:() => 'The landlord drops by', x:() => '"Business looks good! I\'m thinking of raising your rent."', o:[
     {l:'🤝 Sign a 1-year lease now', c:-150, fn:() => { S.story.rentLock = 1; return 'Rent hikes from missed chapters are cancelled.'; }, say:'Locked in.'},
     {l:'🍽️ Invite him to dinner', c:-40, risk:{p:0.5, win:{say:'He forgot all about it.'}, lose:{fn:() => { S.story.rentHikes = (S.story.rentHikes || 0) + 1; return 'Rent +10%.'; }, say:'He raised it anyway.'}}},
@@ -572,19 +582,114 @@ const EVL = [
   {id:'vegan', tag:'Trend', e:'🥦', w:() => S.day >= 7 ? 0.5 : 0, setup:() => ({}), t:() => 'Vegan crowd', x:() => 'A vegan running club wants a plant-based option, tonight.', o:[
     {l:'🥦 Invent a vegan dish on the spot', risk:{p:'q', win:{h:18, reg:2, say:'New regulars!'}, lose:{r:-0.15, say:'Sad salad.'}}},
     {l:'🥗 Side salads only', r:-0.1, say:'They leave hungry.'},
-    {l:'Herb garden tasting plate', req:'garden', h:15, reg:2, r:0.15, say:'They\'re obsessed.'}]},
+    {l:'Herb garden tasting plate', req:'garden', h:15, reg:2, r:0.15, sc:-30, m:-8, say:'They\'re obsessed.'}]},
   {id:'highroller', tag:'VIP', e:'🎩', w:() => has('vip') ? 1.2 : 0, setup:() => ({}), t:() => 'A high roller arrives', x:() => 'A billionaire walks in and asks, "What\'s the most expensive thing you can make?"', o:[
     {l:'💎 10-course surprise menu', risk:{p:'q', win:{c:380, r:0.3, say:'"Magnificent." He tips $100.'}, lose:{c:-60, r:-0.2, say:'He leaves after course 3.'}}},
     {l:'🍷 Best table, best wine', c:180, say:'A very good night.'},
-    {l:'Chef\'s Table private dinner', req:'ctable', c:260, r:0.2, h:15, say:'He wants to fund your second restaurant.'}]},
+    {l:'Chef\'s Table private dinner', req:'ctable', m:-12, risk:{p:'qm', win:{c:300, r:0.25, h:15, say:'He wants to fund your second restaurant.'}, lose:{c:-80, r:-0.2, say:'He sent back the wagyu.'}}}]},
   {id:'patioevt', tag:'Weather', e:'☀️', w:() => has('patio') ? 0.8 : 0, setup:() => ({}), t:() => 'Perfect patio evening', x:() => 'Golden sunset, warm breeze. Everyone wants to sit outside.', o:[
     {l:'⛱️ Open every patio table', m:-10, mod:{guests:1.3, tips:1.2}, say:'Al fresco heaven.'},
     {l:'🎻 Hire a busker', c:-35, h:15, mod:{rating:0.25}, say:'Magic.'},
-    {l:'🍹 Sunset cocktail hour', req:'drinks', c:130, say:'Pink drinks, pink sky.'}]}
+    {l:'🍹 Sunset cocktail hour', req:'drinks', c:150, sc:-45, m:-8, g:8, say:'Pink drinks, pink sky.'}]}
 ];
 const EV = Object.fromEntries(EVL.map(e => [e.id, e]));
 /* ---- multi-day consequence chains ---- */
 const FU = {
+
+  /* ===== v12 recurring character arcs (3 steps) ===== */
+  dev_1:{card:{start:1, tag:'Uncle Dev', e:'🧔', t:() => 'Uncle Dev\'s big idea', x:() => '"Sunday supper club! Family recipes, long tables, my playlist. I just need $80 for decorations."', o:[
+    {l:'💸 Back him ($80)', c:-80, h:8, fu:['dev_2a', 2, 3], say:'Dev hugs you so hard your back clicks.'},
+    {l:'🙅 Not right now', m:-4, r:0.02, fu:['dev_2b', 2, 3], say:'Dev goes quiet. "Fine. FINE."'},
+    {l:'🤝 Let him run it for 30% cut', c:-30, risk:{p:0.55, win:{h:12, say:'He actually has a plan.'}, lose:{r:-0.08, say:'His playlist is 4 hours of sea shanties.'}}, fu:['dev_2a', 2, 3, {cut:1}]}]}},
+  dev_2a:{card:{tag:'Uncle Dev', e:'🧔', t:() => 'The supper club is packed... with cousins', x:() => 'Dev invited 40 relatives. Most of them expect to eat for free.', nx:['dev_3', 2, 4], o:[
+    {l:'💰 Charge family half price', c:70, r:-0.08, m:-5, say:'Auntie Priti will remember this.'},
+    {l:'🎉 Feed them all free', c:-90, h:15, reg:2, cx:{love:1}, say:'Forty people chanting your name.'},
+    {l:'🚪 Cap it at 20 seats', c:30, h:5, risk:{p:'m', win:{say:'Calm, profitable, nice.'}, lose:{r:-0.1, say:'Cousin Raj starts a scene at the door.'}}}]}},
+  dev_2b:{card:{tag:'Uncle Dev', e:'🧔', t:() => 'Dev took his supper club to Maison Roux', x:() => 'Vivienne is hosting Uncle Dev\'s Sunday supper club. Your family is eating at your rival\'s.', nx:['dev_3', 2, 4], o:[
+    {l:'🙏 Win him back ($60 + an apology)', c:-60, h:6, cx:{love:1}, say:'"I knew you\'d come round, beta."'},
+    {l:'😤 Let him go', r:-0.1, m:-6, say:'Family WhatsApp has gone very quiet.'},
+    {l:'🍛 Launch a rival family night', c:-40, risk:{p:'q', win:{h:14, reg:1, say:'Your dal beats theirs.'}, lose:{r:-0.12, say:'Half-empty room.'}}}]}},
+  dev_3:{end:1, auto:c => c.love ? ['🧔', '<b>Uncle Dev\'s supper club video hit the family group chat... and then everyone\'s feeds.</b> ' + applyEff({h:20, reg:2, c:60}), 'good'] : (Math.random() < 0.5 ? ['🧔', '<b>Dev shows up with 6 friends</b> and pays full price, grumbling. ' + applyEff({c:80}), 'good'] : ['🧔', '<b>Dev told the whole street you\'re "too corporate now".</b> ' + applyEff({h:-10, r:-0.08}), 'bad'])},
+
+  grace_1:{card:{start:1, tag:'Grace', e:'👵', t:() => 'Grace\'s knitting circle', x:() => '"Twelve of us, every Tuesday. We only want tea and scones, dear. At a discount?"', o:[
+    {l:'🫖 Yes, half-price tea', c:-35, reg:2, fu:['grace_2a', 2, 3], say:'Twelve delighted grandmas.'},
+    {l:'💷 Full price, sorry', c:25, h:-4, fu:['grace_2b', 2, 3], say:'Grace purses her lips.'},
+    {l:'🧶 Free if they knit staff aprons', m:6, c:-20, fu:['grace_2a', 2, 3, {aprons:1}], say:'Your team will look adorable.'}]}},
+  grace_2a:{card:{tag:'Grace', e:'👵', t:() => 'Grace wants a charity bake sale', x:() => '"For the children\'s hospital. In your dining room. On Saturday night."', nx:['grace_3', 2, 4], o:[
+    {l:'❤️ Host it (lose half a dinner)', mod:{guests:0.6}, h:15, cx:{big:1}, say:'The room smells of lemon drizzle.'},
+    {l:'🌿 Host it, but only 1 hour', mod:{guests:0.85}, h:6, cx:{big:1}, risk:{p:0.6, win:{say:'Tight and lovely.'}, lose:{r:-0.08, say:'Grace is cross it was so short.'}}},
+    {l:'🙅 Too busy, sorry', c:20, reg:-1, r:-0.06, say:'Grace takes the bake sale to the church hall.'}]}},
+  grace_2b:{card:{tag:'Grace', e:'👵', t:() => 'Grace has written to the street newsletter', x:() => '"A once-friendly cafe has forgotten its neighbours." Ouch.', nx:['grace_3', 2, 4], o:[
+    {l:'🧁 Apologise with free scones ($35)', c:-35, cx:{big:0}, h:4, say:'"Well. These ARE good."'},
+    {l:'📝 Write a reply letter', risk:{p:0.45, win:{h:12, say:'The street takes your side.'}, lose:{r:-0.15, say:'It reads as defensive.'}}},
+    {l:'🤷 Ignore it', r:-0.12, say:'Some regulars quietly stop coming.'}]}},
+  grace_3:{end:1, auto:c => c.big ? ['👵', '<b>The bake sale raised $600 for the hospital</b> and the local paper put your shopfront on page 3. ' + applyEff({r:0.25, h:15, reg:2}), 'good'] : ['👵', 'Grace\'s circle is back, knitting in the corner. Peace is restored. ' + applyEff({reg:1, h:4}), 'good']},
+
+  rosa_1:{card:{start:1, tag:'Rosa', e:'👩‍🌾', t:() => 'Rosa\'s bumper tomato crop', x:() => '"60 kilos of heirloom tomatoes. Yours for $70, but they won\'t last."', o:[
+    {l:'🍅 Buy the lot ($70)', c:-70, q:12, fu:['rosa_2a', 2, 3], say:'Your walk-in fridge glows red.'},
+    {l:'🧺 Just 15 kilos ($25)', c:-25, q:4, fu:['rosa_2b', 2, 3, {half:1}], say:'Rosa looks a bit disappointed.'},
+    {l:'🙅 Pass', h:-3, fu:['rosa_2b', 2, 3], say:'"Maison Roux will take them," she shrugs.'}]}},
+  rosa_2a:{card:{tag:'Rosa', e:'👩‍🌾', t:() => '30 kilos of tomatoes are going soft', x:() => 'You bought too many. They\'ll be compost in two days.', nx:['rosa_3', 2, 4], o:[
+    {l:'🫙 Make sauce all night', m:-14, q:10, cx:{sauce:1}, say:'Your team stirs pots until 2am.'},
+    {l:'🎁 Give them to regulars', reg:2, c:-10, say:'Free tomato bags at the door.'},
+    {l:'🍅 Tomato-everything special', mod:{rating:-0.15}, c:60, risk:{p:'q', win:{h:10, say:'A hit!'}, lose:{r:-0.1, say:'Too much tomato.'}}}]}},
+  rosa_2b:{card:{tag:'Rosa', e:'👩‍🌾', t:() => 'Vivienne\'s tomato menu is the talk of the street', x:() => 'Maison Roux bought Rosa\'s crop. Their tomato tart is all over social media.', nx:['rosa_3', 2, 4], o:[
+    {l:'🥗 Counter with your own special', c:-40, risk:{p:'q', win:{h:15, say:'Yours is better. Everyone says so.'}, lose:{r:-0.12, say:'Copycat, say the comments.'}}},
+    {l:'📞 Pre-order Rosa\'s next crop ($50)', c:-50, cx:{sauce:1}, say:'First pick next time.'},
+    {l:'🤷 Let them have it', h:-10, say:'Your lunch is quiet today.'}]}},
+  rosa_3:{end:1, auto:c => c.sauce ? ['👩‍🌾', '<b>Your jarred tomato sauce is flying off the counter.</b> Rosa wants to co-brand it. ' + applyEff({c:120, h:8}), 'good'] : ['👩‍🌾', 'Rosa drops by with a crate of basil: "No hard feelings." ' + applyEff({q:6}), 'good']},
+
+  viv_1:{card:{start:1, tag:'Vivienne', e:'👩‍🍳', t:() => 'Vivienne proposes a festival stall', x:() => '"The street food festival is in 3 days. Share a stall with me? Or... compete."', o:[
+    {l:'🤝 Share her stall ($60)', c:-60, fu:['viv_2a', 2, 3], say:'An uneasy alliance.'},
+    {l:'⚔️ Run your own stall ($100)', c:-100, h:6, fu:['viv_2b', 2, 3], say:'It\'s on.'},
+    {l:'🙅 Skip the festival', m:4, r:-0.06, fu:['viv_2b', 2, 3, {skip:1}], say:'Your team gets a quiet day. The street notices.'}]}},
+  viv_2a:{card:{tag:'Vivienne', e:'👩‍🍳', t:() => 'Vivienne is taking credit for your dish', x:() => 'At the festival she tells a TV crew your signature dish is "her recipe".', nx:['viv_3', 2, 4], o:[
+    {l:'🎤 Call it out on the mic', risk:{p:0.5, win:{r:0.3, h:15, say:'The crowd cheers for you.'}, lose:{r:-0.25, say:'You look petty on camera.'}}, cx:{war:1}},
+    {l:'🤐 Let it slide, sell more', c:120, m:-10, say:'You sell out by 3pm.'},
+    {l:'🍽️ Cook it live, side by side', m:-8, risk:{p:'q', win:{h:20, r:0.15, say:'Yours wins the taste test.'}, lose:{h:-8, say:'Hers looks better on TV.'}}}]}},
+  viv_2b:{card:{tag:'Vivienne', e:'👩‍🍳', t:c => c.skip ? 'Vivienne won the festival' : 'Festival day: you vs Maison Roux', x:c => c.skip ? 'She\'s handing out 2-for-1 vouchers for Maison Roux to YOUR regulars.' : 'Your stalls are side by side. The crowd is torn.', nx:['viv_3', 2, 4], o:[
+    {l:'💸 Slash prices', c:60, r:-0.1, say:'Volume, not glory.'},
+    {l:'🔥 Out-cook her', c:-30, risk:{p:'q', win:{c:180, h:18, say:'The queue is all yours.'}, lose:{c:-50, h:-6, say:'Her stall wins the day.'}}},
+    {l:'🎟️ Counter-voucher your regulars ($50)', c:-50, reg:1, say:'Loyalty holds.'}]}},
+  viv_3:{end:1, auto:c => Math.random() < (c.war ? 0.4 : 0.65) ? ['👩‍🍳', '<b>A bottle of wine arrives from Maison Roux.</b> The note says "Respect. — V." ' + applyEff({h:10, m:6}), 'good'] : ['👩‍🍳', '<b>Vivienne has poached your supplier</b> for a week. Prices up. ' + applyEff({c:-60}), 'bad']},
+
+  hugo_1:{card:{start:1, tag:'Hugo Blackwood', e:'📰', t:() => 'Hugo\'s assistant calls', x:() => '"Mr Blackwood is writing a \'Hidden Kitchens\' list. He\'d like your secret recipe for a sidebar."', o:[
+    {l:'📜 Share your secret recipe', h:12, q:-4, fu:['hugo_2', 2, 3, {shared:1}], say:'Your family will never forgive you.'},
+    {l:'🙅 Decline politely', r:0.02, fu:['hugo_2', 2, 3], say:'"Mr Blackwood will remember this."'},
+    {l:'🎁 Send a tasting box instead ($45)', c:-45, fu:['hugo_2', 2, 3, {box:1}], say:'Hand-delivered.'}]}},
+  hugo_2:{card:{tag:'Hugo Blackwood', e:'📰', t:() => 'Hugo booked a surprise table', x:c => (c.shared ? 'He liked the sidebar. ' : c.box ? 'He liked the tasting box. ' : 'He\'s curious. ') + 'Tomorrow, 7pm. He\'ll be writing.', nx:['hugo_3', 2, 4], o:[
+    {l:'🌙 Prep all night', m:-15, q:10, cx:{prep:1}, say:'Your chef is running on espresso.'},
+    {l:'🍷 Comp his whole table ($80)', c:-80, cx:{prep:1, comp:1}, say:'Expensive. Possibly wise.'},
+    {l:'😎 Cook as normal', m:4, say:'Confidence is a flavour.'}]}},
+  hugo_3:{end:1, auto:c => { const p = pOf('qm') + (c.prep ? 0.15 : 0) + (c.shared ? 0.05 : 0); if (Math.random() < p) { S.story.hugo.push(4); return ['📰', '<b>Hugo\'s column: "A quiet triumph." ★★★★</b> ' + applyEff({r:0.3, h:20}), 'good']; } S.story.hugo.push(2.5); return ['📰', '<b>Hugo\'s column: "Promising, but not there yet." ★★½</b> ' + applyEff({r:-0.15, h:-5}), 'bad']; }},
+
+  steve_1:{card:{start:1, tag:'Shady Steve', e:'🕶️', t:() => 'Steve\'s "warehouse clearance"', x:() => '"20 bottles of fancy wine. $5 each. Totally legit. Don\'t ask."', o:[
+    {l:'🍷 Buy all 20 ($100)', c:-100, fu:['steve_2a', 2, 3], say:'The labels are... in a language you can\'t place.'},
+    {l:'🙅 No thanks, Steve', fu:['steve_2b', 2, 3], m:-2, say:'"Your loss, chief."'},
+    {l:'🔍 Buy 5 to "test" ($25)', c:-25, fu:['steve_2a', 2, 3, {few:1}], say:'Cautious crime.'}]}},
+  steve_2a:{card:{tag:'Shady Steve', e:'🕵️', t:() => 'A man in a suit asks about your wine', x:() => '"Lovely bottle. Where did you get it? Got a receipt?"', nx:['steve_3', 2, 4], o:[
+    {l:'🧾 "Here\'s my receipt" (you have none)', risk:{p:0.4, win:{say:'He nods and leaves.'}, lose:{c:-150, r:-0.2, say:'Trading Standards. Fine issued.'}}},
+    {l:'🥂 Pour him a glass, change the subject', c:-20, risk:{p:0.7, win:{cx:{wine:1}, say:'He loves it. Asks to buy a case.'}, lose:{r:-0.1, say:'He takes a photo of the label.'}}, cx:{wine:1}},
+    {l:'🚮 Pour the lot down the drain', c:-10, m:-4, say:'Your bartender weeps.'}]}},
+  steve_2b:{card:{tag:'Shady Steve', e:'🕶️', t:() => 'Steve needs "a little favour"', x:() => '"Store some boxes in your basement for a week. $100 cash. What\'s in them? Boxes."', nx:['steve_3', 2, 4], o:[
+    {l:'📦 Take the $100', c:100, cx:{boxes:1}, say:'The boxes hum faintly.'},
+    {l:'🙅 Absolutely not', m:3, say:'Steve mutters and leaves.'},
+    {l:'💰 Ask for $200', risk:{p:0.5, win:{c:200, cx:{boxes:1}, say:'He pays. Uh oh.'}, lose:{h:-6, say:'Steve tells everyone you\'re greedy.'}}, cx:{boxes:1}}]}},
+  steve_3:{end:1, auto:c => c.boxes ? (Math.random() < 0.5 ? ['🚨', '<b>Police raid the basement.</b> The boxes were knock-off handbags. ' + applyEff({c:-120, r:-0.3}), 'bad'] : ['🕶️', 'Steve collects the boxes. "Pleasure doing business." Phew. ' + applyEff({m:-3}), '']) : c.wine ? ['🍷', '<b>Steve\'s mystery wine is a hit.</b> Guests keep asking for "the weird one". ' + applyEff({c:90, h:6}), 'good'] : ['🕶️', 'Steve has moved on to selling "designer" aprons. You dodged it. ' + applyEff({m:3}), 'good']},
+
+  vip_1:{card:{start:1, tag:'VIP Regulars', e:'💎', t:() => 'The Hendersons want a standing table', x:() => '"Every Friday, our usual table, by the window. We tip well."', o:[
+    {l:'🪑 Reserve your best table weekly', mod:{guests:0.92}, c:60, fu:['vip_2a', 2, 3], say:'A brass plaque, even.'},
+    {l:'🚶 First come, first served', h:-3, fu:['vip_2b', 2, 3], say:'Mrs Henderson raises one eyebrow.'},
+    {l:'💳 Reserve it for a $50 fee', c:50, risk:{p:0.5, win:{say:'"Worth every penny."'}, lose:{r:-0.08, say:'"How vulgar."'}}, fu:['vip_2a', 2, 3]}]}},
+  vip_2a:{card:{tag:'VIP Regulars', e:'💎', t:() => 'The Hendersons\' anniversary', x:() => '"Our 40th. Something special, off-menu. Surprise us."', nx:['vip_3', 2, 4], o:[
+    {l:'🎂 Go all out ($70)', c:-70, m:-8, cx:{wow:1}, say:'Seven courses and a string quartet (your waiter with a violin).'},
+    {l:'🍰 Standard menu + a cake', c:-15, say:'Sweet and simple.'},
+    {l:'🎻 Rent the whole room ($0, lose walk-ins)', mod:{guests:0.7}, cx:{wow:1}, h:8, say:'Candles everywhere.'}]}},
+  vip_2b:{card:{tag:'VIP Regulars', e:'💎', t:() => 'The Hendersons went to Maison Roux', x:() => 'Your best tippers had dinner at your rival last Friday.', nx:['vip_3', 2, 4], o:[
+    {l:'💌 Send a handwritten voucher ($40)', c:-40, cx:{wow:0}, reg:1, say:'"How thoughtful."'},
+    {l:'🍾 Invite them to a private tasting ($90)', c:-90, cx:{wow:1}, say:'They accept.'},
+    {l:'🤷 Let them go', reg:-1, h:-4, say:'They were a lot of work anyway.'}]}},
+  vip_3:{end:1, auto:c => c.wow ? (Math.random() < pOf('q') + 0.1 ? ['💎', '<b>The Hendersons tipped $200</b> and brought their whole bridge club. ' + applyEff({c:200, reg:3}), 'good'] : ['💎', 'The Hendersons were "satisfied". Polite tip. ' + applyEff({c:40}), '']) : ['💎', 'The Hendersons pop in for coffee. Small tip, warm smiles. ' + applyEff({c:30, reg:1}), 'good']},
   infl_post:{auto:c => { const good = c.comped ? Math.random() < pOf('q') + 0.15 : Math.random() < 0.35;
     if (good) return ['📱', '<b>The influencer\'s post went viral!</b> "Hidden gem alert." ' + applyEff({h:25, r:0.25}), 'good'];
     return ['📱', c.comped ? '<b>The influencer posted...</b> a lukewarm "it was okay". ' + applyEff({h:-5}) : '<b>The influencer posted a scathing thread</b> about your "rude, overpriced" place. ' + applyEff({h:-20, r:-0.3}), 'bad']; }},
@@ -632,7 +737,7 @@ function quality() {
 const rentMult = () => 1 + 0.08 * Math.min(5, Math.floor((cday() - 1) / 14)) + (S.story.rentLock ? 0 : 0.1 * (S.story.rentHikes || 0));
 const rentBase = () => Math.round((36 + S.up.tables * 6 + (S.up.hall ? 45 : 0) + (S.up.patio ? 20 : 0) + (S.up.vip ? 60 : 0)) * rentMult());
 const bills = () => rentBase() + 14 + S.up.mkt * 8 + (S.up.pr ? 15 : 0);
-const demand = kind => Math.max(1, 5 + (S.rep - 1.5) * 3.4 + S.hype * 0.09 + S.up.mkt * 2 + S.regulars * 0.35 + (quality() - 50) * 0.08 + (S.up.pr ? 3 : 0)) * (kind === 'lunch' ? 0.9 : 1.15) * season().g;
+const demand = kind => Math.max(1, 5 + (S.rep - 1.5) * 3.4 + S.hype * 0.09 + S.up.mkt * 2 + S.regulars * 0.35 + (quality() - 50) * 0.08 + (morale() - 60) * 0.06 - (S.wear || 0) * 0.14 + (S.up.pr ? 3 : 0)) * (kind === 'lunch' ? 0.9 : 1.15) * season().g;
 function load() {
   try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); if (d && d.v >= 10 && d.dishes && d.staff && d.story && CUISINES[d.cuisine]) {
     d.v = VERSION; for (const k of Object.keys(UPS)) if (d.up[k] == null) d.up[k] = 0;
@@ -646,12 +751,14 @@ function cardDef(p) {
   const flt = a => a.filter(o => !o.req || has(o.req));
   if (p.src === 'lunch') { const L = LUNCH.find(x => x.id === p.id); return {tag:'Kitchen Call', cls:'kitchen', e:L.e, title:() => L.t, text:L.x, raw:() => flt(L.o)}; }
   if (p.src === 'ev') { const v = EV[p.id]; return {tag:v.tag, cls:'', e:v.e, title:v.t, text:v.x, raw:() => flt(v.o)}; }
-  if (p.src === 'fu') { const f = FU[p.id].card; return {tag:'Consequence · ' + f.tag, cls:'chain', e:f.e, title:f.t, text:f.x, raw:() => flt(f.o)}; }
+  if (p.src === 'fu') { const f = FU[p.id].card; return {tag:(f.start ? 'Story Arc · ' : 'Consequence · ') + f.tag, cls:'chain', e:f.e, title:f.t, text:f.x, raw:() => flt(f.o)}; }
   if (p.src === 'beat') { const b = BEATS.find(x => x.day === p.id); const who = b.who ? b.who() : (CHARS[b.ch] || {emoji:'👨‍🍳', name:'Your kitchen', role:'Awards prep'}); return {tag:'Story', cls:'story', e:who.emoji, who, title:b.title, text:b.text, raw:b.opts}; }
   const s = SCRIPTED[p.id]; return {tag:s.tag, cls:'good', e:s.e, who:s.who && s.who(), title:s.title, text:s.text, raw:s.opts};
 }
-const optLabel = o => o.req ? UNL[o.req] + ': ' + o.l.replace(/^\p{Extended_Pictographic}\S*\s/u, '') : o.l;
-const optCost = o => o.f ? (o.cost || 0) : (o.c < 0 ? -scash(o.c) : 0);
+const ARC_IDS = ['dev', 'grace', 'rosa', 'viv', 'hugo', 'steve', 'vip'];
+function fuMark() { (S.fuLog = S.fuLog || []).push(S.day); }
+const optLabel = o => o.req ? '✨ ' + UNL[o.req] + ': ' + o.l.replace(/^\p{Extended_Pictographic}\S*\s/u, '') : o.l;
+const optCost = o => o.f ? (o.cost || 0) : (o.c < 0 ? -scash(o.c) : 0) + (o.sc ? -scash(o.sc) : 0);
 const SHRUG = {l:'🤷 Can\'t afford any of it', r:-0.05, say:'You shrug and carry on.'};
 const shown = p => { const r = rawOpts(p); const a = (p.ord || r.map((_, i) => i)).map(k => r[k]).filter(Boolean); if (a.length && a.every(o => optCost(o) && S.money < optCost(o))) a.push(SHRUG); return a; };
 function showPending() {
@@ -666,8 +773,9 @@ function choose(i) {
   if (optCost(o) && S.money < optCost(o)) { toast('Not enough cash for that one!'); return; }
   const out = o.f ? o.f(p.ctx) || '' : applyOpt(o, p.ctx);
   log(o.req ? '✨' : '👉', `<b>${esc(optLabel(o).replace(/^\S+\s/, ''))}</b> · ${out}`, o.req ? 'good' : 'choice');
+  if (p.src === 'fu') { const fd = FU[p.id].card; if (!fd.start) fuMark(); if (fd.nx && !o.fu) { const [nid, a, b] = fd.nx; S.followups.push({id:nid, day:S.day + ri(a, b), ctx:Object.assign({}, p.ctx, o.cx || {})}); } }
   S.xp += 5; S.pending = null; hideModal(); sfx('tap');
-  if (p.src === 'lunch') finishShift('lunch');
+  if (p.src === 'lunch' || p.shift === 'lunch') finishShift('lunch');
   else if (p.src === 'ev' || p.src === 'script' || p.src === 'fu') finishShift('dinner');
   else { checkLevel(); if (S.pendingEnding) { const e = S.pendingEnding; S.pendingEnding = null; finishEnding(e); } }
   save(); render();
@@ -681,9 +789,19 @@ function openDay() {
   shiftHd('☀️ Lunch Rush');
   log('🚪', `Doors open: <b>${tables()} tables</b>, <b>${on.length} dishes</b>.`);
   S.phase = 'lunch'; sfx('tap');
-  const L = S.day === 1 ? LUNCH[0] : bagPick(LUNCH); if (S.day === 1) S.recent[L.id] = 1;
-  S.pending = mkPending('lunch', L.id, {dish:topDish()});
+  const dueL = S.day > 1 && (S.followups || []).filter(f => f.day <= S.day && FU[f.id] && FU[f.id].card).sort((a, b) => a.day - b.day)[0];
+  if (dueL) { S.followups = S.followups.filter(f => f !== dueL); S.pending = mkPending('fu', dueL.id, dueL.ctx); S.pending.shift = 'lunch'; }
+  else { const L = S.day === 1 ? LUNCH[0] : bagPick(LUNCH); if (S.day === 1) S.recent[L.id] = 1;
+  S.pending = mkPending('lunch', L.id, {dish:topDish()}); }
   save(); render(); showPending();
+}
+const WALK = {tables:['the room was full', 'no table opened up', 'every seat was taken', 'the queue got too long', 'they couldn\'t get a table'], kitchen:['the kitchen was swamped', 'food took too long', 'the pass backed up'], servers:['nobody took their order', 'service was too slow', 'the floor was short-handed'], pricey:['prices put them off', 'they balked at the menu prices', 'too pricey for them']};
+const WALK_FIX = {tables:'Extra Table helps', kitchen:'hire a Chef', servers:'hire a Server', pricey:'check Menu prices'};
+function walkTxt(r) {
+  const lost = r.turned + r.pricey; if (!lost) return '';
+  const k = r.pricey > r.turned ? 'pricey' : (WALK[r.neck] ? r.neck : 'servers');
+  S.walkN = (S.walkN || 0) + 1; const v = WALK[k][S.walkN % WALK[k].length];
+  return ` <span class="neg">🚪 ${lost} left: ${v}${S.walkN % 3 === 1 ? ' (' + WALK_FIX[k] + ')' : ''}.</span>`;
 }
 function finishShift(kind) {
   const r = runShift(kind), T = S.today, nm = kind === 'lunch' ? 'Lunch' : 'Dinner';
@@ -694,10 +812,8 @@ function finishShift(kind) {
   S.xp += r.served;
   const cnt = {}; r.ex.forEach(() => {}); const star = Object.entries(T.dishes).sort((a, b) => b[1] - a[1])[0];
   const avgR = r.ratings.length ? avg(r.ratings) : 0, mood = avgR >= 4 ? 'Guests were raving 🤩' : avgR >= 3.3 ? 'Guests were happy 😊' : avgR >= 2.6 ? 'Guests were lukewarm 😐' : 'Guests were grumbling 😠';
-  log(kind === 'lunch' ? '☀️' : '🌙', `<b>${nm}: ${r.served} guests</b> · <span class="pos">+$${Math.round(r.sales + r.drinks)}</span> sales · <span class="pos">+$${Math.round(r.tips)}</span> tips. ${mood}.${star ? ` Star dish: ${DISH[star[0]].emoji} <b>${esc(DISH[star[0]].name)}</b>.` : ''}`, 'sum');
+  log(kind === 'lunch' ? '☀️' : '🌙', `<b>${nm}: ${r.served} guests</b> · <span class="pos">+$${Math.round(r.sales + r.drinks)}</span> sales · <span class="pos">+$${Math.round(r.tips)}</span> tips. ${mood}.${star ? ` Star dish: ${DISH[star[0]].emoji} <b>${esc(DISH[star[0]].name)}</b>.` : ''}${walkTxt(r)}`, 'sum');
   S.lastNeck = r.turned ? r.neck : null;
-  const lost = r.turned + r.pricey;
-  if (lost) log('🚪', `${lost} guest${lost === 1 ? '' : 's'} walked away: ${r.pricey > r.turned ? 'prices too high (check Menu)' : r.neck === 'tables' ? 'no free table (Upgrades → Extra Table)' : r.neck === 'kitchen' ? 'kitchen swamped (hire a Chef)' : 'not enough servers (hire a Server)'}.`, 'bad');
   if (r.ranOut.length) log('📦', `Sold out of <b>${r.ranOut.map(id => esc(DISH[id].name)).join(', ')}</b>${r.out ? `, ${r.out} guests couldn't order` : ''}. Restock in Menu.`, 'bad');
   if (kind === 'lunch') { S.phase = 'afternoon'; checkLevel(); }
   else { if (F().criticDay === S.day) hugoReview(); closeDay(); }
@@ -712,7 +828,8 @@ function startDinner() {
   if (S.pending) { save(); render(); showPending(); } else { finishShift('dinner'); save(); render(); }
 }
 function closeDay() {
-  const T = S.today, rb = bills(), wg = wages(); let dev = 0, partner = 0;
+  const T = S.today, grime = Math.max(0, Math.round(((S.wear || 0) - 4) * 4.5)), slack = S.staff.filter(x => x.morale < 50).length * 10, rb = bills() + grime + slack, wg = wages(); let dev = 0, partner = 0;
+  if (grime + slack) log('🧽', `${grime ? 'Grubby kitchen: spoiled stock & breakages' : ''}${grime && slack ? ' · ' : ''}${slack ? 'Unhappy staff cutting corners' : ''} <span class="neg">−${grime + slack}</span>.`, 'bad');
   if (S.story.devDebt > 0) { dev = Math.min(25, S.story.devDebt); S.story.devDebt -= dev; }
   const food = T.sales + T.drinks, op = food + T.tips - T.cogs - rb - wg;
   if (F().devPartner && op > 0) partner = Math.round(op * 0.1);
@@ -729,7 +846,7 @@ function closeDay() {
   S.staff.forEach(s => { s.morale = clamp(s.morale - 4 - (T.busy ? 2 : 0) + (cheer ? 2 : 0), 0, 100); s.days++; s.praised = 0; s.trained = 0; });
   const quitter = S.staff.find(s => s.morale < 25 && Math.random() < 0.5);
   if (quitter) { S.staff = S.staff.filter(s => s !== quitter); log('😤', `<b>${esc(quitter.name)} quit!</b> Morale was too low. Praise, train or give raises to keep your team.`, 'bad'); sfx('bad'); }
-  S.wear = Math.min(25, (S.wear || 0) + 1);
+  S.wear = Math.min(30, (S.wear || 0) + 1.5);
   S.qMod = Math.round((S.qMod || 0) * 0.5);
   if (!F().vivBought && !F().merged) S.story.vivRep = clamp(S.story.vivRep + (3.9 - S.story.vivRep) * 0.03, 1.5, 4.9);
   const profit = op - partner;
@@ -762,7 +879,9 @@ function nextDay() {
   if ((c - 1) % 21 === 0 && c > 1) log(season().e, `<b>${season().n} has arrived.</b>`);
   const due = (S.followups || []).filter(f => f.day <= S.day && FU[f.id] && FU[f.id].auto);
   S.followups = (S.followups || []).filter(f => !due.includes(f));
-  due.forEach(f => { const r = FU[f.id].auto(f.ctx); if (r) { log(r[0], r[1], r[2] + ' chain'); sfx(r[2] === 'good' ? 'good' : r[2] === 'bad' ? 'bad' : 'tap'); } });
+  due.forEach(f => { fuMark(); if (FU[f.id].end) { S.arc = null; S.nextArc = S.day + ri(1, 2); } const r = FU[f.id].auto(f.ctx); if (r) { log(r[0], r[1], r[2] + ' chain'); sfx(r[2] === 'good' ? 'good' : r[2] === 'bad' ? 'bad' : 'tap'); } });
+  if (S.arc && S.day - (S.arcDay || 0) > 14) S.arc = null;
+  if (!S.ending && S.day >= 3 && !S.arc && S.day >= (S.nextArc || 3)) { let pool = ARC_IDS.filter(a => !(S.arcsDone || []).includes(a)); if (!pool.length) { S.arcsDone = []; pool = ARC_IDS.slice(); } const a = pool[ri(0, pool.length - 1)]; S.arcsDone = (S.arcsDone || []).concat(a); S.arc = a; S.arcDay = S.day; S.followups.push({id:a + '_1', day:S.day, ctx:{}}); }
   const tips = {2:'Tip: staff morale drops every day. <b>Praise</b> them in Staff (free!) to keep them fast and loyal.', 3:'Tip: guests walking away? <b>Upgrades</b> → Extra Table seats more people.', 6:'Tip: the kitchen gets grubby over time and Food Quality slips. Book a <b>Deep Clean</b> in Staff.'};
   if (tips[S.day]) log('💡', tips[S.day]);
   if ((S.wear || 0) >= 10 && S.day % 4 === 0) log('🧽', `The kitchen is getting grubby (Food Quality −${Math.round(S.wear * 0.8)}). Book a Deep Clean in Staff.`, 'bad');
@@ -793,7 +912,7 @@ function sfx(n) {
   } catch (e) {}
 }
 function celebrate() {
-  const fx = $('#fx'); if (!fx) return; const E2 = ['🎉', '✨', '⭐', '🎊', '💰'];
+  const fx = $('#conf'); if (!fx) return; const E2 = ['🎉', '✨', '⭐', '🎊', '💰'];
   for (let i = 0; i < 16; i++) { const d = document.createElement('div'); d.className = 'conf'; d.textContent = pick(E2); d.style.left = rnd(5, 92) + '%'; d.style.animationDelay = rnd(0, 0.35) + 's'; fx.appendChild(d); setTimeout(() => d.remove(), 1900); }
 }
 function floatCash(n) {
@@ -802,7 +921,9 @@ function floatCash(n) {
   d.style.top = Math.max(2, r.top - 2) + 'px'; d.style.right = Math.max(4, innerWidth - r.left + 6) + 'px';
   $('#fx').appendChild(d); const kill = () => d.remove(); d.addEventListener('animationend', kill); setTimeout(kill, 1300);
 }
-function showModal(html, cls) { modal.innerHTML = '<div class="card' + (cls ? ' ' + cls : '') + '">' + html + '</div>'; modal.classList.remove('hidden'); modal.scrollTop = 0; }
+function showModal(html, cls) { modal.innerHTML = '<div class="card' + (cls ? ' ' + cls : '') + '">' + html + '</div>'; modal.classList.remove('hidden'); modal.scrollTop = 0; $fx(); setupCue(); }
+function $fx() { document.querySelectorAll('#fx .toast').forEach(d => d.remove()); if (tBusy) { tBusy = false; } }
+function setupCue() { const b = modal.querySelector('.cbody'), c = modal.querySelector('.scue'); if (!b || !c) return; const upd = () => c.classList.toggle('hidden', b.scrollHeight - b.clientHeight - b.scrollTop < 8); requestAnimationFrame(upd); b.addEventListener('scroll', upd, {passive:true}); }
 function showSummary() {
   const sm = S.summary; if (!sm) return; const r = sm.rec;
   showModal(`<div class="cbody"><span class="ctag good">Day ${sm.d} Closed</span><div class="cbig">${r.profit >= 0 ? '🎉' : '😬'}</div>
@@ -821,7 +942,7 @@ function showSummary() {
     <div class="kv"><span>💰 Cash on hand</span><b>${fmt(r.cash)}</b></div>
     <div class="chips">${deltaChips(sm.delta)}</div>
     ${sm.red ? `<p class="note">🏦 Bank warning ${sm.red}/3: you're in the red. Three red days in a row and the bank closes you down!</p>` : ''}</div>
-    <div class="cfoot"><button class="btn wide" data-act="sumok">Continue</button></div>`, 'sticky');
+    <div class="scue hidden" aria-hidden="true"><span>↓ Scroll for more</span></div><div class="cfoot"><button class="btn wide" data-act="sumok">Continue</button></div>`, 'sticky');
 }
 function stripHtml() {
   const sl = stockLevel(), low = sl[1] === 'lo';
@@ -974,7 +1095,7 @@ function hugoReview() {
 function checkAch() { ACH.forEach(a => { if (!S.ach.includes(a.id) && a.t()) { S.ach.push(a.id); log('🏅', `<b>Achievement unlocked: ${a.e} ${a.n}</b> · ${a.d}`, 'good'); } }); }
 function forkScore() {
   const ms = Object.values(S.story.ms).filter(Boolean).length, ax = S.story.ax, ups = Object.values(S.up).reduce((a, b) => a + b, 0);
-  const rows = [['⭐ Reputation', Math.round(clamp((S.rep - 2.5) / 2, 0, 1) * 30), 30], ['📰 Hugo Blackwood', Math.round(clamp((hugoAvg() - 2.5) / 2, 0, 1) * 20), 20], ['📖 Chapter goals', 5 * ms, 25], ['🏗️ Upgrades', Math.min(10, ups), 10], ['🧭 Character', Math.round(clamp(5 + (ax.integrity + ax.community) / 2, 0, 10)), 10], ['🍽️ Final dish', Math.round(clamp(S.story.finalBonus, -5, 6)), 6]];
+  const rows = [['⭐ Reputation', Math.round(clamp((S.rep - 3.4) / 1.7, 0, 1) * 30), 30], ['📰 Hugo Blackwood', Math.round(clamp((hugoAvg() - 3.2) / 1.9, 0, 1) * 20), 20], ['📖 Chapter goals', 5 * ms, 25], ['🏗️ Upgrades', Math.min(10, Math.round(ups / 2.5)), 10], ['🧭 Character', Math.round(clamp(5 + (ax.integrity + ax.community) / 2, 0, 10)), 10], ['🍽️ Final dish', Math.round(clamp(S.story.finalBonus, -5, 6)), 6]];
   return {rows, total:Math.max(0, rows.reduce((a, r) => a + r[1], 0))};
 }
 function computeEnding() {
@@ -999,7 +1120,15 @@ function restockCost() { const tgt = stockTarget(); return Math.ceil(onDishes().
 
 /* ===== UI ===== */
 const app = $('#app'), modal = $('#modal');
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('#fx').appendChild(d); setTimeout(() => d.remove(), 2500); }
+const TQ = []; let tBusy = false, tWait = 0;
+function modalOpen() { return !modal.classList.contains('hidden'); }
+function toast(t) { if (TQ.includes(t) || TQ.length > 4) return; TQ.push(t); pumpToast(); }
+function pumpToast() {
+  if (tBusy || !TQ.length) return;
+  if (modalOpen()) { if (!tWait) tWait = setTimeout(() => { tWait = 0; pumpToast(); }, 350); return; }
+  tBusy = true; const d = document.createElement('div'); d.className = 'toast'; d.textContent = TQ.shift(); $('#fx').appendChild(d);
+  setTimeout(() => { d.remove(); tBusy = false; pumpToast(); }, 1900);
+}
 function hideModal() { modal.classList.add('hidden'); modal.innerHTML = ''; }
 function deltaChips(dl) {
   const ch = [['⭐ Reputation', dl.rep, 2], ['🍽️ Food Quality', dl.q, 0], ['😊 Morale', dl.m, 0], ['🔥 Hype', dl.h, 0]];
@@ -1065,7 +1194,7 @@ function render() {
 }
 let sheetScroll = null;
 function go(v) { view = v; }
-function sheetBar(t) { return `<div class="sbar2"><button class="back" data-act="tab" data-arg="journal">← Back</button><h2>${t}</h2><span class="cash${S.money < 0 ? ' neg' : ''}">${fmt(S.money)}</span></div>`; }
+function sheetBar(t) { return `<div class="sbar2"><button class="back" data-act="tab" data-arg="journal">← Back</button><h2>${t}</h2></div>`; }
 function sheet() {
   const f = {menu:menuView, staff:staffView, upgrades:upView, finances:finView}[view];
   return f ? '<div class="sheet" id="sheet">' + f() + '</div>' : '';
@@ -1152,7 +1281,7 @@ document.addEventListener('click', ev => {
   if (a === 'settings') { showModal(`<span class="ctag">Settings</span><div class="cbig">⚙️</div><h2>${esc(S.name)}</h2><p class="txt">Your game saves automatically after every action.</p>
       <div class="row" style="text-align:left"><b>How to play</b><p class="hint" style="margin:4px 0 0">1. Tap the green button to open each day.<br>2. Make quick choices when something happens.<br>3. Between days, use Menu, Staff and Upgrades to grow.<br>4. Hit each chapter goal and win the Golden Fork on Day 84!</p></div>
       <button class="btn wide ${MUTE ? 'gray' : 'blue'}" data-act="mute" style="margin-bottom:10px">${MUTE ? '🔇 Sound: Off' : '🔊 Sound: On'}</button><button class="btn wide red" data-act="askReset">🆕 New game</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Close</button>`); return; }
-  if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); hideModal(); toast(MUTE ? 'Sound off' : 'Sound on'); return; }
+  if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); const mb = modal.querySelector('[data-act="mute"]'); if (mb) { mb.textContent = MUTE ? '🔇 Sound: Off' : '🔊 Sound: On'; mb.classList.toggle('gray', MUTE); mb.classList.toggle('blue', !MUTE); mb.setAttribute('aria-pressed', MUTE ? 'false' : 'true'); } return; }
   if (a === 'askReset') { showModal(`<div class="cbig">⚠️</div><h2>Start over?</h2><p class="txt">This deletes ${esc(S.name)} and all progress.</p><button class="btn wide red" data-act="newGame">Yes, start a new restaurant</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Cancel</button>`); return; }
   if (a === 'newGame') { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} showStart(); return; }
   if (a === 'freePlay') { S.freePlay = true; hideModal(); save(); render(); return; }
@@ -1176,7 +1305,7 @@ document.addEventListener('click', ev => {
 });
 /* ===== boot ===== */
 const FUV = {infl_post:c => c.comped ? 25 : -25, critic_review:c => c.vip ? 30 : 5, raise_special:() => 70, raise_walk:() => -90, steve_inspect:() => -140, cater_result:() => 100, mag_result:c => c.pr ? 80 : 50, rival_war:() => -70, rival_caught:() => 40};
-function evalOpt(o) { const v = e => { if (!e) return 0; let x = scash(e.c || 0) + (e.r || 0) * 450 + (e.m || 0) * 2.2 * Math.max(1, e.who ? 1 : S.staff.length) + (e.h || 0) * 2.5 + (e.q || 0) * 3 + (e.reg || 0) * 45; const m = e.mod || {}; if (m.tips) x += (m.tips - 1) * 40; if (m.guests) x += (m.guests - 1) * 160; if (m.price) x += (m.price - 1) * 60; if (m.cap) x += (m.cap - 1) * 160; if (m.rating) x += m.rating * 120; if (e.fu) x += FUV[e.fu[0]] ? FUV[e.fu[0]](e.fu[3] || {}) : 0; return x; };
+function evalOpt(o) { const v = e => { if (!e) return 0; let x = scash(e.c || 0) + scash(e.sc || 0) - (e.g || 0) * 4 + (e.ax ? ((e.ax.integrity || 0) * 30 + (e.ax.community || 0) * 10) : 0) + (e.r || 0) * 450 + (e.m || 0) * 2.2 * Math.max(1, e.who ? 1 : S.staff.length) + (e.h || 0) * 2.5 + (e.q || 0) * 3 + (e.reg || 0) * 45; const m = e.mod || {}; if (m.tips) x += (m.tips - 1) * 40; if (m.guests) x += (m.guests - 1) * 160; if (m.price) x += (m.price - 1) * 60; if (m.cap) x += (m.cap - 1) * 160; if (m.rating) x += m.rating * 120; if (e.fu) x += FUV[e.fu[0]] ? FUV[e.fu[0]](e.fu[3] || {}) : 0; return x; };
   if (o.f) return 0; let x = v(o); if (o.risk) { const p = pOf(o.risk.p); x += p * v(o.risk.win) + (1 - p) * v(o.risk.lose); } return x; }
 window.RT = {get S() { return S; }, save, render, score:() => S && S.pending ? shown(S.pending).map(evalOpt) : []};
 (function boot() {
