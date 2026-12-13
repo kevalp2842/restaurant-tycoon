@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1D3557">
 <link rel="icon" href="data:,">
-<title>Restaurant Tycoon</title>
+<title>Restaurant Tycoon</title><!-- v11 -->
 <style>
 :root{--navy:#1D3557;--navy2:#274472;--red:#D92B3A;--green:#2ECC71;--greend:#1E9E55;--bg:#F5F6FA;--ink:#1E2433;--mute:#5B6676;--line:#E3E6EE;--gold:#F4B400;--blue:#3B82F6;--coral:#FF6B6B;--purple:#8E5CF7;--orange:#F39C12}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -25,8 +25,8 @@ input{font-family:inherit}
 .gear{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;flex:none}
 /* body */
 .body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
-.strip{flex:none;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:6px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:left;line-height:1.35}
-.strip .st{flex:1;min-width:0}
+.strip{flex:none;display:flex;align-items:center;gap:8px;width:100%;height:38px;white-space:nowrap;overflow:hidden;cursor:pointer;padding:0 12px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);text-align:left;line-height:1.35}
+.strip .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .strip .go{flex:none;color:var(--blue);font-weight:800}
 .strip.warn{background:#FFF4E5}
 .strip .lo{color:#C0392B;font-weight:800}
@@ -69,7 +69,7 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .sbar2{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .back{min-height:44px;padding:0 12px;border-radius:12px;background:#EEF1F6;font-weight:800;font-size:15px;color:var(--navy);flex:none}
 .sbar2 h2{flex:1;font-size:19px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 44px;-webkit-overflow-scrolling:touch}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 12px 96px;-webkit-overflow-scrolling:touch}
 .sec{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:16px 4px 8px}
 .hint{font-size:13px;color:var(--mute);margin:-2px 4px 8px}
 .row{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(20,30,60,.07)}
@@ -140,16 +140,27 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .toast{position:absolute;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);width:max-content;text-align:center;animation:toast 2.4s ease both}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.float{position:absolute;font-weight:900;font-size:16px;color:#fff;background:var(--greend);padding:2px 9px;border-radius:99px;animation:flt 1.4s ease-out both;white-space:nowrap}
+.float{position:absolute;z-index:80;font-weight:900;font-size:15px;color:#fff;background:var(--greend);padding:2px 9px;border-radius:99px;animation:flt 1.1s ease-out forwards;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .float.n{background:var(--red)}
-@keyframes flt{from{opacity:0;transform:translateY(0)}15%{opacity:1}to{opacity:0;transform:translateY(34px)}}
+@keyframes flt{0%{opacity:0;transform:translateX(8px) scale(.8)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateX(-14px) scale(.9);visibility:hidden}}
+.nav.sheeton{grid-template-columns:repeat(5,1fr)}
+.tab.home{color:var(--greend)}
+.opt.unlock{background:linear-gradient(135deg,#A16207,#E0A800);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 3px #FFE08A}
+.ctag.chain{background:#0E7490}.ent.chain{border-left-color:#0E7490;background:#ECFEFF}
+.perk{color:#8A5A00!important;font-weight:700}
+.card.sticky{display:flex;flex-direction:column;max-height:85vh;max-height:85dvh;padding:0;overflow:hidden}
+.card.sticky .cbody{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 8px}
+.card.sticky .cfoot{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line);background:#fff}
+.card.sticky .cfoot .btn{margin:0}
+.conf{position:absolute;top:-30px;font-size:24px;animation:conf 1.7s ease-in both}
+@keyframes conf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(300deg)}}
 @media (max-height:700px){.stats{padding:6px 14px 28px;gap:3px}.hdr{min-height:58px}.cbig{font-size:50px}}
 </style></head><body>
 <div id="app"></div><div id="modal" class="hidden"></div><div id="fx"></div>
 <script>
 'use strict';
-/* ===== Restaurant Tycoon v10 · BitLife-style redesign ===== */
-const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 10, YEAR_DAYS = 84;
+/* ===== Restaurant Tycoon v11 · BitLife-style, high-stakes dilemmas ===== */
+const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 11, YEAR_DAYS = 84;
 const $ = s => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -230,12 +241,16 @@ const UPS = {
   tables:{n:'Extra Table', e:'🪑', lvl:1, max:() => S.up.hall ? 7 : 4, cost:n => Math.round(140 * Math.pow(1.45, n)), d:() => `Seat more guests: ${tables()} → ${tables() + 1} tables (rent +$6/day)`},
   mkt:{n:'Marketing Sign', e:'📣', lvl:1, max:() => 5, cost:n => Math.round(170 * Math.pow(1.6, n)), d:() => '+Hype every day, so more guests walk in (bills +$8/day per level)'},
   decor:{n:'Cozy Decor', e:'🪴', lvl:1, max:() => 5, cost:n => Math.round(150 * Math.pow(1.6, n)), d:() => 'Guests rate every meal +0.1★ higher per level'},
-  runner:{n:'Expo Runner', e:'🏃', lvl:2, max:() => 3, cost:n => Math.round(220 * Math.pow(1.9, n)), d:() => 'Dishes reach tables faster: servers handle +15% more guests'},
-  oven:{n:'Better Oven', e:'♨️', lvl:2, max:() => 3, cost:n => [260, 620, 1300][n], d:() => '+7 Food Quality and chefs cook 10% more plates'},
-  drinks:{n:'Drinks Bar', e:'🍹', lvl:3, max:() => 2, cost:n => [220, 600][n], d:() => 'More guests order drinks, and drinks sell for more'},
+  runner:{n:'Expo Runner', e:'🏃', lvl:2, max:() => 3, cost:n => Math.round(220 * Math.pow(1.9, n)), d:() => 'Servers handle +15% more guests per level', perk:'🏃 Runner choices: fire dishes out instantly for big tips'},
+  oven:{n:'Better Oven', e:'♨️', lvl:2, max:() => 3, cost:n => [260, 620, 1300][n], d:() => '+7 Food Quality, chefs cook 10% more, resets kitchen wear'},
+  patio:{n:'Patio Seating', e:'⛱️', lvl:2, max:() => 1, cost:() => 450, d:() => '+2 outdoor tables (rent +$20/day)', perk:'⛱️ Patio choices & sunny patio-evening events'},
+  drinks:{n:'Wine & Cocktail Bar', e:'🍷', lvl:3, max:() => 2, cost:n => [240, 650][n], d:() => 'More guests order drinks, and drinks sell for more', perk:'🍷 Bar choices: cocktail pairings & party packages (+$110–150)'},
+  woodoven:{n:'Wood-Fired Oven', e:'🔥', lvl:4, max:() => 1, cost:() => 900, d:() => '+8 Food Quality and resets kitchen wear', perk:'🔥 Wood-fired showpiece choices (+$120)'},
   hall:{n:'Second Dining Room', e:'🏛️', lvl:4, max:() => 1, cost:() => 1600, d:() => '+3 tables now, room for 3 more & 2 more staff (rent +$45/day)'},
-  garden:{n:'Kitchen Herb Garden', e:'🌱', lvl:6, max:() => 1, cost:() => 2200, d:() => '+6 Food Quality, and critics adore it'},
-  ctable:{n:"Chef's Table", e:'🍽️', lvl:8, max:() => 1, cost:() => 3500, d:() => '+20% tips and +0.1★ on every meal'}
+  pr:{n:'PR Agency', e:'📰', lvl:5, max:() => 1, cost:() => 1200, d:() => '+4 Hype a day and more walk-ins (fee $15/day)', perk:'📰 Free magazine pitches with better odds'},
+  garden:{n:'Kitchen Herb Garden', e:'🌱', lvl:6, max:() => 1, cost:() => 2200, d:() => '+6 Food Quality, and critics adore it', perk:'🌿 Garden choices: free herb specials (+Rep, $0 cost)'},
+  vip:{n:'VIP Lounge', e:'💎', lvl:7, max:() => 1, cost:() => 3000, d:() => '+0.1★ on every meal (rent +$60/day)', perk:'💎 VIP choices & high-roller events (+$150–380)'},
+  ctable:{n:"Chef's Table", e:'🍽️', lvl:8, max:() => 1, cost:() => 3500, d:() => '+20% tips and +0.1★ on every meal', perk:"👨‍🍳 Chef's Table choices: host VIP tastings (+$160–260)"}
 };
 const ACH = [
   {id:'open', e:'🚪', n:'Doors Open', d:'Finish your first day', t:() => S.stats.days.length >= 1},
@@ -265,7 +280,6 @@ const weekOf = d => Math.floor((d - 1) / 7) + 1;
 const cday = () => ((S.day - 1) % YEAR_DAYS) + 1;
 const season = () => SEASONS[Math.floor((cday() - 1) / 21) % 4];
 const chapter = () => CHAPTERS[Math.min(5, Math.floor((cday() - 1) / 14))];
-const tables = () => 3 + S.up.tables + (S.up.hall ? 3 : 0);
 const maxStaff = () => 4 + (S.up.hall ? 2 : 0);
 const st = id => S.staff.find(s => s.id === id);
 const staffOf = r => S.staff.filter(s => s.role === r);
@@ -273,13 +287,6 @@ const onDishes = () => Object.keys(S.dishes).filter(id => S.dishes[id].on && S.d
 const hugoAvg = () => avg(S.story.hugo);
 const xpNeed = () => 60 * S.level;
 function morale() { return S.staff.length ? avg(S.staff.map(s => s.morale)) : 60; }
-function quality() {
-  const ch = staffOf('chef');
-  const q = 28 + (ch.length ? avg(ch.map(c => c.skill)) * 9 + avg(ch.map(c => TRAITS[c.trait].q || 0)) : -6) + S.up.oven * 7 + (S.up.garden ? 6 : 0) + (S.story.qPerm || 0) + (S.qMod || 0) + (morale() - 60) / 6;
-  return clamp(Math.round(q), 5, 100);
-}
-const rentBase = () => 33 + S.up.tables * 6 + (S.up.hall ? 45 : 0);
-const bills = () => rentBase() + S.up.mkt * 8;
 const wages = () => S.staff.reduce((a, s) => a + s.wage, 0);
 const supMul = () => S.story.supMul || 1;
 const portion = d => d.cost * supMul();
@@ -291,7 +298,6 @@ function capacity(kind) {
   const seats = tables() * (kind === 'lunch' ? 3 : 3.5);
   const c = {seats:Math.floor(seats), cook:Math.floor(cook), serve:Math.floor(serve)}; c.cap = Math.min(c.seats, c.cook, c.serve); return c;
 }
-const demand = kind => (4 + S.rep * 2.4 + S.hype * 0.09 + S.up.mkt * 2 + S.regulars * 0.35) * (kind === 'lunch' ? 0.9 : 1.15) * season().g;
 const dayCap = () => capacity('lunch').cap + capacity('dinner').cap;
 function stockLevel() {
   const on = onDishes(); if (!on.length) return ['Empty', 'lo'];
@@ -303,7 +309,7 @@ function newGame(name, cuisine) {
   c.dishes.forEach(d => { dishes[d.id] = {on:d.tier === 1, learned:d.tier === 1, price:d.fair, stock:d.tier === 1 ? 16 : 0}; });
   S = {v:VERSION, name:name || "Keval's Kitchen", cuisine, day:1, phase:'morning', money:490, rep:2.5, hype:30, qMod:0, xp:0, level:1, regulars:0,
     dishes, staff:[mkStaff('chef', 2, 'hardworking', 'Marco', '👨‍🍳'), mkStaff('server', 2, 'cheerful', 'Priya', '💁‍♀️')],
-    up:{tables:0, mkt:0, decor:0, runner:0, oven:0, drinks:0, hall:0, garden:0, ctable:0},
+    up:Object.fromEntries(Object.keys(UPS).map(k => [k, 0])), followups:[], recent:{}, wear:0, streak:0,
     story:{flags:{}, rel:{}, ax:{integrity:0, community:0}, hugo:[], devDebt:0, vivRep:3.2, ms:{}, finalBonus:0},
     stats:{served:0, revenue:0, turned:0, days:[]}, today:null, summary:null, pending:null, log:[], seq:0, red:0, ach:[], autoRestock:true,
     hires:[], goal:0, ending:null, freePlay:false, chapterCard:null};
@@ -326,10 +332,6 @@ function genHires() {
 const goalFor = () => Math.max(8, Math.round(dayCap() * 0.75));
 /* ===== save / load ===== */
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
-function load() {
-  try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); if (d && d.v === VERSION && d.dishes && d.staff && d.story && CUISINES[d.cuisine]) return d; } catch (e) {}
-  return null;
-}
 function oldSave() { try { const d = JSON.parse(localStorage.getItem(OLD_KEY)); if (d && typeof d === 'object') return {name:typeof d.name === 'string' ? d.name.slice(0, 24) : '', cuisine:CUISINES[d.cuisine] ? d.cuisine : 'italian', day:d.day || 1}; } catch (e) {} return null; }
 /* ===== journal ===== */
 function log(e, t, c) { S.seq++; S.log.push({s:S.seq, d:S.day, e, t, c:c || ''}); if (S.log.length > 260) S.log.splice(0, S.log.length - 260); }
@@ -349,71 +351,494 @@ const E = {
 };
 const sn = id => esc((st(id) || {name:'Your teammate'}).name);
 const topDish = () => { const on = onDishes(); return on.length ? on.slice().sort((a, b) => DISH[b].appeal - DISH[a].appeal)[0] : Object.keys(S.dishes)[0]; };
-/* ===== lunch "kitchen call" cards (one every lunch) ===== */
-const LUNCH = [
-  {id:'foodies', e:'🧑‍🤝‍🧑', title:'Foodies at the door!', text:c => `A group of 4 foodies just walked in and wants fresh <b>${esc(DISH[c.dish].name)}</b> fast!`},
-  {id:'office', e:'💼', title:'Office lunch stampede', text:() => 'The whole office next door just arrived at once. Everyone has 30 minutes for lunch!'},
-  {id:'students', e:'🎓', title:'Hungry students', text:() => 'A crowd of students from the college wants lunch, but they are on a tight budget.', alt:true},
-  {id:'family', e:'👵', title:"Grandma's 80th!", text:() => 'A big family is celebrating Grandma\'s 80th birthday and just booked the long table.'}
-];
-function lunchOpts(c) {
-  const dn = esc(DISH[c.dish].name), o = [
-    {l:'🔥 Jump on the pass & serve hot', h:'Bigger tips & better ratings · team gets a bit tired', f() { E.mod('tips', 1.6); E.mod('rating', 0.3); E.morale(-4); E.rep(0.03); return `You sprinted the ${dn} out piping hot! Guests are buzzing. <span class="pos">Tips ×1.6</span>, ratings up.`; }},
-    {l:'👨‍🍳 Let your staff handle it', h:'Normal service · staff love the trust (+morale)', f() { E.morale(4); return 'The team ran it smoothly on their own. <span class="pos">Staff Morale +4</span>.'; }}];
-  if (c.id === 'students') o.push({l:'🎓 Offer a 20% student deal', h:'Prices −20% this lunch · lots more guests · +Hype', f() { E.mod('price', 0.8); E.mod('guests', 1.35); E.hype(6); return 'Word spread across campus in minutes! <span class="pos">+35% lunch guests, Hype +6</span>.'; }});
-  else o.push({l:'🍷 Comp free drinks (−$8)', h:'Costs $8 · +Reputation & Hype', cost:8, f() { E.money(-8); E.rep(0.06); E.hype(4); E.mod('rating', 0.15); return 'Glasses clinked all round. <span class="neg">−$8</span>, <span class="pos">Reputation +0.06, Hype +4</span>.'; }});
-  return o;
+/* ===== v11 event engine: data-driven dilemmas with real stakes, shuffled options, upgrade unlocks & multi-day chains ===== */
+const KS = () => 1 + 0.1 * (S.level - 1);
+const scash = v => v ? Math.sign(v) * Math.max(5, Math.round(Math.abs(v) * KS() / 5) * 5) : 0;
+const UNL = {runner:'🏃 Runner Unlock', garden:'🌿 Garden Unlock', ctable:"👨‍🍳 Chef's Table", drinks:'🍷 Bar Unlock', patio:'⛱️ Patio Unlock', woodoven:'🔥 Wood-Fired Unlock', vip:'💎 VIP Unlock', pr:'📰 PR Unlock'};
+const pOf = p => typeof p === 'number' ? p : p === 'q' ? clamp(quality() / 100 + 0.1, 0.15, 0.9) : p === 'm' ? clamp(morale() / 100, 0.15, 0.9) : p === 'qm' ? clamp((quality() + morale()) / 200 + 0.05, 0.15, 0.9) : p === 'rep' ? clamp((S.rep - 2) / 2.5, 0.15, 0.9) : 0.5;
+function effTxt(e, html) {
+  const P = [], w = (t, g) => html ? `<span class="${g ? 'pos' : 'neg'}">${t}</span>` : t;
+  if (e.c) { const v = scash(e.c); P.push(w((v > 0 ? '+$' : '−$') + Math.abs(v), v > 0)); }
+  if (e.r) P.push(w('⭐ ' + (e.r > 0 ? '+' : '−') + Math.abs(e.r).toFixed(2), e.r > 0));
+  if (e.m) P.push(w('😊 Morale ' + (e.m > 0 ? '+' : '−') + Math.abs(e.m), e.m > 0));
+  if (e.h) P.push(w('🔥 Hype ' + (e.h > 0 ? '+' : '−') + Math.abs(e.h), e.h > 0));
+  if (e.q) P.push(w('🍽️ Quality ' + (e.q > 0 ? '+' : '−') + Math.abs(e.q), e.q > 0));
+  if (e.reg) P.push(w('💖 ' + (e.reg > 0 ? '+' : '−') + Math.abs(e.reg) + ' regulars', e.reg > 0));
+  const md = e.mod || {};
+  if (md.tips) P.push(w('Tips ×' + md.tips + ' today', md.tips > 1));
+  if (md.guests) P.push(w('Guests ' + (md.guests > 1 ? '+' : '−') + Math.round(Math.abs(md.guests - 1) * 100) + '% today', md.guests > 1));
+  if (md.price) P.push(w('Prices ' + (md.price > 1 ? '+' : '−') + Math.round(Math.abs(md.price - 1) * 100) + '% today', md.price > 1));
+  if (md.cap) P.push(w('Serve ' + Math.round(Math.abs(md.cap - 1) * 100) + '% ' + (md.cap > 1 ? 'more' : 'fewer') + ' today', md.cap > 1));
+  if (md.rating) P.push(w('Ratings ' + (md.rating > 0 ? 'up' : 'down') + ' today', md.rating > 0));
+  return P.join(' · ');
 }
-/* ===== random events (dinner) ===== */
-const EV = {
-  raise:{tag:'Staff', e:'💸', w:() => S.day >= 5 && S.staff.length ? 1 : 0, setup:() => ({s:pick(S.staff).id}), title:c => `${sn(c.s)} wants a raise`, text:c => `"Boss, I've been working really hard. Any chance of a bit more each day?"`,
-    opts:c => [{l:'💵 Give a $5/day raise', h:'+$5 wages every day · big morale boost', f() { const s = st(c.s); if (s) { s.wage += 5; s.morale = clamp(s.morale + 22, 0, 100); } return `${sn(c.s)} beams. <span class="pos">Morale +22</span>, wages +$5/day.`; }},
-      {l:'🎁 One-off $30 bonus', h:'−$30 now · nice morale boost', cost:30, f() { E.money(-30); E.morale(12, c.s); return `"Thanks boss!" <span class="neg">−$30</span>, <span class="pos">Morale +12</span>.`; }},
-      {l:'🙅 Not right now', h:'Free · they will be disappointed', f() { E.morale(-14, c.s); return `${sn(c.s)} sulks through dinner. <span class="neg">Morale −14</span>.`; }}]},
-  sick:{tag:'Staff', e:'🤒', w:() => S.staff.length >= 2 ? 0.8 : 0, setup:() => ({s:pick(S.staff).id}), title:c => `${sn(c.s)} feels unwell`, text:() => '"I think I\'ve caught something... I can try to push through tonight?"',
-    opts:c => [{l:'🏠 Send them home, paid', h:'Fewer guests served tonight · team respects it', f() { E.mod('cap', 0.82); E.morale(5); E.ax('integrity', 1); return 'They head home to rest. The team pulls together. <span class="pos">Morale +5</span>, tonight is a bit slower.'; }},
-      {l:'💪 Ask them to push through', h:'Full speed · morale and quality dip', f() { E.morale(-12, c.s); E.q(-5); return 'They soldier on, sniffling. <span class="neg">Morale −12, Food Quality −5</span>.'; }}]},
-  critic:{tag:'Guest', e:'🧐', w:() => S.day >= 3 ? 0.9 : 0, setup:() => ({real:Math.random() < 0.5}), title:() => 'A mysterious diner', text:() => 'A lone diner is quietly taking notes between bites. Could be a food blogger...',
-    opts:c => [{l:'⭐ Give them VIP treatment (−$10)', h:'Costs $10 · great if they really are a blogger', cost:10, f() { E.money(-10); if (c.real) { E.rep(0.12); E.hype(10); return 'It WAS a blogger! Glowing post tonight. <span class="pos">Reputation +0.12, Hype +10</span>.'; } E.rep(0.02); return 'Just a student doing homework, but they loved it. <span class="pos">Reputation +0.02</span>.'; }},
-      {l:'🤝 Treat them like everyone else', h:'Free · honest and fair', f() { E.ax('integrity', 1); if (c.real) { E.hype(4); return 'A blogger after all, and they praised your honesty. <span class="pos">Hype +4</span>.'; } return 'Just a regular guest. Service as usual.'; }}]},
-  complaint:{tag:'Guest', e:'😤', w:() => 1, setup:() => ({dish:topDish()}), title:() => 'A guest complains', text:c => `"Excuse me! My ${esc(DISH[c.dish].name)} is lukewarm."`,
-    opts:c => [{l:'🍳 Remake it, on the house', h:`Costs ~$${Math.ceil(DISH[c.dish].cost)} · +Reputation`, f() { E.money(-Math.ceil(DISH[c.dish].cost)); E.rep(0.05); return 'Fresh plate, big smile. <span class="pos">Reputation +0.05</span>.'; }},
-      {l:'🍰 Offer a free dessert (−$4)', h:'Costs $4 · they leave happy', cost:4, f() { E.money(-4); E.rep(0.02); return 'Dessert fixes everything. <span class="pos">Reputation +0.02</span>.'; }},
-      {l:'🙄 "It\'s meant to be like that"', h:'Free · risky', f() { E.rep(-0.08); E.hype(-4); return 'They post an angry review. <span class="neg">Reputation −0.08, Hype −4</span>.'; }}]},
-  birthday:{tag:'Guest', e:'🎂', w:() => 0.9, setup:() => ({g:pick(GUESTS)}), title:c => `It's ${c.g}'s birthday!`, text:() => 'A table is celebrating a birthday and looking hopefully at the kitchen.',
-    opts:() => [{l:'🎶 The whole team sings!', h:'Free · +Hype & Morale', f() { E.hype(6); E.morale(4); return 'The entire room joined in. <span class="pos">Hype +6, Morale +4</span>.'; }},
-      {l:'🎂 Free cake with a candle (−$5)', h:'Costs $5 · +Reputation', cost:5, f() { E.money(-5); E.rep(0.05); E.hype(3); return 'Happy tears! <span class="pos">Reputation +0.05, Hype +3</span>.'; }},
-      {l:'🤷 Business as usual', h:'Free · nothing happens', f() { return 'They had a nice, quiet dinner.'; }}]},
-  flash:{tag:'Supplier', e:'🚚', w:() => S.day >= 4 ? 0.8 : 0, setup:() => ({dish:topDish()}), title:() => 'Supplier flash sale', text:c => `"Got extra stock on my van! 20 portions for your ${esc(DISH[c.dish].name)} at 40% off."`,
-    opts:c => { const cost = Math.round(20 * portion(DISH[c.dish]) * 0.6); return [{l:`📦 Buy 20 portions (−$${cost})`, h:'Cheap stock for the coming days', cost, f() { E.money(-cost); S.dishes[c.dish].stock += 20; return `Stocked up on ${esc(DISH[c.dish].name)}. <span class="neg">−$${cost}</span>, +20 portions.`; }}, {l:'🙅 No thanks', h:'Keep your cash', f() { return 'The van rumbles off.'; }}]; }},
-  inspector:{tag:'Inspector', e:'📋', w:() => S.day >= 4 ? 0.7 : 0, setup:() => ({}), title:() => 'Health inspector!', text:() => 'A health inspector with a clipboard is at the kitchen door, right in the middle of service.',
-    opts:() => [{l:'✅ Welcome them in', h:'Pass = +Reputation · fail = fine', f() { if (quality() + morale() / 4 + rnd(-15, 15) > 55) { E.rep(0.08); return 'Spotless! A shiny 5-star hygiene sticker. <span class="pos">Reputation +0.08</span>.'; } E.money(-40); E.rep(-0.04); return 'A few dirty corners. <span class="neg">−$40 fine, Reputation −0.04</span>.'; }},
-      {l:'🙏 Ask them to come back tomorrow', h:'Free · a bit shady', f() { E.ax('integrity', -1); E.rep(-0.02); return 'They raise an eyebrow and leave. <span class="neg">Reputation −0.02</span>.'; }}]},
-  influencer:{tag:'Guest', e:'🤳', w:() => S.day >= 3 ? 0.8 : 0, setup:() => ({}), title:() => 'An influencer wants a freebie', text:() => '"I have 80k followers. Free dinner for a post?"',
-    opts:() => [{l:'📸 Deal! Free dinner (−$12)', h:'Costs $12 · big Hype boost', cost:12, f() { E.money(-12); E.hype(15); return 'The post went semi-viral! <span class="pos">Hype +15</span>.'; }},
-      {l:'💳 Full price, like everyone', h:'Free · fair to all guests', f() { E.ax('integrity', 1); E.hype(-2); return 'They paid, grumbled, and posted nothing. <span class="neg">Hype −2</span>.'; }}]},
-  catering:{tag:'Business', e:'🥡', w:() => S.day >= 6 ? 0.7 : 0, setup:() => ({pay:120 + 10 * S.level}), title:() => 'Catering gig offer', text:c => `An office wants 20 boxed meals tomorrow morning for <b>$${c.pay}</b>.`,
-    opts:c => [{l:`✅ Accept (+$${c.pay})`, h:'Ingredients ~$45 · team works late (−morale)', f() { E.money(c.pay - 45); E.morale(-6); E.hype(4); return `Boxes delivered on time! <span class="pos">+$${c.pay - 45} profit, Hype +4</span>, <span class="neg">Morale −6</span>.`; }},
-      {l:'🙅 Decline politely', h:'Team gets an early night', f() { E.morale(3); return 'Everyone goes home on time. <span class="pos">Morale +3</span>.'; }}]},
-  rain:{tag:'Weather', e:'🌧️', w:() => 0.6, setup:() => ({}), title:() => 'Sudden downpour!', text:() => 'Rain is hammering the street. Fewer people will walk in tonight.',
-    opts:() => [{l:'☔ Rainy-day soup special', h:'+Rating tonight · cozy vibes', f() { E.mod('guests', 0.85); E.mod('rating', 0.25); E.hype(3); return 'Steamy windows, happy guests. <span class="pos">Ratings up tonight, Hype +3</span>.'; }},
-      {l:'🛵 Hire a delivery rider (−$15)', h:'Costs $15 · keep guest numbers up', cost:15, f() { E.money(-15); E.mod('guests', 1.0); return 'Orders kept rolling in by bike. <span class="neg">−$15</span>, no lost customers.'; }},
-      {l:'🤷 Ride it out', h:'Fewer guests tonight', f() { E.mod('guests', 0.75); return 'A quiet, rainy evening.'; }}]},
-  rival:{tag:'Rival', e:'👩‍🦰', w:() => S.day >= 8 && !F().vivBought && !F().merged ? 0.6 : 0, setup:() => ({}), title:() => 'Maison Roux 2-for-1 night', text:() => 'Vivienne is running a 2-for-1 deal across the street. Your diners keep glancing over.',
-    opts:() => [{l:'🏷️ Match it: 15% off tonight', h:'Keep guests · lower prices tonight', f() { E.mod('price', 0.85); return 'Nobody crossed the street. Prices −15% tonight.'; }},
-      {l:'🍳 Out-cook her (−$20)', h:'Costs $20 · Food Quality +8 tonight', cost:20, f() { E.money(-20); E.q(8); return 'Your chefs went all-out. <span class="pos">Food Quality +8</span>.'; }},
-      {l:'😌 Ignore it', h:'Lose some guests tonight', f() { E.mod('guests', 0.82); return 'A few tables wandered off to Maison Roux.'; }}]},
-  fight:{tag:'Staff', e:'😠', w:() => S.staff.length >= 2 ? 0.6 : 0, setup:() => { const a = pick(S.staff), b = pick(S.staff.filter(x => x !== a)); return {a:a.id, b:b.id}; }, title:() => 'Kitchen argument!', text:c => `${sn(c.a)} and ${sn(c.b)} are arguing loudly about whose turn it is to wash up.`,
-    opts:c => [{l:'🤝 Calm everyone down', h:'Free · +Morale', f() { E.morale(5); return 'Hugs (sort of). <span class="pos">Morale +5</span>.'; }},
-      {l:'🍕 Buy the team pizza (−$15)', h:'Costs $15 · big morale boost', cost:15, f() { E.money(-15); E.morale(12); return 'Nobody stays angry with pizza. <span class="pos">Morale +12</span>.'; }},
-      {l:'🙉 Let them sort it out', h:'Free · morale drops', f() { E.morale(-8); return 'The kitchen goes frosty. <span class="neg">Morale −8</span>.'; }}]},
-  dayoff:{tag:'Staff', e:'🏖️', w:() => S.day >= 6 && S.staff.length >= 2 ? 0.6 : 0, setup:() => ({s:pick(S.staff).id}), title:c => `${sn(c.s)} asks for a night off`, text:() => '"My cousin\'s wedding is tonight. Could I slip away early?"',
-    opts:c => [{l:'💃 Of course, go!', h:'Slower dinner · big morale boost', f() { E.mod('cap', 0.85); E.morale(18, c.s); E.morale(2); return `${sn(c.s)} will remember this. <span class="pos">Morale +18</span>.`; }},
-      {l:'😬 Sorry, we need you', h:'Full speed · they are upset', f() { E.morale(-15, c.s); return `${sn(c.s)} stays, but isn't happy. <span class="neg">Morale −15</span>.`; }}]},
-  dash:{tag:'Guest', e:'🏃', w:() => S.day >= 3 ? 0.5 : 0, setup:() => ({}), title:() => 'Dine and dash!', text:() => 'A table of three just bolted out the door without paying!',
-    opts:() => [{l:'🏃 Chase them!', h:'50/50 chance to get paid', f() { if (Math.random() < 0.5) { E.hype(5); return 'Caught them at the bus stop! They paid AND tipped. <span class="pos">Hype +5</span>.'; } E.money(-30); return 'They got away. <span class="neg">−$30</span>.'; }},
-      {l:'🧾 Let it go (−$30)', h:'Costs $30 · stay calm', cost:0, f() { E.money(-30); return 'You shrug it off. <span class="neg">−$30</span>.'; }}]}
+function optHint(o) {
+  const P = []; if (o.note) P.push(o.note); const b = effTxt(o); if (b) P.push(b);
+  if (o.risk) { const p = Math.round(pOf(o.risk.p) * 100); P.push(`${p}% chance: ${effTxt(o.risk.win) || 'it pays off'} · else ${effTxt(o.risk.lose) || 'nothing'}`); }
+  return P.join(' · ') || 'No cost';
+}
+function applyEff(e, ctx) {
+  if (!e) return '';
+  if (e.c) E.money(scash(e.c)); if (e.r) E.rep(e.r); if (e.m) E.morale(e.m, e.who && ctx ? ctx.s : undefined); if (e.h) E.hype(e.h); if (e.q) E.q(e.q);
+  if (e.reg) S.regulars = Math.max(0, S.regulars + e.reg);
+  if (e.mod) for (const [k, v] of Object.entries(e.mod)) E.mod(k, v);
+  if (e.ax) for (const [k, v] of Object.entries(e.ax)) E.ax(k, v);
+  if (e.fu) { const [id, a, b, extra] = e.fu; S.followups.push({id, day:S.day + ri(a, b), ctx:Object.assign({}, ctx || {}, extra || {})}); }
+  let t = e.say ? esc(e.say) : ''; if (e.fn) { const x = e.fn(ctx); if (x) t += (t ? ' ' : '') + x; }
+  const ef = effTxt(e, true); return t + (ef ? ' ' + ef : '');
+}
+function applyOpt(o, ctx) {
+  let t = applyEff(o, ctx);
+  if (o.risk) { const win = Math.random() < pOf(o.risk.p); t += (t ? ' ' : '') + (win ? '✅ ' : '❌ ') + applyEff(win ? o.risk.win : o.risk.lose, ctx); S.today && (S.today.risk = (S.today.risk || 0) + 1); sfx(win ? 'good' : 'bad'); }
+  if (o.req) S.unlockUsed = (S.unlockUsed || 0) + 1;
+  return t;
+}
+const has = k => (S.up[k] || 0) > 0;
+const dn = c => esc(DISH[c.dish] ? DISH[c.dish].name : 'house special');
+/* ---- 19 lunch "Kitchen Call" cards ---- */
+const LUNCH = [
+  {id:'foodies', e:'🧑‍🤝‍🧑', t:'Foodies at the door!', x:c => `Four food bloggers want fresh <b>${dn(c)}</b>, fast, and they're filming everything.`, o:[
+    {l:'🔥 Jump on the pass yourself', m:-15, r:0.15, mod:{tips:1.8, rating:0.3}, say:'You plated it piping hot.'},
+    {l:'👨‍🍳 Trust the team', m:12, risk:{p:'m', win:{r:0.15, say:'Flawless!'}, lose:{r:-0.2, h:-10, say:'Cold plates on camera.'}}},
+    {l:'🍷 Comp a round of drinks', c:-40, r:0.25, h:12, say:'They toast you on camera.'},
+    {l:'Run it out instantly', req:'runner', r:0.25, mod:{tips:2}, say:'Your runners had it there in 4 minutes.'}]},
+  {id:'office', e:'💼', t:'Office lunch stampede', x:() => '40 office workers, 30 minutes each. Your kitchen will be slammed.', o:[
+    {l:'⚡ Express menu, 15% off', m:-12, mod:{price:0.85, guests:1.4}, say:'Volume, volume, volume.'},
+    {l:'🍽️ Normal service, full price', risk:{p:'m', win:{r:0.15, c:40, say:'Smooth as silk.'}, lose:{r:-0.25, say:'Orders got mixed up.'}}},
+    {l:'🚪 Turn some away to keep quality', mod:{guests:0.7, rating:0.35}, r:0.1, say:'Fewer, happier guests.'}]},
+  {id:'students', e:'🎓', t:'Hungry students', x:() => 'A crowd from the college wants lunch, but they are broke.', o:[
+    {l:'🎓 20% student deal', mod:{price:0.8, guests:1.35}, h:15, say:'Campus is talking about you.'},
+    {l:'💳 Full price, sorry', h:-12, r:-0.1, say:'Half of them shuffle out.'},
+    {l:'💳 Launch loyalty cards', c:-60, reg:2, h:6, say:'Stamp, stamp, stamp.'}]},
+  {id:'grandma', e:'👵', t:"Grandma's 80th!", x:() => 'A family of 14 is celebrating Grandma\'s 80th and wants the long table for two hours.', o:[
+    {l:'🎂 Free cake & the team sings', c:-45, r:0.3, h:12, say:'Grandma cried. The whole room clapped.'},
+    {l:'💵 Add a $5-a-head party fee', c:70, r:-0.15, say:'They paid, but grumbled.'},
+    {l:'🙅 Too busy for a party table', mod:{guests:1.1}, r:-0.2, say:'They left for Maison Roux.'},
+    {l:'Seat them in the sunshine', req:'patio', c:90, r:0.2, say:'Best photos of the year.'}]},
+  {id:'truck', e:'🚚', t:'Food truck stealing lunch', x:() => 'A trendy food truck parked right outside is selling cheap wraps to YOUR lunch crowd.', o:[
+    {l:'🏷️ Undercut: 25% off today', mod:{price:0.75, guests:1.25}, say:'Price war!'},
+    {l:'🤝 Offer a collab', risk:{p:0.5, win:{c:80, h:15, say:'Joint menu sells out!'}, lose:{c:-50, r:-0.15, say:'Their food poisoned two people. Awkward.'}}},
+    {l:'😤 Ignore them', mod:{guests:0.7}, say:'A quiet lunch.'}]},
+  {id:'power', e:'🔌', t:'Power cut!', x:() => 'The whole street just lost power, 10 minutes before lunch.', o:[
+    {l:'⚡ Rent a generator', c:-90, say:'Lights on, ovens on.'},
+    {l:'🥗 Cold menu only', mod:{cap:0.7, rating:-0.2}, say:'Salads and smiles.'},
+    {l:'🕯️ Close for lunch, staff break', mod:{guests:0.05}, m:18, say:'The team plays cards in the dark.'}]},
+  {id:'burnt', e:'🔥', t:'The sauce is burnt', x:c => `Your chef just scorched today's batch for the <b>${dn(c)}</b>.`, o:[
+    {l:'🍳 Remake from scratch', c:-55, q:10, say:'Fresh and perfect.'},
+    {l:'🤫 Serve it anyway', risk:{p:0.45, win:{say:'Nobody noticed. Phew.'}, lose:{r:-0.35, h:-15, say:'"It tastes like charcoal."'}}},
+    {l:'🔁 86 the dish, push others', mod:{rating:-0.15}, m:-5, say:'Guests grumble about the missing favourite.'}]},
+  {id:'bus', e:'🚌', t:'Tour bus arrives!', x:() => '30 hungry tourists, one coach, zero reservations.', o:[
+    {l:'🪑 Squeeze everyone in', m:-18, mod:{guests:1.6, cap:1.15, tips:1.3}, say:'Chaos, but profitable chaos.'},
+    {l:'🍱 Fixed set menu', c:120, m:-10, r:-0.1, say:'Fast, simple, a bit soulless.'},
+    {l:'🙏 Politely decline', m:6, say:'The bus drives on.'}]},
+  {id:'celeb', e:'🌟', t:'Celebrity sighting!', x:() => 'A famous actor just slipped into the corner table, wearing sunglasses.', o:[
+    {l:'🤳 Ask for a selfie', risk:{p:0.45, win:{h:25, say:'They posted it! You\'re trending.'}, lose:{r:-0.25, h:-5, say:'They were not amused.'}}},
+    {l:'🤐 Give them total privacy', r:0.15, say:'They tip like royalty.', mod:{tips:1.3}},
+    {l:'Offer the private lounge', req:'vip', c:150, r:0.2, h:10, say:'They book it again for Friday.'}]},
+  {id:'late', e:'⏰', t:'Supplier running late', x:() => 'Your delivery is stuck in traffic. Half the menu is missing.', o:[
+    {l:'🚕 Pay for a rush courier', c:-60, say:'Ingredients arrive just in time.'},
+    {l:'💡 Improvise a daily special', risk:{p:'q', win:{r:0.2, h:10, say:'The special is a hit!'}, lose:{r:-0.2, say:'The special was... special.'}}},
+    {l:'📋 Shorter menu today', mod:{guests:0.8}, say:'Fewer choices, fewer guests.'}]},
+  {id:'school', e:'🏫', t:'School trip', x:() => '25 schoolkids and 3 exhausted teachers need lunch.', o:[
+    {l:'🧒 Kids menu at cost', c:-30, h:18, r:0.1, say:'Parents are posting thank-yous.'},
+    {l:'💵 Normal prices', c:60, r:-0.1, say:'The teachers wince at the bill.'},
+    {l:'🙅 Can\'t fit them in', h:-6, say:'They eat sandwiches in the park.'}]},
+  {id:'heat', e:'🥵', t:'Lunchtime heatwave', x:() => 'It\'s 34°C. Guests are melting and nobody wants hot food.', o:[
+    {l:'🧊 Free iced water & lollies', c:-35, r:0.2, say:'Heroes of the heatwave.'},
+    {l:'💸 Raise drink prices', c:60, r:-0.15, say:'$6 lemonade. Bold.'},
+    {l:'🥗 Switch to cold plates', mod:{guests:1.1, rating:-0.1}, m:-6, say:'Prep chaos, decent sales.'},
+    {l:'Frozen cocktails', req:'drinks', c:110, h:10, say:'The bar has a queue.'}]},
+  {id:'infl', e:'🤳', t:'Influencer wants a freebie', x:() => '"I\'ve got 120k followers. Free lunch for a post?"', o:[
+    {l:'📸 Comp everything', c:-70, fu:['infl_post', 2, 4, {comped:1}], say:'They film every bite. The post goes up in a few days...'},
+    {l:'💳 Full price, like everyone', ax:{integrity:1}, fu:['infl_post', 2, 4, {comped:0}], say:'They pay, unsmiling.'},
+    {l:'🎥 Invite them to film the kitchen', risk:{p:'q', win:{h:20, say:'Behind-the-scenes gold!'}, lose:{h:-15, r:-0.15, say:'They filmed a mouse.'}}}]},
+  {id:'radio', e:'📻', t:'Local radio wants you live', x:() => 'Radio Eastside wants you on air during the lunch rush.', o:[
+    {l:'🎙️ Go on air yourself', mod:{cap:0.85}, h:22, say:'"Best voice for radio," they say.'},
+    {l:'👨‍🍳 Send your chef', m:12, h:10, q:-10, say:'The kitchen wobbles without them.'},
+    {l:'🙅 Decline', say:'Lunch as usual.'}]},
+  {id:'propose', e:'💍', t:'Secret proposal', x:() => 'A nervous guest wants to propose at lunch and asks for help.', o:[
+    {l:'🌹 Set up roses & a ring cake', c:-40, r:0.25, h:15, say:'SHE SAID YES! 🎉'},
+    {l:'🍾 Sell them champagne', c:70, say:'Pop! Kerching.'},
+    {l:'🙅 Keep it low-key', say:'A quiet yes.'},
+    {l:'Champagne tower', req:'drinks', c:140, h:12, say:'The whole room joins the toast.'}]},
+  {id:'fire', e:'🧯', t:'Small kitchen fire', x:() => 'A pan flares up. It\'s out, but smoke is everywhere.', o:[
+    {l:'🚒 Stop service & clean properly', c:-80, mod:{guests:0.6}, r:0.1, say:'Safety first. Guests respect it.'},
+    {l:'🍳 Open the windows, keep cooking', risk:{p:0.6, win:{say:'Crisis averted.'}, lose:{c:-180, r:-0.3, say:'The fire brigade came anyway.'}}}]},
+  {id:'biz', e:'👔', t:'Big business lunch', x:() => 'A bank is hosting 12 clients and wants your best.', o:[
+    {l:'💎 Premium set menu', risk:{p:'q', win:{c:150, r:0.15, say:'They booked a monthly lunch!'}, lose:{r:-0.2, c:-30, say:'One client sent theirs back.'}}},
+    {l:'🍽️ Standard menu', c:40, say:'Fine. Forgettable.'},
+    {l:'Host a VIP tasting', req:'ctable', c:160, r:0.2, say:'The bank manager wants to invest!'}]},
+  {id:'herbs', e:'🌿', t:'Herb shortage', x:() => 'The market is out of basil, coriander and parsley.', o:[
+    {l:'🛒 Pay triple at the deli', c:-45, q:10, say:'Fragrant and fresh.'},
+    {l:'🤷 Cook without herbs', q:-15, say:'Flat, flavourless food.'},
+    {l:'Plate a fresh herb special', req:'garden', q:20, r:0.15, say:'Straight from your garden. Free!'}]},
+  {id:'pizza', e:'🍕', t:'Pizza party order', x:() => 'An office wants 20 pizzas for a birthday, collected in an hour.', o:[
+    {l:'🔥 Big batch, all hands', m:-12, c:90, say:'20 boxes out the door.'},
+    {l:'🙅 Kitchen\'s too busy', say:'They order elsewhere.'},
+    {l:'🎰 Promise 30-min delivery', risk:{p:'m', win:{c:140, h:10, say:'On time!'}, lose:{c:-40, r:-0.15, say:'Late and cold.'}}},
+    {l:'Wood-fired showpiece', req:'woodoven', c:120, h:15, say:'Leopard-spotted crusts. Stunning.'}]}
+];
+/* ---- 27 dinner events (with upgrade unlocks & chain starters) ---- */
+const EVL = [
+  {id:'raise', tag:'Staff', e:'💸', w:() => S.day >= 4 && S.staff.length ? 1 : 0, setup:() => ({s:pick(S.staff).id}), t:c => `${sn(c.s)} wants a raise`, x:() => '"Boss, I\'m doing the work of two people. I need more."', o:[
+    {l:'💵 +$8/day raise', who:1, m:25, fn:c => { const s = st(c.s); if (s) s.wage += 8; return 'Wages +$8/day.'; }, fu:['raise_special', 3, 5], say:'They light up.'},
+    {l:'🎁 One-off $120 bonus', c:-120, who:1, m:15, say:'"Thanks, boss!"'},
+    {l:'🙅 Not right now', who:1, m:-20, fu:['raise_walk', 3, 3], say:'They go very quiet...'}]},
+  {id:'sick', tag:'Staff', e:'🤒', w:() => S.staff.length >= 2 ? 0.8 : 0, setup:() => ({s:pick(S.staff).id}), t:c => `${sn(c.s)} is ill`, x:() => '"I feel awful... but I can try to push through tonight?"', o:[
+    {l:'🏠 Send them home, paid', mod:{cap:0.8}, m:10, ax:{integrity:1}, say:'The team rallies.'},
+    {l:'💪 Push through', who:1, m:-20, q:-12, risk:{p:0.6, win:{say:'They survived the shift.'}, lose:{r:-0.2, say:'They sneezed on a plate. Guests saw.'}}}]},
+  {id:'critic', tag:'Guest', e:'🧐', w:() => S.day >= 3 ? 0.9 : 0, setup:() => ({}), t:() => 'A mysterious note-taker', x:() => 'A lone diner is scribbling notes between bites. Food blogger? Critic?', o:[
+    {l:'⭐ Full VIP treatment', c:-60, fu:['critic_review', 2, 4, {vip:1}], say:'The review lands soon...'},
+    {l:'🤝 Treat them like anyone', ax:{integrity:1}, fu:['critic_review', 2, 4, {vip:0}], say:'Fair is fair.'},
+    {l:'Pair a house cocktail flight', req:'drinks', c:-20, fu:['critic_review', 2, 4, {vip:2}], say:'They order a second flight.'}]},
+  {id:'complaint', tag:'Guest', e:'😤', w:() => 1, setup:() => ({dish:topDish()}), t:() => 'A loud complaint', x:c => `A guest is shouting that the <b>${dn(c)}</b> is cold, and the whole room is watching.`, o:[
+    {l:'🍽️ Comp the whole table', c:-75, r:0.2, say:'Grace under pressure.'},
+    {l:'🙄 Stand your ground', risk:{p:0.35, win:{r:0.1, say:'The room takes your side!'}, lose:{r:-0.4, h:-15, say:'A video of the row goes viral.'}}},
+    {l:'🍰 Free dessert & apology', c:-25, r:0.05, say:'Mostly calmed down.'}]},
+  {id:'birthday', tag:'Guest', e:'🎂', w:() => 0.8, setup:() => ({g:pick(GUESTS)}), t:c => `It's ${c.g}'s 30th!`, x:() => 'A rowdy birthday table of 10 wants music, cake and attention.', o:[
+    {l:'🎶 Full show: cake & song', c:-50, h:15, r:0.15, m:-6, say:'Legendary night.'},
+    {l:'🔇 Ask them to keep it down', r:-0.15, mod:{rating:0.15}, say:'Other diners are relieved.'},
+    {l:'🍾 Sell them a party package', c:110, m:-10, say:'They spend big.'},
+    {l:'Move them to the lounge', req:'vip', c:180, say:'Bottle service!'}]},
+  {id:'flash', tag:'Supplier', e:'📦', w:() => S.day >= 4 ? 0.7 : 0, setup:() => ({dish:topDish()}), t:() => 'Bulk stock offer', x:c => `A wholesaler offers 40 portions for <b>${dn(c)}</b> at half price, but you must buy all of it.`, o:[
+    {l:'📦 Buy 40 portions', c:-80, fn:c => { S.dishes[c.dish].stock += 40; return '+40 portions.'; }, say:'Storeroom full.'},
+    {l:'🙅 Pass', say:'Cash stays in the bank.'}]},
+  {id:'steve', tag:'Supplier', e:'🧔', w:() => S.day >= 5 ? 0.8 : 0, setup:() => ({}), t:() => 'Shady Steve\'s cheap meat', x:() => '"Prime cuts, 60% off. Don\'t ask where from, don\'t ask when."', o:[
+    {l:'🥩 Take the deal (save $90)', c:90, ax:{integrity:-1}, fu:['steve_inspect', 3, 5], say:'The freezer is full. Hope it\'s fine...'},
+    {l:'🙅 No dodgy meat', ax:{integrity:1}, r:0.05, say:'Steve shrugs and leaves.'},
+    {l:'📞 Report him', ax:{integrity:2}, risk:{p:0.5, win:{r:0.2, say:'Police thank you publicly.'}, lose:{c:-40, say:'Someone keyed your van.'}}}]},
+  {id:'inspector', tag:'Inspector', e:'📋', w:() => S.day >= 4 ? 0.6 : 0, setup:() => ({}), t:() => 'Surprise health inspection', x:() => 'An inspector with a clipboard is at the kitchen door mid-service.', o:[
+    {l:'✅ Welcome them in', risk:{p:'q', win:{r:0.25, say:'5-star hygiene sticker!'}, lose:{c:-120, r:-0.2, say:'Grease traps. Fined.'}}},
+    {l:'🙏 "Come back tomorrow?"', r:-0.15, ax:{integrity:-1}, say:'They make a note. Not a nice one.'}]},
+  {id:'catering', tag:'Business', e:'🥡', w:() => S.day >= 5 ? 0.8 : 0, setup:() => ({}), t:() => 'High-stakes catering gig', x:() => 'A tech company wants a 60-person party catered in 2 days. You must pay an $80 deposit for ingredients now.', o:[
+    {l:'✅ Pay the deposit', c:-80, fu:['cater_result', 2, 3], say:'Prep starts tonight. Payout depends on Food Quality & Morale.'},
+    {l:'🙅 Too risky', say:'They find another caterer.'}]},
+  {id:'rain', tag:'Weather', e:'🌧️', w:() => 0.6, setup:() => ({}), t:() => 'Storm warning', x:() => 'Thunderstorms all evening. The street will be empty.', o:[
+    {l:'🛵 Pay a delivery rider', c:-45, mod:{guests:1}, say:'Orders keep rolling in by bike.'},
+    {l:'🍲 Cosy storm special', mod:{guests:0.7, rating:0.3}, h:8, say:'Candles, soup, rain on the windows.'},
+    {l:'🌧️ Close early, save costs', mod:{guests:0.4}, m:12, c:30, say:'Everyone goes home dry.'}]},
+  {id:'rival2for1', tag:'Rival', e:'👩‍🦰', w:() => S.day >= 7 && !F().vivBought && !F().merged ? 0.6 : 0, setup:() => ({}), t:() => 'Maison Roux 2-for-1', x:() => 'Vivienne is running 2-for-1 mains tonight. Your diners keep glancing across the street.', o:[
+    {l:'🏷️ Match it: 30% off', mod:{price:0.7}, say:'Nobody crosses the street.'},
+    {l:'🍳 Out-cook her', c:-50, q:18, say:'The kitchen goes all-out.'},
+    {l:'😌 Ignore it', mod:{guests:0.7}, say:'A third of your tables wander off.'}]},
+  {id:'sabotage', tag:'Rival', e:'🕵️', w:() => S.day >= 9 && !F().vivBought && !F().merged ? 0.6 : 0, setup:() => ({}), t:() => 'Fake 1★ reviews!', x:() => 'Twelve 1-star reviews appeared overnight. All from accounts created yesterday.', o:[
+    {l:'⚔️ Hit back with fakes on Roux', ax:{integrity:-2}, h:10, fu:['rival_war', 2, 4], say:'War is declared...'},
+    {l:'📹 Hire an investigator', c:-90, fu:['rival_caught', 2, 3], say:'They\'re on the case.'},
+    {l:'🧘 Rise above it', r:-0.2, ax:{integrity:1}, say:'It stings, but you stay classy.'}]},
+  {id:'fight', tag:'Staff', e:'😠', w:() => S.staff.length >= 2 ? 0.6 : 0, setup:() => { const a = pick(S.staff), b = pick(S.staff.filter(x => x !== a)); return {a:a.id, b:b.id}; }, t:() => 'Kitchen bust-up!', x:c => `${sn(c.a)} and ${sn(c.b)} are screaming at each other over the pass.`, o:[
+    {l:'🤝 Stop service & mediate', mod:{cap:0.85}, m:15, say:'Hugs, eventually.'},
+    {l:'🍕 Team dinner on you', c:-60, m:20, say:'Nobody stays mad with pizza.'},
+    {l:'🙉 Let them sort it out', risk:{p:0.4, win:{m:5, say:'They made up on their own.'}, lose:{m:-22, q:-10, say:'Plates were thrown.'}}}]},
+  {id:'dayoff', tag:'Staff', e:'🏖️', w:() => S.day >= 6 && S.staff.length >= 2 ? 0.6 : 0, setup:() => ({s:pick(S.staff).id}), t:c => `${sn(c.s)} wants tonight off`, x:() => '"My sister\'s wedding is tonight. Please?"', o:[
+    {l:'💃 Of course, go!', mod:{cap:0.8}, who:1, m:25, say:'They\'ll never forget it.'},
+    {l:'😬 Sorry, we need you', who:1, m:-25, say:'They work in stony silence.'}]},
+  {id:'dash', tag:'Guest', e:'🏃', w:() => S.day >= 3 ? 0.5 : 0, setup:() => ({}), t:() => 'Dine and dash!', x:() => 'A table of six just bolted out the door. $140 unpaid.', o:[
+    {l:'🏃 Chase them down the street', risk:{p:0.45, win:{h:12, say:'Caught them! They paid AND apologised.'}, lose:{c:-140, m:-5, say:'Gone. And you twisted an ankle.'}}},
+    {l:'🧾 Write it off', c:-140, say:'Ouch.'},
+    {l:'📸 Post their photo online', c:-140, risk:{p:0.5, win:{c:140, h:10, say:'They came back and paid!'}, lose:{r:-0.2, say:'People think you\'re petty.'}}}]},
+  {id:'magazine', tag:'PR', e:'📰', w:() => S.day >= 6 ? 0.6 : 0, setup:() => ({}), t:() => 'Magazine feature offer', x:() => 'City Eats magazine offers a paid feature: $120 for a half-page. Results not guaranteed.', o:[
+    {l:'📰 Buy the feature', c:-120, fu:['mag_result', 3, 4], say:'The issue hits stands in a few days.'},
+    {l:'🙅 Save your money', say:'Maybe next time.'},
+    {l:'Get the agency to pitch it free', req:'pr', fu:['mag_result', 3, 4, {pr:1}], say:'Your PR agency works its magic.'}]},
+  {id:'poach', tag:'Staff', e:'🎣', w:() => S.day >= 8 && S.staff.length >= 2 ? 0.6 : 0, setup:() => ({s:pick(S.staff).id}), t:c => `Someone is poaching ${sn(c.s)}`, x:() => 'A hotel kitchen offered them 30% more money.', o:[
+    {l:'💵 Match it: +$10/day', who:1, m:20, fn:c => { const s = st(c.s); if (s) s.wage += 10; return 'Wages +$10/day.'; }, say:'They stay!'},
+    {l:'🤞 Appeal to loyalty', risk:{p:'m', win:{m:10, say:'"I\'m staying. This is home."'}, lose:{fn:c => { const s = st(c.s); if (s) { S.staff = S.staff.filter(x => x !== s); return `${esc(s.name)} left.`; } return ''; }, m:-10, say:'They hand in their apron.'}}},
+    {l:'👋 Wish them luck', fn:c => { const s = st(c.s); if (s) { S.staff = S.staff.filter(x => x !== s); return `${esc(s.name)} left on good terms.`; } return ''; }, ax:{integrity:1}, say:'Wages saved.'}]},
+  {id:'wedding', tag:'Booking', e:'💒', w:() => S.day >= 10 ? 0.6 : 0, setup:() => ({}), t:() => 'Wedding reception request', x:() => 'A couple wants their 40-guest reception here next week. They want a discount.', o:[
+    {l:'💒 Yes, 20% off', c:150, m:-15, h:15, say:'Booked! Big night ahead.'},
+    {l:'💎 Full price or nothing', risk:{p:'rep', win:{c:240, m:-15, say:'They agreed!'}, lose:{say:'They booked Maison Roux.'}}},
+    {l:'🙅 Too much for us', say:'They\'re disappointed.'}]},
+  {id:'allergy', tag:'Guest', e:'🥜', w:() => S.day >= 4 ? 0.6 : 0, setup:() => ({}), t:() => 'Allergy scare!', x:() => 'A guest says they might be reacting to nuts in their meal.', o:[
+    {l:'🚑 Call an ambulance, comp all', c:-90, r:0.15, ax:{integrity:1}, say:'False alarm, but they\'re grateful.'},
+    {l:'🤔 Check the recipe first', risk:{p:'q', win:{say:'No nuts. They were fine.'}, lose:{r:-0.45, c:-60, say:'There WERE nuts. It\'s in the paper.'}}}]},
+  {id:'fridge', tag:'Kitchen', e:'🧊', w:() => S.day >= 5 ? 0.6 : 0, setup:() => ({}), t:() => 'The fridge is dying', x:() => 'The main fridge is rattling and warm. Everything inside is at risk.', o:[
+    {l:'🔧 Emergency repair', c:-110, say:'Cold again.'},
+    {l:'🩹 Duct tape & hope', risk:{p:0.45, win:{say:'It held!'}, lose:{c:-60, q:-20, fn:() => { onDishes().forEach(id => S.dishes[id].stock = Math.floor(S.dishes[id].stock / 2)); return 'Half your stock spoiled.'; }, say:'It died overnight.'}}}]},
+  {id:'idea', tag:'Staff', e:'💡', w:() => staffOf('chef').length ? 0.6 : 0, setup:() => ({s:staffOf('chef')[0].id}), t:c => `${sn(c.s)} has an idea`, x:() => '"Let me try a wild fusion special tonight. Trust me!"', o:[
+    {l:'🎨 Go for it!', who:1, m:12, risk:{p:'q', win:{h:20, r:0.15, say:'Sold out in an hour!'}, lose:{r:-0.2, say:'Nobody ordered it twice.'}}},
+    {l:'📋 Stick to the menu', who:1, m:-12, say:'"Fine. Boring, but fine."'}]},
+  {id:'charity', tag:'Community', e:'🎗️', w:() => S.day >= 5 ? 0.5 : 0, setup:() => ({}), t:() => 'Charity dinner request', x:() => 'The local food bank asks you to donate tonight\'s profits from one dish.', o:[
+    {l:'❤️ Donate a full night\'s dish sales', c:-90, r:0.3, h:12, ax:{community:2}, say:'Front page of the local paper.'},
+    {l:'💵 Donate $30', c:-30, ax:{community:1}, say:'A kind gesture.'},
+    {l:'🙅 Not this time', r:-0.05, say:'They understand. Sort of.'}]},
+  {id:'noisy', tag:'Guest', e:'📢', w:() => 0.5, setup:() => ({}), t:() => 'Hen party chaos', x:() => 'A hen party of 12 is singing, spilling drinks and annoying every other table.', o:[
+    {l:'🍹 Lean in: sell more drinks', c:100, mod:{rating:-0.3}, say:'Loud, but lucrative.'},
+    {l:'🚪 Ask them to leave', c:-40, mod:{rating:0.3}, say:'Peace returns. Other diners tip well.'},
+    {l:'Bar party package', req:'drinks', c:150, say:'The bar takes the noise away from the room.'}]},
+  {id:'landlord', tag:'Business', e:'🏠', w:() => S.day >= 12 ? 0.5 : 0, setup:() => ({}), t:() => 'The landlord drops by', x:() => '"Business looks good! I\'m thinking of raising your rent."', o:[
+    {l:'🤝 Sign a 1-year lease now', c:-150, fn:() => { S.story.rentLock = 1; return 'Rent hikes from missed chapters are cancelled.'; }, say:'Locked in.'},
+    {l:'🍽️ Invite him to dinner', c:-40, risk:{p:0.5, win:{say:'He forgot all about it.'}, lose:{fn:() => { S.story.rentHikes = (S.story.rentHikes || 0) + 1; return 'Rent +10%.'; }, say:'He raised it anyway.'}}},
+    {l:'😤 Argue with him', fn:() => { S.story.rentHikes = (S.story.rentHikes || 0) + 1; return 'Rent +10%.'; }, say:'He raises it out of spite.'}]},
+  {id:'vegan', tag:'Trend', e:'🥦', w:() => S.day >= 7 ? 0.5 : 0, setup:() => ({}), t:() => 'Vegan crowd', x:() => 'A vegan running club wants a plant-based option, tonight.', o:[
+    {l:'🥦 Invent a vegan dish on the spot', risk:{p:'q', win:{h:18, reg:2, say:'New regulars!'}, lose:{r:-0.15, say:'Sad salad.'}}},
+    {l:'🥗 Side salads only', r:-0.1, say:'They leave hungry.'},
+    {l:'Herb garden tasting plate', req:'garden', h:15, reg:2, r:0.15, say:'They\'re obsessed.'}]},
+  {id:'highroller', tag:'VIP', e:'🎩', w:() => has('vip') ? 1.2 : 0, setup:() => ({}), t:() => 'A high roller arrives', x:() => 'A billionaire walks in and asks, "What\'s the most expensive thing you can make?"', o:[
+    {l:'💎 10-course surprise menu', risk:{p:'q', win:{c:380, r:0.3, say:'"Magnificent." He tips $100.'}, lose:{c:-60, r:-0.2, say:'He leaves after course 3.'}}},
+    {l:'🍷 Best table, best wine', c:180, say:'A very good night.'},
+    {l:'Chef\'s Table private dinner', req:'ctable', c:260, r:0.2, h:15, say:'He wants to fund your second restaurant.'}]},
+  {id:'patioevt', tag:'Weather', e:'☀️', w:() => has('patio') ? 0.8 : 0, setup:() => ({}), t:() => 'Perfect patio evening', x:() => 'Golden sunset, warm breeze. Everyone wants to sit outside.', o:[
+    {l:'⛱️ Open every patio table', m:-10, mod:{guests:1.3, tips:1.2}, say:'Al fresco heaven.'},
+    {l:'🎻 Hire a busker', c:-35, h:15, mod:{rating:0.25}, say:'Magic.'},
+    {l:'🍹 Sunset cocktail hour', req:'drinks', c:130, say:'Pink drinks, pink sky.'}]}
+];
+const EV = Object.fromEntries(EVL.map(e => [e.id, e]));
+/* ---- multi-day consequence chains ---- */
+const FU = {
+  infl_post:{auto:c => { const good = c.comped ? Math.random() < pOf('q') + 0.15 : Math.random() < 0.35;
+    if (good) return ['📱', '<b>The influencer\'s post went viral!</b> "Hidden gem alert." ' + applyEff({h:25, r:0.25}), 'good'];
+    return ['📱', c.comped ? '<b>The influencer posted...</b> a lukewarm "it was okay". ' + applyEff({h:-5}) : '<b>The influencer posted a scathing thread</b> about your "rude, overpriced" place. ' + applyEff({h:-20, r:-0.3}), 'bad']; }},
+  critic_review:{auto:c => { const p = pOf('q') + (c.vip ? 0.15 : 0) + (c.vip === 2 ? 0.1 : 0) - (c.vip ? 0 : 0.1), real = Math.random() < 0.6;
+    if (!real) return ['🧐', 'That note-taker was just a student writing an essay. ' + (c.vip ? 'At least they loved the VIP treatment.' : ''), ''];
+    return Math.random() < p ? ['📰', '<b>It was a food blogger!</b> A glowing review: "Run, don\'t walk." ' + applyEff({r:0.3, h:18}), 'good'] : ['📰', '<b>It was a food blogger.</b> Review: "Forgettable." ' + applyEff({r:-0.25, h:-10}), 'bad']; }},
+  raise_special:{auto:c => { const s = st(c.s); if (!s) return null; S.story.qPerm = (S.story.qPerm || 0) + 4; return ['🌟', `<b>${esc(s.name)} invented a signature special</b> to thank you for the raise! ${applyEff({h:12, q:8})} (+4 Quality for good)`, 'good']; }},
+  raise_walk:{card:{tag:'Staff', e:'😤', t:c => `${sn(c.s)} threatens to quit`, x:() => '"You wouldn\'t give me a raise. I\'m walking, and my regulars are coming with me."', o:[
+    {l:'💵 OK: +$12/day raise', who:1, m:30, fn:c => { const s = st(c.s); if (s) s.wage += 12; return 'Wages +$12/day.'; }, say:'Crisis averted, expensively.'},
+    {l:'🎁 $150 retention bonus', c:-150, who:1, m:20, say:'They stay... for now.'},
+    {l:'👋 Let them walk', reg:-2, r:-0.15, fn:c => { const s = st(c.s); if (s) { S.staff = S.staff.filter(x => x !== s); return `${esc(s.name)} is gone.`; } return ''; }, say:'They take two regulars with them.'}]}},
+  steve_inspect:{card:{tag:'Inspector', e:'🚨', t:() => 'Inspector found Steve\'s meat', x:() => '"These cuts have no paperwork. Where did they come from?"', o:[
+    {l:'💵 Pay the $180 fine', c:-180, say:'Expensive lesson.'},
+    {l:'🤫 Slip him $90', c:-90, ax:{integrity:-2}, risk:{p:0.5, win:{say:'He pockets it and leaves.'}, lose:{c:-180, r:-0.35, say:'He reports the bribe too!'}}},
+    {l:'🙏 Come clean & bin it all', r:-0.2, ax:{integrity:2}, c:-60, say:'Honesty costs, but he lets you off the fine.'}]}},
+  cater_result:{auto:() => { const p = pOf('qm'); if (Math.random() < p) return ['🥡', '<b>The catering gig was a smash!</b> The tech company paid in full. ' + applyEff({c:260, h:12}), 'good']; return ['🥡', '<b>The catering gig flopped.</b> Food arrived cold, they withheld half. ' + applyEff({c:40, r:-0.2}), 'bad']; }},
+  mag_result:{auto:c => { const p = clamp(pOf('rep') + (c.pr ? 0.2 : 0), 0.2, 0.95); if (Math.random() < p) return ['📰', '<b>City Eats ran a gorgeous spread on you!</b> ' + applyEff({h:25, r:0.3}), 'good']; return ['📰', '<b>The magazine buried you on page 47.</b> Nobody noticed. ' + applyEff({h:2}), 'bad']; }},
+  rival_war:{card:{tag:'Rival', e:'⚔️', t:() => 'Vivienne strikes back', x:() => 'Vivienne found out about your fake reviews and is telling everyone.', o:[
+    {l:'🙏 Apologise publicly', r:-0.2, ax:{integrity:2}, say:'Humbling, but people respect it.'},
+    {l:'🔥 Double down', risk:{p:0.35, win:{h:20, say:'The street picks your side!'}, lose:{r:-0.45, h:-15, say:'The local paper sides with her.'}}},
+    {l:'💐 Send flowers & a truce (−$50)', c:-50, fn:() => { E.rel('viv', 1); return 'A wary truce.'; }}]}},
+  rival_caught:{auto:() => Math.random() < 0.6 ? ['🕵️', '<b>Your investigator traced the fake reviews to Maison Roux!</b> The platform deleted them all. ' + applyEff({r:0.3, h:10}), 'good'] : ['🕵️', 'The investigator found nothing conclusive. The fake reviews stay up. ' + applyEff({r:-0.1}), 'bad']}
 };
+function bagPick(list) {
+  S.recent = S.recent || {};
+  const ok = list.filter(c => (!c.w || c.w() > 0) && !(S.recent[c.id] && S.day - S.recent[c.id] < 9));
+  const pool = ok.length ? ok : list.filter(c => !c.w || c.w() > 0).sort((a, b) => (S.recent[a.id] || 0) - (S.recent[b.id] || 0)).slice(0, 3);
+  let tot = pool.reduce((a, c) => a + (c.w ? c.w() : 1), 0), k = Math.random() * tot, ch = pool[0];
+  for (const c of pool) { k -= c.w ? c.w() : 1; if (k <= 0) { ch = c; break; } }
+  S.recent[ch.id] = S.day; return ch;
+}
+function mkPending(src, id, ctx) {
+  const p = {src, id, ctx:ctx || {}}; const n = rawOpts(p).length;
+  const ord = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
+  p.ord = ord; return p;
+}
+
+/* ===== v11 replacements ===== */
+const tables = () => 3 + S.up.tables + (S.up.hall ? 3 : 0) + (S.up.patio ? 2 : 0);
+function quality() {
+  const ch = staffOf('chef');
+  const q = 28 + (ch.length ? avg(ch.map(c => c.skill)) * 9 + avg(ch.map(c => TRAITS[c.trait].q || 0)) : -6) + S.up.oven * 7 + (S.up.woodoven ? 8 : 0) + (S.up.garden ? 6 : 0) + (S.story.qPerm || 0) + (S.qMod || 0) + (morale() - 60) / 6 - (S.wear || 0) * 0.8;
+  return clamp(Math.round(q), 5, 100);
+}
+const rentMult = () => 1 + 0.08 * Math.min(5, Math.floor((cday() - 1) / 14)) + (S.story.rentLock ? 0 : 0.1 * (S.story.rentHikes || 0));
+const rentBase = () => Math.round((36 + S.up.tables * 6 + (S.up.hall ? 45 : 0) + (S.up.patio ? 20 : 0) + (S.up.vip ? 60 : 0)) * rentMult());
+const bills = () => rentBase() + 14 + S.up.mkt * 8 + (S.up.pr ? 15 : 0);
+const demand = kind => Math.max(1, 5 + (S.rep - 1.5) * 3.4 + S.hype * 0.09 + S.up.mkt * 2 + S.regulars * 0.35 + (quality() - 50) * 0.08 + (S.up.pr ? 3 : 0)) * (kind === 'lunch' ? 0.9 : 1.15) * season().g;
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(SAVE_KEY)); if (d && d.v >= 10 && d.dishes && d.staff && d.story && CUISINES[d.cuisine]) {
+    d.v = VERSION; for (const k of Object.keys(UPS)) if (d.up[k] == null) d.up[k] = 0;
+    d.followups = d.followups || []; d.recent = d.recent || {}; d.wear = d.wear || 0; d.streak = d.streak || 0;
+    if (d.pending && !d.pending.ord) d.pending = null;
+    return d; } } catch (e) {}
+  return null;
+}
+function rawOpts(p) { return cardDef(p).raw(p.ctx); }
+function cardDef(p) {
+  const flt = a => a.filter(o => !o.req || has(o.req));
+  if (p.src === 'lunch') { const L = LUNCH.find(x => x.id === p.id); return {tag:'Kitchen Call', cls:'kitchen', e:L.e, title:() => L.t, text:L.x, raw:() => flt(L.o)}; }
+  if (p.src === 'ev') { const v = EV[p.id]; return {tag:v.tag, cls:'', e:v.e, title:v.t, text:v.x, raw:() => flt(v.o)}; }
+  if (p.src === 'fu') { const f = FU[p.id].card; return {tag:'Consequence · ' + f.tag, cls:'chain', e:f.e, title:f.t, text:f.x, raw:() => flt(f.o)}; }
+  if (p.src === 'beat') { const b = BEATS.find(x => x.day === p.id); const who = b.who ? b.who() : (CHARS[b.ch] || {emoji:'👨‍🍳', name:'Your kitchen', role:'Awards prep'}); return {tag:'Story', cls:'story', e:who.emoji, who, title:b.title, text:b.text, raw:b.opts}; }
+  const s = SCRIPTED[p.id]; return {tag:s.tag, cls:'good', e:s.e, who:s.who && s.who(), title:s.title, text:s.text, raw:s.opts};
+}
+const optLabel = o => o.req ? UNL[o.req] + ': ' + o.l.replace(/^\p{Extended_Pictographic}\S*\s/u, '') : o.l;
+const optCost = o => o.f ? (o.cost || 0) : (o.c < 0 ? -scash(o.c) : 0);
+const SHRUG = {l:'🤷 Can\'t afford any of it', r:-0.05, say:'You shrug and carry on.'};
+const shown = p => { const r = rawOpts(p); const a = (p.ord || r.map((_, i) => i)).map(k => r[k]).filter(Boolean); if (a.length && a.every(o => optCost(o) && S.money < optCost(o))) a.push(SHRUG); return a; };
+function showPending() {
+  const p = S.pending; if (!p) return; const d = cardDef(p), w = d.who;
+  showModal(`<span class="ctag ${d.cls}">${esc(d.tag)}</span><div class="cbig">${d.e || '❓'}</div>
+    ${w ? `<div class="who">${esc(w.name)} · ${esc(w.role)}</div>` : ''}<h2>${esc(d.title(p.ctx))}</h2><p class="txt">${d.text(p.ctx)}</p>
+    ${shown(p).map((o, i) => `<button class="opt c${i % 4}${o.req ? ' unlock' : ''}" data-act="choose" data-arg="${i}" ${optCost(o) && S.money < optCost(o) ? 'disabled' : ''}>${esc(optLabel(o))}<small>${esc(o.f ? o.h : optHint(o))}</small></button>`).join('')}`);
+}
+function choose(i) {
+  const p = S.pending; if (!p) return;
+  const o = shown(p)[i]; if (!o) return;
+  if (optCost(o) && S.money < optCost(o)) { toast('Not enough cash for that one!'); return; }
+  const out = o.f ? o.f(p.ctx) || '' : applyOpt(o, p.ctx);
+  log(o.req ? '✨' : '👉', `<b>${esc(optLabel(o).replace(/^\S+\s/, ''))}</b> · ${out}`, o.req ? 'good' : 'choice');
+  S.xp += 5; S.pending = null; hideModal(); sfx('tap');
+  if (p.src === 'lunch') finishShift('lunch');
+  else if (p.src === 'ev' || p.src === 'script' || p.src === 'fu') finishShift('dinner');
+  else { checkLevel(); if (S.pendingEnding) { const e = S.pendingEnding; S.pendingEnding = null; finishEnding(e); } }
+  save(); render();
+}
+function openDay() {
+  if (S.phase !== 'morning' || S.ending && !S.freePlay) return;
+  if (S.autoRestock) { const r = restockAll(true); if (r.units) log('📦', `Auto-restock topped up ${r.n} dish${r.n === 1 ? '' : 'es'} (<span class="neg">−$${r.cost}</span>).`); }
+  const on = onDishes();
+  if (!on.length || !on.some(id => S.dishes[id].stock > 0)) { toast('Nothing to cook! Add stock in Menu first.'); go('menu'); render(); return; }
+  S.today = {sales:0, drinks:0, tips:0, cogs:0, served:0, turned:0, ratings:[], ev:0, mod:{}, busy:false, start:snapshot(), dishes:{}};
+  shiftHd('☀️ Lunch Rush');
+  log('🚪', `Doors open: <b>${tables()} tables</b>, <b>${on.length} dishes</b>.`);
+  S.phase = 'lunch'; sfx('tap');
+  const L = S.day === 1 ? LUNCH[0] : bagPick(LUNCH); if (S.day === 1) S.recent[L.id] = 1;
+  S.pending = mkPending('lunch', L.id, {dish:topDish()});
+  save(); render(); showPending();
+}
+function finishShift(kind) {
+  const r = runShift(kind), T = S.today, nm = kind === 'lunch' ? 'Lunch' : 'Dinner';
+  if (staffOf('chef').concat(staffOf('server')).some(s => s.trait === 'clumsy') && Math.random() < 0.3) { r.cogs += 6; S.money -= 6; log('🫨', 'Crash! A clumsy teammate dropped a stack of plates (−$6).', 'bad'); }
+  T.sales += r.sales; T.drinks += r.drinks; T.tips += r.tips; T.cogs += r.cogs; T.served += r.served; T.turned += r.turned + r.out; T.ratings.push(...r.ratings);
+  S.money += r.sales + r.drinks + r.tips;
+  floatCash(r.sales + r.drinks + r.tips); sfx('coin');
+  S.xp += r.served;
+  const cnt = {}; r.ex.forEach(() => {}); const star = Object.entries(T.dishes).sort((a, b) => b[1] - a[1])[0];
+  const avgR = r.ratings.length ? avg(r.ratings) : 0, mood = avgR >= 4 ? 'Guests were raving 🤩' : avgR >= 3.3 ? 'Guests were happy 😊' : avgR >= 2.6 ? 'Guests were lukewarm 😐' : 'Guests were grumbling 😠';
+  log(kind === 'lunch' ? '☀️' : '🌙', `<b>${nm}: ${r.served} guests</b> · <span class="pos">+$${Math.round(r.sales + r.drinks)}</span> sales · <span class="pos">+$${Math.round(r.tips)}</span> tips. ${mood}.${star ? ` Star dish: ${DISH[star[0]].emoji} <b>${esc(DISH[star[0]].name)}</b>.` : ''}`, 'sum');
+  S.lastNeck = r.turned ? r.neck : null;
+  const lost = r.turned + r.pricey;
+  if (lost) log('🚪', `${lost} guest${lost === 1 ? '' : 's'} walked away: ${r.pricey > r.turned ? 'prices too high (check Menu)' : r.neck === 'tables' ? 'no free table (Upgrades → Extra Table)' : r.neck === 'kitchen' ? 'kitchen swamped (hire a Chef)' : 'not enough servers (hire a Server)'}.`, 'bad');
+  if (r.ranOut.length) log('📦', `Sold out of <b>${r.ranOut.map(id => esc(DISH[id].name)).join(', ')}</b>${r.out ? `, ${r.out} guests couldn't order` : ''}. Restock in Menu.`, 'bad');
+  if (kind === 'lunch') { S.phase = 'afternoon'; checkLevel(); }
+  else { if (F().criticDay === S.day) hugoReview(); closeDay(); }
+}
+function startDinner() {
+  if (S.phase !== 'afternoon') return;
+  S.phase = 'dinner'; shiftHd('🌙 Dinner Service'); sfx('tap');
+  const due = (S.followups || []).find(f => f.day <= S.day && FU[f.id] && FU[f.id].card);
+  if (S.day === 1) S.pending = mkPending('script', 'opening', {});
+  else if (due) { S.followups = S.followups.filter(f => f !== due); S.pending = mkPending('fu', due.id, due.ctx); }
+  else if (Math.random() < 0.85) { const v = bagPick(EVL); S.pending = mkPending('ev', v.id, v.setup()); }
+  if (S.pending) { save(); render(); showPending(); } else { finishShift('dinner'); save(); render(); }
+}
+function closeDay() {
+  const T = S.today, rb = bills(), wg = wages(); let dev = 0, partner = 0;
+  if (S.story.devDebt > 0) { dev = Math.min(25, S.story.devDebt); S.story.devDebt -= dev; }
+  const food = T.sales + T.drinks, op = food + T.tips - T.cogs - rb - wg;
+  if (F().devPartner && op > 0) partner = Math.round(op * 0.1);
+  S.money -= rb + wg + dev + partner;
+  const goalHit = T.served >= S.goal; let streakBonus = 0;
+  if (goalHit) { S.money += 15; S.xp += 10; S.streak = (S.streak || 0) + 1; if (S.streak % 3 === 0) { streakBonus = 20 * S.streak; S.money += streakBonus; } } else S.streak = 0;
+  const avR = T.ratings.length ? avg(T.ratings) : S.rep; S.rep = clamp(S.rep + (avR - S.rep) * 0.14, 1, 5);
+  if (T.ratings.length) { const rt = clamp(Math.round(avR + rnd(-0.6, 0.6)), 1, 5), dk = Object.keys(T.dishes); const dnm = dk.length ? DISH[pick(dk)].name : 'food';
+    log('⭐', `<b>Review (${rt}★):</b> <q>${esc(pick(REVIEWS[rt]).replace('{d}', dnm))}</q> · ${pick(GUESTS)}`, 'rev'); }
+  T.ratings.filter(x => x >= 4.2).forEach(() => { if (Math.random() < 0.07 && S.regulars < 30) S.regulars++; });
+  if (avR < 2.6 && S.regulars > 0 && Math.random() < 0.4) { S.regulars--; log('💔', 'A regular stopped coming after a disappointing meal.', 'bad'); }
+  S.hype = clamp(S.hype * 0.85 + 1 + S.up.mkt * 3 + (S.up.pr ? 4 : 0), 0, 100);
+  const cheer = S.staff.some(s => s.trait === 'cheerful');
+  S.staff.forEach(s => { s.morale = clamp(s.morale - 4 - (T.busy ? 2 : 0) + (cheer ? 2 : 0), 0, 100); s.days++; s.praised = 0; s.trained = 0; });
+  const quitter = S.staff.find(s => s.morale < 25 && Math.random() < 0.5);
+  if (quitter) { S.staff = S.staff.filter(s => s !== quitter); log('😤', `<b>${esc(quitter.name)} quit!</b> Morale was too low. Praise, train or give raises to keep your team.`, 'bad'); sfx('bad'); }
+  S.wear = Math.min(25, (S.wear || 0) + 1);
+  S.qMod = Math.round((S.qMod || 0) * 0.5);
+  if (!F().vivBought && !F().merged) S.story.vivRep = clamp(S.story.vivRep + (3.9 - S.story.vivRep) * 0.03, 1.5, 4.9);
+  const profit = op - partner;
+  S.stats.served += T.served; S.stats.revenue += food + T.tips; S.stats.turned += T.turned;
+  const rec = {d:S.day, food:Math.round(food), tips:Math.round(T.tips), cogs:Math.round(T.cogs), bills:rb, wages:wg, dev, devLeft:S.story.devDebt || 0, partner, profit:Math.round(profit), ev:Math.round(T.ev), served:T.served, turned:T.turned, cash:Math.round(S.money), rep:+S.rep.toFixed(2), streakBonus};
+  S.stats.days.push(rec); if (S.stats.days.length > 120) S.stats.days.shift();
+  S.red = S.money < 0 ? S.red + 1 : 0;
+  const c = cday(); let chap = null;
+  CHAPTERS.forEach((ch, i) => { if (ch.check && ch.to === c && S.story.ms[i] == null) { const met = !!ch.check(); S.story.ms[i] = met; if (met) S.money += 150 * (i + 1); else if (!S.story.rentLock) S.story.rentHikes = (S.story.rentHikes || 0) + 1; chap = {i, met}; } });
+  const now = snapshot(), st0 = T.start;
+  S.summary = {d:S.day, rec, goal:S.goal, goalHit, streak:S.streak, chap, delta:{rep:now.rep - st0.rep, q:now.q - st0.q, m:now.m - st0.m, h:now.h - st0.h}, red:S.red};
+  log('🌙', `<b>Day ${S.day} closed.</b> Profit <span class="${profit >= 0 ? 'pos' : 'neg'}">${sfmt(profit)}</span> · cash ${fmt(S.money)}${dev ? ` · paid Uncle Dev $${dev} (${fmt(S.story.devDebt)} left)` : ''}.`, 'sum');
+  if (goalHit) log('🎯', `Goal hit (${T.served}/${S.goal})! <span class="pos">+$15</span>${streakBonus ? ` · <b>🔥 ${S.streak}-day streak! +$${streakBonus}</b>` : ''}`, 'good');
+  if (streakBonus || (chap && chap.met)) celebrate();
+  checkLevel(); checkAch();
+  if (S.red >= 3) S.pendingEnding = 'closed';
+  else if (c === YEAR_DAYS && !S.ending) S.pendingEnding = computeEnding();
+  S.phase = 'closed'; S.today = null;
+  sfx(profit >= 0 ? 'good' : 'bad');
+  save(); render(); showSummary();
+}
+function nextDay() {
+  if (S.phase !== 'closed') return;
+  S.day++; S.phase = 'morning'; S.goal = goalFor(); sfx('tap');
+  if ((S.day - 1) % 7 === 0) S.hires = genHires();
+  dayHeader();
+  const c = cday();
+  if (c === 1 && S.day > 1) log('🎆', '<b>A brand-new year begins!</b> Free play continues.', 'story');
+  if ((c - 1) % 14 === 0 && c > 1) { const ch = chapter(); log('📖', `<b>Chapter: ${ch.n}.</b> Goal: ${esc(ch.goal())} by Day ${ch.to + S.day - c}. Rent rises 8% each chapter.`, 'story'); }
+  if ((c - 1) % 21 === 0 && c > 1) log(season().e, `<b>${season().n} has arrived.</b>`);
+  const due = (S.followups || []).filter(f => f.day <= S.day && FU[f.id] && FU[f.id].auto);
+  S.followups = (S.followups || []).filter(f => !due.includes(f));
+  due.forEach(f => { const r = FU[f.id].auto(f.ctx); if (r) { log(r[0], r[1], r[2] + ' chain'); sfx(r[2] === 'good' ? 'good' : r[2] === 'bad' ? 'bad' : 'tap'); } });
+  const tips = {2:'Tip: staff morale drops every day. <b>Praise</b> them in Staff (free!) to keep them fast and loyal.', 3:'Tip: guests walking away? <b>Upgrades</b> → Extra Table seats more people.', 6:'Tip: the kitchen gets grubby over time and Food Quality slips. Book a <b>Deep Clean</b> in Staff.'};
+  if (tips[S.day]) log('💡', tips[S.day]);
+  if ((S.wear || 0) >= 10 && S.day % 4 === 0) log('🧽', `The kitchen is getting grubby (Food Quality −${Math.round(S.wear * 0.8)}). Book a Deep Clean in Staff.`, 'bad');
+  if (!staffOf('server').length) log('⚠️', '<b>You have no servers!</b> Only you can wait tables, so most guests will walk away. Hire a Server in Staff.', 'bad');
+  if (!staffOf('chef').length) log('⚠️', '<b>You have no chefs!</b> You can only cook a few plates yourself. Hire a Chef in Staff.', 'bad');
+  const low = S.staff.filter(s => s.morale < 40); if (low.length) log('😟', `<b>${low.map(s => esc(s.name)).join(', ')}</b> ${low.length === 1 ? 'is' : 'are'} unhappy and might quit. Visit Staff.`, 'bad');
+  log('🟢', `Goal today: serve <b>${S.goal}</b>. Tap <b>OPEN DAY</b> when ready.`);
+  const b = BEATS.find(x => x.day === c && (!x.cond || x.cond()));
+  if (b && !(S.ending && S.freePlay)) S.pending = mkPending('beat', b.day, {});
+  save(); go('journal'); render();
+  if (S.pending) showPending();
+}
+function checkLevel() {
+  while (S.xp >= xpNeed()) {
+    S.xp -= xpNeed(); S.level++;
+    const nd = CUISINES[S.cuisine].dishes.filter(d => d.lvl === S.level), nu = Object.entries(UPS).filter(([, u]) => u.lvl === S.level);
+    log('🎉', `<b>Level ${S.level}!</b>${nd.length ? ` New recipe: ${nd.map(d => d.emoji + ' ' + esc(d.name)).join(', ')}.` : ''}${nu.length ? ` New upgrade: ${nu.map(([, u]) => u.e + ' ' + u.n).join(', ')}.` : ''}`, 'good');
+    celebrate(); sfx('fanfare');
+  }
+}
+/* ===== audio & juice ===== */
+let AC = null, MUTE = (() => { try { return localStorage.getItem('restoTycoon_mute') === '1'; } catch (e) { return false; } })();
+const SFX = {tap:[[880, 0.04, 'sine', 0.12]], coin:[[988, 0.06, 'square', 0.06], [1319, 0.16, 'square', 0.06]], good:[[660, 0.08], [880, 0.14]], bad:[[180, 0.18, 'triangle', 0.25], [120, 0.22, 'triangle', 0.2]], fanfare:[[523, 0.09], [659, 0.09], [784, 0.09], [1047, 0.28]]};
+function sfx(n) {
+  if (MUTE || !SFX[n]) return;
+  try { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); } if (AC.state === 'suspended') AC.resume().catch(() => {});
+    let t = AC.currentTime + 0.01; for (const [f, d, type, vol] of SFX[n]) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + 0.02); t += d * 0.8; }
+  } catch (e) {}
+}
+function celebrate() {
+  const fx = $('#fx'); if (!fx) return; const E2 = ['🎉', '✨', '⭐', '🎊', '💰'];
+  for (let i = 0; i < 16; i++) { const d = document.createElement('div'); d.className = 'conf'; d.textContent = pick(E2); d.style.left = rnd(5, 92) + '%'; d.style.animationDelay = rnd(0, 0.35) + 's'; fx.appendChild(d); setTimeout(() => d.remove(), 1900); }
+}
+function floatCash(n) {
+  n = Math.round(n); if (!n) return; const p = document.querySelector('.hdr .cash'); if (!p) return; const r = p.getBoundingClientRect();
+  const d = document.createElement('div'); d.className = 'float' + (n < 0 ? ' n' : ''); d.textContent = sfmt(n);
+  d.style.top = Math.max(2, r.top - 2) + 'px'; d.style.right = Math.max(4, innerWidth - r.left + 6) + 'px';
+  $('#fx').appendChild(d); const kill = () => d.remove(); d.addEventListener('animationend', kill); setTimeout(kill, 1300);
+}
+function showModal(html, cls) { modal.innerHTML = '<div class="card' + (cls ? ' ' + cls : '') + '">' + html + '</div>'; modal.classList.remove('hidden'); modal.scrollTop = 0; }
+function showSummary() {
+  const sm = S.summary; if (!sm) return; const r = sm.rec;
+  showModal(`<div class="cbody"><span class="ctag good">Day ${sm.d} Closed</span><div class="cbig">${r.profit >= 0 ? '🎉' : '😬'}</div>
+    <h2>${r.profit >= 0 ? 'Great day!' : 'A tough day'}</h2><p class="txt">You served <b>${r.served} guests</b>${r.turned ? ` (${r.turned} walked away)` : ''}.</p>
+    <div class="kv"><span>🍽️ Food & Drinks</span><b class="pos">+$${r.food}</b></div>
+    <div class="kv"><span>💁 Tips</span><b class="pos">+$${r.tips}</b></div>
+    <div class="kv"><span>🥕 Ingredients used</span><b class="neg">−$${r.cogs}</b></div>
+    <div class="kv"><span>🏠 Rent & bills</span><b class="neg">−$${r.bills}</b></div>
+    <div class="kv"><span>👨‍🍳 Staff wages</span><b class="neg">−$${r.wages}</b></div>
+    ${r.partner ? `<div class="kv"><span>🤝 Uncle Dev's 10% share</span><b class="neg">−$${r.partner}</b></div>` : ''}
+    <div class="kv tot"><span>Today's Profit</span><b class="${r.profit >= 0 ? 'pos' : 'neg'}">${sfmt(r.profit)}</b></div>
+    ${r.dev ? `<div class="kv"><span>👨🏽‍🦳 Uncle Dev repayment<br><small class="hint" style="margin:0">${fmt(r.devLeft)} still owed</small></span><b class="neg">−$${r.dev}</b></div>` : ''}
+    ${r.ev ? `<div class="kv"><span>🎲 Today's choices</span><b class="${r.ev >= 0 ? 'pos' : 'neg'}">${sfmt(r.ev)}</b></div>` : ''}
+    <div class="kv"><span>🎯 Goal: serve ${sm.goal}</span><b class="${sm.goalHit ? 'pos' : ''}">${sm.goalHit ? '✅ +$' + (15 + (r.streakBonus || 0)) : '❌ ' + r.served + '/' + sm.goal}</b></div>
+    ${sm.streak >= 2 ? `<div class="kv"><span>🔥 Goal streak</span><b>${sm.streak} days</b></div>` : ''}
+    <div class="kv"><span>💰 Cash on hand</span><b>${fmt(r.cash)}</b></div>
+    <div class="chips">${deltaChips(sm.delta)}</div>
+    ${sm.red ? `<p class="note">🏦 Bank warning ${sm.red}/3: you're in the red. Three red days in a row and the bank closes you down!</p>` : ''}</div>
+    <div class="cfoot"><button class="btn wide" data-act="sumok">Continue</button></div>`, 'sticky');
+}
+function stripHtml() {
+  const sl = stockLevel(), low = sl[1] === 'lo';
+  return `<div class="strip${low ? ' warn' : ''}" data-act="menu" role="button" aria-label="Open menu"><span class="st">🪑 ${tables()} · 📦 <span class="${sl[1]}">${sl[0]}</span> · 🏠 $${bills()}/day · 🎯 ${S.today ? S.today.served : 0}/${S.goal}</span><span class="go">${low ? 'Restock ›' : 'Menu ›'}</span></div>`;
+}
+function nav() {
+  const [ic, lb, act] = bigBtn(), pulse = act === 'open' || act === 'next' || act === 'dinner', sh = view !== 'journal';
+  const t = (v, e, n) => `<button class="tab${view === v ? ' on' : ''}" data-act="tab" data-arg="${v}"><i>${e}</i>${n}</button>`;
+  return `<nav class="nav${sh ? ' sheeton' : ''}">${t('menu', '📋', 'Menu')}${t('staff', '👨‍🍳', 'Staff')}${sh ? '<button class="tab home" data-act="tab" data-arg="journal" id="homebtn"><i>🏠</i>Journal</button>' : `<button class="bigbtn${pulse ? ' pulse' : ''}" id="bigbtn" data-act="big" data-mode="${act}"><i>${ic}</i>${lb.replace(' ', '<br>')}</button>`}${t('upgrades', '🏗️', 'Upgrades')}${t('finances', '📊', 'Finances')}</nav>`;
+}
+function upView() {
+  let h = sheetBar('🏗️ Upgrades') + '<div class="scroll"><div class="sec">Grow your restaurant</div><p class="hint">✨ Gold upgrades unlock exclusive choices on event cards.</p>';
+  Object.entries(UPS).forEach(([k, u]) => { const n = S.up[k], mx = u.max(), lock = S.level < u.lvl, done = n >= mx, cost = done ? 0 : u.cost(n);
+    h += `<div class="row${lock ? ' locked' : ''}"><div class="rtop"><div class="ic">${u.e}</div><div class="mid"><b>${u.n}${mx > 1 ? ` <span class="tagp">${n}/${mx}</span>` : ''}</b><p>${lock ? `🔒 Level ${u.lvl} · ` : ''}${esc(u.d())}</p>${u.perk ? `<p class="perk">✨ Unlocks: ${esc(u.perk)}</p>` : ''}</div>
+      ${done ? '<span class="tagp g">Owned ✅</span>' : lock ? '' : `<button class="btn" data-act="up" data-arg="${k}" ${S.money < cost ? 'disabled' : ''}>Buy $${cost.toLocaleString()}</button>`}</div></div>`; });
+  return h + '</div>';
+}
 
 /* ===== story beats (morning cards, carried over from the v9 campaign) ===== */
 const B = (day, ch, o) => Object.assign({day, ch, tag:'Story'}, o);
@@ -507,43 +932,12 @@ const BEATS = [
 ];
 const SCRIPTED = {
   opening:{tag:'Opening Night', e:'📸', title:() => 'Your first ever dinner!', who:() => CHARS.dev, text:() => 'Uncle Dev is in the corner with a camera and a huge grin. The room is filling up!', opts:() => [
-    {l:'📸 Pose for a photo', h:'Free · +Hype (he posts it everywhere)', f() { E.hype(8); E.rel('dev', 1); return 'Dev posts it to 14 family group chats. <span class="pos">Hype +8</span>.'; }},
-    {l:'🍝 Send him a dish on the house (−$6)', h:'Costs $6 · +Reputation', cost:6, f() { E.money(-6); E.rep(0.04); E.rel('dev', 2); return '"Best meal of my life!" he shouts to the room. <span class="pos">Reputation +0.04</span>.'; }},
-    {l:'🎤 Give a little speech', h:'Free · +Morale', f() { E.morale(8); return 'Your team cheers you on. <span class="pos">Staff Morale +8</span>.'; }}]}
+    {l:'📸 Pose for a photo', h:'Free · 🔥 Hype +15 (he posts it everywhere)', f() { E.hype(15); E.rel('dev', 1); return 'Dev posts it to 14 family group chats. <span class="pos">Hype +15</span>.'; }},
+    {l:'🍾 Champagne for the whole room', h:'−$40 · ⭐ +0.20 Reputation', cost:40, f() { E.money(-40); E.rep(0.2); E.rel('dev', 2); return 'The room erupts in cheers. <span class="neg">−$40</span> <span class="pos">⭐ +0.20</span>.'; }},
+    {l:'🎤 Rally the team with a speech', h:'Free · 😊 Morale +15, but service slows (−10% guests served)', f() { E.morale(15); E.mod('cap', 0.9); return 'Your team cheers you on. <span class="pos">Morale +15</span>.'; }}]}
 };
-function cardDef(p) {
-  if (p.src === 'lunch') { const L = LUNCH.find(x => x.id === p.id); return {tag:'Kitchen Call', cls:'kitchen', e:L.e, title:() => L.title, text:L.text, opts:lunchOpts}; }
-  if (p.src === 'beat') { const b = BEATS.find(x => x.day === p.id); return {tag:'Story', cls:'story', e:(b.who ? b.who() : CHARS[b.ch] || {emoji:'👨‍🍳'}).emoji, who:b.who ? b.who() : (CHARS[b.ch] || {emoji:'👨‍🍳', name:'Your kitchen', role:'Awards prep'}), title:b.title, text:b.text, opts:b.opts}; }
-  if (p.src === 'script') { const s = SCRIPTED[p.id]; return {tag:s.tag, cls:'good', e:s.e, who:s.who && s.who(), title:s.title, text:s.text, opts:s.opts}; }
-  const ev = EV[p.id]; return {tag:ev.tag, cls:'', e:ev.e, title:ev.title, text:ev.text, opts:ev.opts};
-}
 /* ===== day flow ===== */
 function snapshot() { return {rep:S.rep, q:quality(), m:morale(), h:S.hype, money:S.money}; }
-function openDay() {
-  if (S.phase !== 'morning' || S.ending && !S.freePlay) return;
-  if (S.autoRestock) { const r = restockAll(true); if (r.units) log('📦', `Auto-restock topped up ${r.n} dish${r.n === 1 ? '' : 'es'} (<span class="neg">−$${r.cost}</span>).`); }
-  const on = onDishes();
-  if (!on.length || !on.some(id => S.dishes[id].stock > 0)) { toast('Nothing to cook! Add stock in Menu first.'); go('menu'); return; }
-  S.today = {sales:0, drinks:0, tips:0, cogs:0, served:0, turned:0, ratings:[], ev:0, mod:{}, busy:false, start:snapshot(), dishes:{}};
-  shiftHd('☀️ Lunch Rush');
-  log('🚪', `Opened doors with <b>${tables()} tables</b> and <b>${on.length} menu items</b>.`);
-  S.phase = 'lunch';
-  const L = pick(S.day === 1 ? LUNCH.filter(x => x.id === 'foodies') : LUNCH);
-  S.pending = {src:'lunch', id:L.id, ctx:{id:L.id, dish:topDish()}};
-  save(); render(); showPending();
-}
-function choose(i) {
-  const p = S.pending; if (!p) return;
-  const def = cardDef(p), o = def.opts(p.ctx)[i]; if (!o) return;
-  if (o.cost && S.money < o.cost) { toast('Not enough cash for that one!'); return; }
-  const out = o.f(p.ctx) || '';
-  log('👉', `<b>${esc(o.l.replace(/^\S+\s/, ''))}</b> · ${out}`, 'choice');
-  S.xp += 5; S.pending = null; hideModal();
-  if (p.src === 'lunch') finishShift('lunch');
-  else if (p.src === 'ev' || p.src === 'script') finishShift('dinner');
-  else { checkLevel(); if (S.pendingEnding) { const e = S.pendingEnding; S.pendingEnding = null; finishEnding(e); } }
-  save(); render();
-}
 function runShift(kind) {
   const T = S.today, m = T.mod, c = capacity(kind), cap = Math.max(1, Math.floor(c.cap * (m.cap || 1)));
   const n = Math.max(1, Math.round(demand(kind) * (m.guests || 1) * rnd(0.88, 1.12)));
@@ -551,7 +945,7 @@ function runShift(kind) {
   const on = onDishes(), pm = m.price || 1, q = quality();
   const tipMul = (m.tips || 1) * (staffOf('server').some(s => s.trait === 'charming') ? 1.35 : 1) * (S.up.ctable ? 1.2 : 1);
   const drinkP = 0.55 + 0.12 * S.up.drinks, drinkPrice = 3 + 0.75 * S.up.drinks;
-  const rAdd = (m.rating || 0) + S.up.decor * 0.1 + (S.up.ctable ? 0.1 : 0) + (S.story.rAdd || 0);
+  const rAdd = (m.rating || 0) + S.up.decor * 0.1 + (S.up.ctable ? 0.1 : 0) + (S.up.vip ? 0.1 : 0) + (S.story.rAdd || 0);
   for (let i = 0; i < n; i++) {
     if (r.served >= cap) { r.turned++; continue; }
     const av = on.filter(id => S.dishes[id].stock > 0);
@@ -571,97 +965,11 @@ function runShift(kind) {
   if (r.served >= cap * 0.95) T.busy = true;
   return r;
 }
-function finishShift(kind) {
-  const r = runShift(kind), T = S.today, nm = kind === 'lunch' ? 'Lunch' : 'Dinner';
-  r.ex.forEach(x => { const d = DISH[x.id], react = x.rt >= 4.3 ? 'loved it!' : x.rt >= 3.4 ? 'enjoyed it.' : x.rt >= 2.6 ? 'said it was okay.' : 'wasn\'t impressed.';
-    log(d.emoji, `${x.g} ordered <b>${esc(d.name)}</b> · ${react} (<span class="pos">+$${Math.round(x.price)}</span>, +$${Math.round(x.tip)} tip)`, x.rt >= 3.4 ? 'good' : x.rt < 2.6 ? 'bad' : ''); });
-  if (staffOf('chef').concat(staffOf('server')).some(s => s.trait === 'clumsy') && Math.random() < 0.3) { r.cogs += 6; S.money -= 6; log('🫨', 'Crash! A clumsy teammate dropped a stack of plates (−$6).', 'bad'); }
-  T.sales += r.sales; T.drinks += r.drinks; T.tips += r.tips; T.cogs += r.cogs; T.served += r.served; T.turned += r.turned + r.out; T.ratings.push(...r.ratings);
-  S.money += r.sales + r.drinks + r.tips - (r.cogs - r.cogs);
-  floatCash(r.sales + r.drinks + r.tips);
-  S.xp += r.served;
-  log('🍽️', `<b>${nm} done:</b> served ${r.served} guest${r.served === 1 ? '' : 's'} · <span class="pos">+$${Math.round(r.sales + r.drinks)}</span> food & drinks · <span class="pos">+$${Math.round(r.tips)}</span> tips`, 'sum');
-  if (r.turned) log('🚪', `${r.turned} guest${r.turned === 1 ? '' : 's'} left: ${r.neck === 'tables' ? 'no free table. Buy an <b>Extra Table</b> in Upgrades' : r.neck === 'kitchen' ? 'the kitchen was swamped. Hire a <b>Chef</b> in Staff' : 'not enough servers. Hire a <b>Server</b> in Staff'}.`, 'bad');
-  if (r.pricey) log('💸', `${r.pricey} guest${r.pricey === 1 ? '' : 's'} thought the prices were too high and left.`, 'bad');
-  if (r.ranOut.length) log('📦', `Ran out of <b>${r.ranOut.map(id => esc(DISH[id].name)).join(', ')}</b>!${r.out ? ` ${r.out} guests couldn't order.` : ''} Restock in Menu.`, 'bad');
-  if (kind === 'lunch') { S.phase = 'afternoon'; checkLevel(); }
-  else { if (F().criticDay === S.day) hugoReview(); closeDay(); }
-}
-function startDinner() {
-  if (S.phase !== 'afternoon') return;
-  S.phase = 'dinner'; shiftHd('🌙 Dinner Service');
-  if (S.day === 1) S.pending = {src:'script', id:'opening', ctx:{}};
-  else if (Math.random() < 0.75) {
-    const pool = Object.entries(EV).filter(([id, e]) => e.w() > 0 && S.lastEv !== id); let tot = pool.reduce((a, [, e]) => a + e.w(), 0), k = Math.random() * tot;
-    let id = pool[0][0]; for (const [i, e] of pool) { k -= e.w(); if (k <= 0) { id = i; break; } }
-    S.lastEv = id; S.pending = {src:'ev', id, ctx:EV[id].setup()};
-  }
-  if (S.pending) { save(); render(); showPending(); } else { finishShift('dinner'); save(); render(); }
-}
 function hugoReview() {
   const T = S.today, s = Math.round(clamp(avg(T.ratings) + (S.story.hugoBonus || 0) + REL('hugo') * 0.05 + rnd(-0.3, 0.3), 1, 5) * 2) / 2;
   S.story.hugo.push(s); S.story.hugoBonus = 0; E.rep((s - 3) * 0.06);
   const qt = s >= 4 ? 'A kitchen with real heart. Go, and go hungry.' : s >= 3 ? 'Promising, if not yet polished.' : 'Not yet ready for the big leagues.';
   log('📰', `<b>Hugo Blackwood (The Daily Fork): ${s.toFixed(1)}★</b> · <q>${qt}</q>`, 'rev');
-}
-function closeDay() {
-  const T = S.today, rb = bills(), wg = wages(); let dev = 0, partner = 0;
-  if (S.story.devDebt > 0) { dev = Math.min(25, S.story.devDebt); S.story.devDebt -= dev; }
-  const food = T.sales + T.drinks, op = food + T.tips - T.cogs - rb - wg;
-  if (F().devPartner && op > 0) partner = Math.round(op * 0.1);
-  S.money -= rb + wg + dev + partner;
-  const goalHit = T.served >= S.goal; if (goalHit) { S.money += 15; S.xp += 10; }
-  const avR = T.ratings.length ? avg(T.ratings) : S.rep; S.rep = clamp(S.rep + (avR - S.rep) * 0.14, 1, 5);
-  const nRev = Math.min(T.ratings.length, ri(1, 2));
-  for (let i = 0; i < nRev; i++) { const rt = clamp(Math.round(pick(T.ratings)), 1, 5), dk = Object.keys(T.dishes); const dn = dk.length ? DISH[pick(dk)].name : 'food';
-    log('⭐', `<b>New Review (${rt}★):</b> <q>${esc(pick(REVIEWS[rt]).replace('{d}', dn))}</q> · ${pick(GUESTS)}`, 'rev'); }
-  T.ratings.filter(x => x >= 4.2).forEach(() => { if (Math.random() < 0.07 && S.regulars < 30) S.regulars++; });
-  S.hype = clamp(S.hype * 0.88 + 2 + S.up.mkt * 3, 0, 100);
-  const cheer = S.staff.some(s => s.trait === 'cheerful');
-  S.staff.forEach(s => { s.morale = clamp(s.morale + (T.busy ? -3 : -1) + (cheer ? 2 : 0) + (s.morale < 50 ? 1 : 0), 0, 100); s.days++; s.praised = 0; s.trained = 0; });
-  S.qMod = Math.round((S.qMod || 0) * 0.5);
-  if (!F().vivBought && !F().merged) S.story.vivRep = clamp(S.story.vivRep + (3.9 - S.story.vivRep) * 0.03, 1.5, 4.9);
-  const profit = op - partner;
-  S.stats.served += T.served; S.stats.revenue += food + T.tips; S.stats.turned += T.turned;
-  const rec = {d:S.day, food:Math.round(food), tips:Math.round(T.tips), cogs:Math.round(T.cogs), bills:rb, wages:wg, dev, partner, profit:Math.round(profit), ev:Math.round(T.ev), served:T.served, turned:T.turned, cash:Math.round(S.money), rep:+S.rep.toFixed(2)};
-  S.stats.days.push(rec); if (S.stats.days.length > 120) S.stats.days.shift();
-  S.red = S.money < 0 ? S.red + 1 : 0;
-  const c = cday(); let chap = null;
-  CHAPTERS.forEach((ch, i) => { if (ch.check && ch.to === c && S.story.ms[i] == null) { const met = !!ch.check(); S.story.ms[i] = met; if (met) S.money += 150 * (i + 1); else S.rep = clamp(S.rep - 0.05, 1, 5); chap = {i, met}; } });
-  const now = snapshot(), st0 = T.start;
-  S.summary = {d:S.day, rec, goal:S.goal, goalHit, chap, delta:{rep:now.rep - st0.rep, q:now.q - st0.q, m:now.m - st0.m, h:now.h - st0.h}, red:S.red};
-  log('🌙', `<b>Day ${S.day} closed.</b> Today's profit: <span class="${profit >= 0 ? 'pos' : 'neg'}">${sfmt(profit)}</span> · cash on hand ${fmt(S.money)}.`, 'sum');
-  if (goalHit) log('🎯', `Daily goal hit: served ${T.served}/${S.goal} guests! <span class="pos">+$15 bonus</span>`, 'good');
-  checkLevel(); checkAch();
-  if (S.red >= 3) S.pendingEnding = 'closed';
-  else if (c === YEAR_DAYS && !S.ending) S.pendingEnding = computeEnding();
-  S.phase = 'closed'; S.today = null;
-  save(); render(); showSummary();
-}
-function nextDay() {
-  if (S.phase !== 'closed') return;
-  S.day++; S.phase = 'morning'; S.goal = goalFor();
-  if ((S.day - 1) % 7 === 0) S.hires = genHires();
-  dayHeader();
-  const c = cday();
-  if (c === 1 && S.day > 1) log('🎆', '<b>A brand-new year begins!</b> Free play continues.', 'story');
-  if ((c - 1) % 14 === 0 && c > 1) { const ch = chapter(); log('📖', `<b>New chapter: ${ch.n}.</b> Goal: ${esc(ch.goal())} by Day ${ch.to + S.day - c}.`, 'story'); }
-  if ((c - 1) % 21 === 0 && c > 1) log(season().e, `<b>${season().n} has arrived.</b>${season().g > 1 ? ' More people are out and about!' : ''}`);
-  const tips = {2:'💡 Tip: tap <b>Menu</b> to change prices or add stock. "Fair price" keeps guests happy.', 3:'💡 Tip: guests leaving? <b>Upgrades</b> → Extra Table seats more people.', 5:'💡 Tip: <b>Praise</b> your staff in Staff to keep morale (and speed) up.'};
-  if (tips[S.day]) log('💡', tips[S.day].replace('💡 ', ''));
-  if (S.story.devDebt > 0 && S.day % 7 === 0) log('👨🏽‍🦳', `Uncle Dev is still owed ${fmt(S.story.devDebt)}. Repaying $25 each night.`);
-  log('🟢', `Goal today: serve <b>${S.goal} guests</b>. Tap <b>OPEN DAY</b> when ready.`);
-  const b = BEATS.find(x => x.day === c && (!x.cond || x.cond()));
-  if (b && !(S.ending && S.freePlay)) S.pending = {src:'beat', id:b.day, ctx:{}};
-  save(); go('journal'); render();
-  if (S.pending) showPending();
-}
-function checkLevel() {
-  while (S.xp >= xpNeed()) {
-    S.xp -= xpNeed(); S.level++;
-    const nd = CUISINES[S.cuisine].dishes.filter(d => d.lvl === S.level), nu = Object.entries(UPS).filter(([, u]) => u.lvl === S.level);
-    log('🎉', `<b>Level up! You're now Level ${S.level}.</b>${nd.length ? ` New recipe: ${nd.map(d => d.emoji + ' ' + esc(d.name)).join(', ')} (learn it in Menu).` : ''}${nu.length ? ` New upgrade: ${nu.map(([, u]) => u.e + ' ' + u.n).join(', ')}.` : ''}`, 'good');
-  }
 }
 function checkAch() { ACH.forEach(a => { if (!S.ach.includes(a.id) && a.t()) { S.ach.push(a.id); log('🏅', `<b>Achievement unlocked: ${a.e} ${a.n}</b> · ${a.d}`, 'good'); } }); }
 function forkScore() {
@@ -671,8 +979,8 @@ function forkScore() {
 }
 function computeEnding() {
   const sc = forkScore(), ax = S.story.ax;
-  if (F().merged) return 'partners';
   if (sc.total >= 70) return ax.integrity >= 0 ? 'golden' : 'tainted';
+  if (F().merged) return 'partners';
   if (sc.total >= 50 && (ax.community >= 2 || REL('grace') >= 3)) return 'peoples';
   if (S.money >= 15000) return 'empire';
   return 'honest';
@@ -692,41 +1000,10 @@ function restockCost() { const tgt = stockTarget(); return Math.ceil(onDishes().
 /* ===== UI ===== */
 const app = $('#app'), modal = $('#modal');
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('#fx').appendChild(d); setTimeout(() => d.remove(), 2500); }
-function floatCash(n) {
-  n = Math.round(n); if (!n) return; const p = document.querySelector('.cash'); if (!p) return; const r = p.getBoundingClientRect();
-  const d = document.createElement('div'); d.className = 'float' + (n < 0 ? ' n' : ''); d.textContent = sfmt(n);
-  d.style.top = (r.bottom + 4) + 'px'; d.style.left = Math.max(4, Math.min(innerWidth - 90, r.left)) + 'px'; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1500);
-}
 function hideModal() { modal.classList.add('hidden'); modal.innerHTML = ''; }
-function showModal(html) { modal.innerHTML = '<div class="card">' + html + '</div>'; modal.classList.remove('hidden'); modal.scrollTop = 0; }
-function showPending() {
-  const p = S.pending; if (!p) return; const d = cardDef(p), w = d.who;
-  showModal(`<span class="ctag ${d.cls}">${esc(d.tag)}</span><div class="cbig">${d.e || '❓'}</div>
-    ${w ? `<div class="who">${esc(w.name)} · ${esc(w.role)}</div>` : ''}<h2>${esc(d.title(p.ctx))}</h2><p class="txt">${d.text(p.ctx)}</p>
-    ${d.opts(p.ctx).map((o, i) => `<button class="opt c${i % 4}" data-act="choose" data-arg="${i}" ${o.cost && S.money < o.cost ? 'disabled' : ''}>${esc(o.l)}<small>${esc(o.h)}</small></button>`).join('')}`);
-}
 function deltaChips(dl) {
   const ch = [['⭐ Reputation', dl.rep, 2], ['🍽️ Food Quality', dl.q, 0], ['😊 Morale', dl.m, 0], ['🔥 Hype', dl.h, 0]];
   return ch.map(([n, v, dp]) => { const s = dp ? Math.round(v * 100) / 100 : Math.round(v); return `<span class="${s > 0 ? 'u' : s < 0 ? 'd' : ''}">${n} ${s > 0 ? '+' : ''}${dp ? s.toFixed(2) : s}</span>`; }).join('');
-}
-function showSummary() {
-  const sm = S.summary; if (!sm) return; const r = sm.rec, costs = r.cogs + r.bills + r.wages;
-  showModal(`<span class="ctag good">Day ${sm.d} Closed</span><div class="cbig">${r.profit >= 0 ? '🎉' : '😬'}</div>
-    <h2>${r.profit >= 0 ? 'Great day!' : 'A tough day'}</h2><p class="txt">You served <b>${r.served} guests</b>${r.turned ? ` (${r.turned} couldn't get served)` : ''}.</p>
-    <div class="kv"><span>🍽️ Food & Drinks</span><b class="pos">+$${r.food}</b></div>
-    <div class="kv"><span>💁 Tips</span><b class="pos">+$${r.tips}</b></div>
-    <div class="kv"><span>🥕 Ingredients used</span><b class="neg">−$${r.cogs}</b></div>
-    <div class="kv"><span>🏠 Rent & bills</span><b class="neg">−$${r.bills}</b></div>
-    <div class="kv"><span>👨‍🍳 Staff wages</span><b class="neg">−$${r.wages}</b></div>
-    ${r.partner ? `<div class="kv"><span>🤝 Uncle Dev's 10% share</span><b class="neg">−$${r.partner}</b></div>` : ''}
-    <div class="kv tot"><span>Today's Profit</span><b class="${r.profit >= 0 ? 'pos' : 'neg'}">${sfmt(r.profit)}</b></div>
-    ${r.dev ? `<div class="kv"><span>👨🏽‍🦳 Paid Uncle Dev</span><b>−$${r.dev}</b></div>` : ''}
-    ${r.ev ? `<div class="kv"><span>🎲 Today's choices</span><b class="${r.ev >= 0 ? 'pos' : 'neg'}">${sfmt(r.ev)}</b></div>` : ''}
-    <div class="kv"><span>🎯 Goal: serve ${sm.goal}</span><b class="${sm.goalHit ? 'pos' : ''}">${sm.goalHit ? '✅ +$15' : '❌ ' + r.served + '/' + sm.goal}</b></div>
-    <div class="kv"><span>💰 Cash on hand</span><b>${fmt(r.cash)}</b></div>
-    <div class="chips">${deltaChips(sm.delta)}</div>
-    ${sm.red ? `<p class="note">🏦 Bank warning ${sm.red}/3: you're in the red. Three red days in a row and the bank closes you down!</p>` : ''}
-    <button class="btn wide" data-act="sumok" style="margin-top:12px">Continue</button>`);
 }
 function showChapter(c) {
   const ch = CHAPTERS[c.i], nx = CHAPTERS[c.i + 1];
@@ -779,15 +1056,6 @@ function header() {
     <div class="hright"><span class="cash${S.money < 0 ? ' neg' : ''}" id="cash">${fmt(S.money)}</span><div class="hday">Wk ${weekOf(cday())} · Day ${S.day}</div></div>
     <button class="gear" data-act="settings" aria-label="Settings">⚙️</button></div>`;
 }
-function stripHtml() {
-  const sl = stockLevel(), low = sl[1] === 'lo';
-  return `<button class="strip${low ? ' warn' : ''}" data-act="menu"><span class="st">🪑 ${tables()} tables · 📦 Stock: <span class="${sl[1]}">${sl[0]}</span> · 🏠 Rent $${bills()}/day · 🎯 Goal: serve ${S.goal}${S.today ? ` (${S.today.served} so far)` : ''}</span><span class="go">${low ? 'Restock ›' : 'Menu ›'}</span></button>`;
-}
-function nav() {
-  const [ic, lb, act] = bigBtn(), pulse = act === 'open' || act === 'next' || act === 'dinner';
-  const t = (v, e, n) => `<button class="tab${view === v ? ' on' : ''}" data-act="tab" data-arg="${v}"><i>${e}</i>${n}</button>`;
-  return `<nav class="nav">${t('menu', '📋', 'Menu')}${t('staff', '👨‍🍳', 'Staff')}<button class="bigbtn${pulse ? ' pulse' : ''}" id="bigbtn" data-act="big" data-mode="${act}"><i>${ic}</i>${lb.replace(' ', '<br>')}</button>${t('upgrades', '🏗️', 'Upgrades')}${t('finances', '📊', 'Finances')}</nav>`;
-}
 function render() {
   if (!S) return;
   const fw = $('#feedwrap'), keepScroll = fw ? fw.scrollTop : 0;
@@ -833,6 +1101,7 @@ function staffView() {
     h += `<div class="row"><div class="rtop"><div class="ic">${s.emoji}</div><div class="mid"><b>${esc(s.name)} · ${ROLES[s.role].n}</b><p>Skill ${'★'.repeat(s.skill)}${'☆'.repeat(5 - s.skill)} · $${s.wage}/day · ${t.e} ${t.n}: ${t.d}</p>
       <div class="mbar"><i style="width:${s.morale}%;background:${mc}"></i></div><p>Morale ${Math.round(s.morale)}%</p></div></div>
       <div class="rctl"><button class="btn sm" data-act="praise" data-arg="${s.id}" ${s.praised ? 'disabled' : ''}>👏 Praise</button><button class="btn blue sm" data-act="train" data-arg="${s.id}" ${s.trained || s.skill >= 5 || S.money < 40 * s.skill ? 'disabled' : ''}>📚 Train $${40 * s.skill}</button><button class="btn orange sm" data-act="raise" data-arg="${s.id}">💵 Raise</button><button class="btn red sm" data-act="fire" data-arg="${s.id}">Fire</button></div></div>`; });
+  h += `<div class="sec">Kitchen care</div><div class="row"><div class="rtop"><div class="ic">🧽</div><div class="mid"><b>Deep Clean</b><p>Grime builds up every day. Now costing −${Math.round((S.wear || 0) * 0.8)} Food Quality.</p></div><button class="btn blue" data-act="clean" ${(S.wear || 0) < 1 || S.money < 35 ? 'disabled' : ''}>Clean $35</button></div></div>`;
   h += '<div class="sec">Hire staff</div><p class="hint">New applicants every week. No signing fee, you just pay the daily wage.</p>';
   S.hires.forEach(s => { const t = TRAITS[s.trait];
     h += `<div class="row"><div class="rtop"><div class="ic">${s.emoji}</div><div class="mid"><b>${esc(s.name)} · ${ROLES[s.role].n}</b><p>${s.role === 'chef' ? 'Cooks more plates & boosts Food Quality' : 'Serves more tables & earns bigger tips'} · Skill ${'★'.repeat(s.skill)} · ${t.e} ${t.n}: ${t.d}</p></div>
@@ -840,17 +1109,10 @@ function staffView() {
   if (!S.hires.length) h += '<p class="hint">No applicants left this week. New ones arrive on Day ${Math.ceil(S.day / 7) * 7 + 1}.</p>'.replace('${Math.ceil(S.day / 7) * 7 + 1}', Math.ceil(S.day / 7) * 7 + 1);
   return h + '</div>';
 }
-function upView() {
-  let h = sheetBar('🏗️ Upgrades') + '<div class="scroll"><div class="sec">Grow your restaurant</div>';
-  Object.entries(UPS).forEach(([k, u]) => { const n = S.up[k], mx = u.max(), lock = S.level < u.lvl, done = n >= mx, cost = done ? 0 : u.cost(n);
-    h += `<div class="row${lock ? ' locked' : ''}"><div class="rtop"><div class="ic">${u.e}</div><div class="mid"><b>${u.n}${mx > 1 ? ` <span class="tagp">${n}/${mx}</span>` : ''}</b><p>${lock ? `🔒 Unlocks at Level ${u.lvl} · ` : ''}${esc(u.d())}</p></div>
-      ${done ? '<span class="tagp g">Owned ✅</span>' : lock ? '' : `<button class="btn" data-act="up" data-arg="${k}" ${S.money < cost ? 'disabled' : ''}>Buy $${cost.toLocaleString()}</button>`}</div></div>`; });
-  return h + '</div>';
-}
 function finView() {
   const days = S.stats.days, last = days[days.length - 1], ch = chapter(), sc = forkScore();
   let h = sheetBar('📊 Finances') + '<div class="scroll">';
-  h += '<div class="sec">Yesterday at a glance</div><div class="row">' + (last ? `<div class="kv"><span>🍽️ Food & Drinks</span><b class="pos">+$${last.food}</b></div><div class="kv"><span>💁 Tips</span><b class="pos">+$${last.tips}</b></div><div class="kv"><span>🧾 Costs (food, rent, wages)</span><b class="neg">−$${last.cogs + last.bills + last.wages}</b></div><div class="kv tot"><span>Net Profit (Day ${last.d})</span><b class="${last.profit >= 0 ? 'pos' : 'neg'}">${sfmt(last.profit)}</b></div>` : '<p class="hint" style="margin:4px">Finish your first day to see your numbers here.</p>') + `<div class="kv"><span>💰 Cash on hand</span><b>${fmt(S.money)}</b></div><div class="kv"><span>🏠 Daily bills · wages</span><b>$${bills()} · $${wages()}</b></div>${S.story.devDebt > 0 ? `<div class="kv"><span>👨🏽‍🦳 Owed to Uncle Dev</span><b>${fmt(S.story.devDebt)}</b></div>` : F().devDeferred && !S.story.devPaid ? '<div class="kv"><span>👨🏽‍🦳 Due to Uncle Dev on Day 84</span><b>$1,200</b></div>' : ''}</div>`;
+  h += '<div class="sec">Yesterday at a glance</div><div class="row">' + (last ? `<div class="kv"><span>🍽️ Food & Drinks</span><b class="pos">+$${last.food}</b></div><div class="kv"><span>💁 Tips</span><b class="pos">+$${last.tips}</b></div><div class="kv"><span>🧾 Costs (food, rent, wages)</span><b class="neg">−$${last.cogs + last.bills + last.wages}</b></div><div class="kv tot"><span>Net Profit (Day ${last.d})</span><b class="${last.profit >= 0 ? 'pos' : 'neg'}">${sfmt(last.profit)}</b></div>` : '<p class="hint" style="margin:4px">Finish your first day to see your numbers here.</p>') + `<div class="kv"><span>💰 Cash on hand</span><b>${fmt(S.money)}</b></div><div class="kv"><span>🏠 Daily bills · wages</span><b>$${bills()} · $${wages()}</b></div>${S.story.devDebt > 0 ? `<div class="kv"><span>👨🏽‍🦳 Owed to Uncle Dev<br><small class="hint" style="margin:0">$25 is repaid automatically every night</small></span><b>${fmt(S.story.devDebt)}</b></div><div class="rctl"><button class="btn orange wide" data-act="payDev" ${S.money < S.story.devDebt ? 'disabled' : ''}>Pay off early · ${fmt(S.story.devDebt)}</button></div>` : F().devDeferred && !S.story.devPaid ? '<div class="kv"><span>👨🏽‍🦳 Due to Uncle Dev on Day 84</span><b>$1,200</b></div>' : ''}</div>`;
   if (days.length) h += '<div class="sec">Last 7 days</div><div class="row">' + days.slice(-7).reverse().map(d => `<div class="kv"><span>Day ${d.d} · ${d.served} guests</span><b class="${d.profit >= 0 ? 'pos' : 'neg'}">${sfmt(d.profit)}</b></div>`).join('') + '</div>';
   h += `<div class="sec">Story & career</div><div class="row"><div class="kv"><span>📅 Campaign</span><b>Week ${weekOf(cday())} of 12</b></div><div class="kv"><span>📖 Chapter ${CHAPTERS.indexOf(ch) + 1}</span><b>${esc(ch.n)}</b></div><p class="hint" style="margin:6px 2px">🎯 ${esc(ch.goal())} by Day ${ch.to}<br>${esc(ch.prog())}</p>
     <div class="kv"><span>🎓 Level ${S.level}</span><b>${S.xp} / ${xpNeed()} XP</b></div><div class="kv"><span>💖 Regulars</span><b>${S.regulars}</b></div><div class="kv"><span>🍽️ Guests served (all time)</span><b>${S.stats.served.toLocaleString()}</b></div><div class="kv"><span>🍴 Golden Fork estimate</span><b>${sc.total} / 70</b></div></div>`;
@@ -889,28 +1151,34 @@ document.addEventListener('click', ev => {
   if (a === 'closeModal') { hideModal(); return; }
   if (a === 'settings') { showModal(`<span class="ctag">Settings</span><div class="cbig">⚙️</div><h2>${esc(S.name)}</h2><p class="txt">Your game saves automatically after every action.</p>
       <div class="row" style="text-align:left"><b>How to play</b><p class="hint" style="margin:4px 0 0">1. Tap the green button to open each day.<br>2. Make quick choices when something happens.<br>3. Between days, use Menu, Staff and Upgrades to grow.<br>4. Hit each chapter goal and win the Golden Fork on Day 84!</p></div>
-      <button class="btn wide red" data-act="askReset">🆕 New game</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Close</button>`); return; }
+      <button class="btn wide ${MUTE ? 'gray' : 'blue'}" data-act="mute" style="margin-bottom:10px">${MUTE ? '🔇 Sound: Off' : '🔊 Sound: On'}</button><button class="btn wide red" data-act="askReset">🆕 New game</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Close</button>`); return; }
+  if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); hideModal(); toast(MUTE ? 'Sound off' : 'Sound on'); return; }
   if (a === 'askReset') { showModal(`<div class="cbig">⚠️</div><h2>Start over?</h2><p class="txt">This deletes ${esc(S.name)} and all progress.</p><button class="btn wide red" data-act="newGame">Yes, start a new restaurant</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Cancel</button>`); return; }
   if (a === 'newGame') { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} showStart(); return; }
   if (a === 'freePlay') { S.freePlay = true; hideModal(); save(); render(); return; }
   // sheet actions
   if (a === 'restockAll') { const r = restockAll(false); if (r.units) { toast(`Restocked ${r.units} portions for $${r.cost}`); floatCash(-r.cost); } else toast('Not enough cash to restock'); }
   else if (a === 'auto') S.autoRestock = !S.autoRestock;
+  else if (a === 'clean') { if (S.money >= 35) { S.money -= 35; floatCash(-35); log('🧽', `Deep-cleaned the kitchen. Food Quality +${Math.round(S.wear * 0.8)}.`, 'good'); S.wear = 0; sfx('good'); } }
+  else if (a === 'payDev') { const d = S.story.devDebt; if (d > 0 && S.money >= d) { S.money -= d; S.story.devDebt = 0; E.rel('dev', 2); floatCash(-d); log('👨🏽‍🦳', `<b>Paid Uncle Dev back in full</b> (${fmt(d)}). "That's my kid!"`, 'good'); celebrate(); sfx('fanfare'); } }
   else if (a === 'toggle') { const s = S.dishes[arg]; if (s.on && onDishes().length <= 1) toast('Keep at least one dish on the menu!'); else s.on = !s.on; }
   else if (a === 'price') { const [id, dv] = arg.split(':'); const s = S.dishes[id], d = DISH[id]; s.price = clamp(s.price + +dv, Math.max(1, Math.ceil(d.cost)), Math.round(d.fair * 2)); toast(`${d.name}: $${s.price} · ${priceTag(id)[0]}`); }
   else if (a === 'buy') { const [id, n] = arg.split(':'); const c = Math.ceil(+n * portion(DISH[id])); if (S.money < c) toast('Not enough cash!'); else { S.money -= c; S.dishes[id].stock += +n; floatCash(-c); } }
   else if (a === 'learn') { const d = DISH[arg]; if (S.money >= d.learn) { S.money -= d.learn; Object.assign(S.dishes[arg], {learned:true, on:true, stock:S.dishes[arg].stock + 10}); log(d.emoji, `Learned a new recipe: <b>${esc(d.name)}</b>! It's on the menu with 10 portions.`, 'good'); toast(`${d.name} added to the menu!`); checkAch(); } }
-  else if (a === 'praise') { const s = st(arg); if (s && !s.praised) { s.praised = 1; s.morale = clamp(s.morale + 8, 0, 100); toast(`${s.name} beams with pride! Morale +8`); } }
+  else if (a === 'praise') { const s = st(arg); if (s && !s.praised) { s.praised = 1; s.morale = clamp(s.morale + 8, 0, 100); sfx('tap'); toast(`${s.name} beams with pride! Morale +8`); } }
   else if (a === 'train') { const s = st(arg), c = 40 * s.skill; if (S.money >= c && s.skill < 5) { S.money -= c; s.skill++; s.trained = 1; s.wage += 3; floatCash(-c); toast(`${s.name} is now skill ${s.skill}! (wage +$3)`); log('📚', `Trained <b>${esc(s.name)}</b> to skill ${s.skill}.`); } }
   else if (a === 'raise') { const s = st(arg); s.wage += 4; s.morale = clamp(s.morale + 20, 0, 100); toast(`${s.name} got a raise! Morale +20`); }
   else if (a === 'fire') { const s = st(arg); showModal(`<div class="cbig">${s.emoji}</div><h2>Let ${esc(s.name)} go?</h2><p class="txt">The rest of the team will be a bit shaken (−10 morale).</p><button class="btn wide red" data-act="fireYes" data-arg="${s.id}">Yes, let them go</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Keep them</button>`); return; }
   else if (a === 'fireYes') { const s = st(arg); S.staff = S.staff.filter(x => x !== s); E.morale(-10); log('👋', `You let <b>${esc(s.name)}</b> go.`, 'bad'); hideModal(); }
   else if (a === 'hire') { const s = S.hires.find(x => x.id === arg); if (s && S.staff.length < maxStaff()) { S.staff.push(s); S.hires = S.hires.filter(x => x !== s); log(s.emoji, `Hired <b>${esc(s.name)}</b> as a ${ROLES[s.role].n} ($${s.wage}/day).`, 'good'); toast(`Welcome aboard, ${s.name}!`); checkAch(); } }
-  else if (a === 'up') { const u = UPS[arg], n = S.up[arg], c = u.cost(n); if (S.money >= c && n < u.max() && S.level >= u.lvl) { S.money -= c; S.up[arg]++; floatCash(-c); log(u.e, `Bought <b>${u.n}</b>${u.max() > 1 ? ' (level ' + S.up[arg] + ')' : ''}!`, 'good'); toast(`${u.n} upgraded!`); S.goal = S.phase === 'morning' ? goalFor() : S.goal; } }
+  else if (a === 'up') { const u = UPS[arg], n = S.up[arg], c = u.cost(n); if (S.money >= c && n < u.max() && S.level >= u.lvl) { S.money -= c; S.up[arg]++; floatCash(-c); sfx('good'); if (arg === 'oven' || arg === 'woodoven') S.wear = 0; log(u.e, `Bought <b>${u.n}</b>${u.max() > 1 ? ' (level ' + S.up[arg] + ')' : ''}!`, 'good'); toast(`${u.n} upgraded!`); S.goal = S.phase === 'morning' ? goalFor() : S.goal; } }
   save(); render();
 });
 /* ===== boot ===== */
-window.RT = {get S() { return S; }, save, render};
+const FUV = {infl_post:c => c.comped ? 25 : -25, critic_review:c => c.vip ? 30 : 5, raise_special:() => 70, raise_walk:() => -90, steve_inspect:() => -140, cater_result:() => 100, mag_result:c => c.pr ? 80 : 50, rival_war:() => -70, rival_caught:() => 40};
+function evalOpt(o) { const v = e => { if (!e) return 0; let x = scash(e.c || 0) + (e.r || 0) * 450 + (e.m || 0) * 2.2 * Math.max(1, e.who ? 1 : S.staff.length) + (e.h || 0) * 2.5 + (e.q || 0) * 3 + (e.reg || 0) * 45; const m = e.mod || {}; if (m.tips) x += (m.tips - 1) * 40; if (m.guests) x += (m.guests - 1) * 160; if (m.price) x += (m.price - 1) * 60; if (m.cap) x += (m.cap - 1) * 160; if (m.rating) x += m.rating * 120; if (e.fu) x += FUV[e.fu[0]] ? FUV[e.fu[0]](e.fu[3] || {}) : 0; return x; };
+  if (o.f) return 0; let x = v(o); if (o.risk) { const p = pOf(o.risk.p); x += p * v(o.risk.win) + (1 - p) * v(o.risk.lose); } return x; }
+window.RT = {get S() { return S; }, save, render, score:() => S && S.pending ? shown(S.pending).map(evalOpt) : []};
 (function boot() {
   const d = load();
   if (d) { S = d; renderedSeq = S.seq; render(); if (S.summary) showSummary(); else if (S.pending) showPending(); else if (S.ending && !S.freePlay) showEnding(); }
