@@ -64,7 +64,49 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 .bigbtn.wait{background:#95A5B6;box-shadow:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.65),0 6px 16px rgba(46,204,113,.45)}70%{box-shadow:0 0 0 18px rgba(46,204,113,0),0 6px 16px rgba(46,204,113,.45)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0),0 6px 16px rgba(46,204,113,.45)}}
 /* sheets */
-.sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10;animation:slide .22s ease both}
+.sheet{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:10}
+.lst{padding:0 0 100px!important;background:#fff}
+.gh{background:#2C4975;color:#fff;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:8px 14px}
+.li{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px 8px 14px;background:#fff;border:0;border-bottom:1px solid #E8ECF2;text-align:left;color:var(--ink);font:inherit;border-radius:0}
+button.li:active{background:#F1F5FB}
+.li:disabled{opacity:.5}
+.li .bd{width:40px;height:40px;border-radius:11px;background:#EEF2F8;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.li .mi{flex:1;min-width:0;display:flex;flex-direction:column}
+.li .mi b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.li .mi b .lv{font-size:12px;color:var(--mute);font-weight:700}
+.li .mi>span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;margin-top:1px}
+.li.wrap .mi>span{white-space:normal}
+.li .pl,.pl{font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#EEF1F6;color:var(--navy);flex:none;white-space:nowrap;font-style:normal}
+.pl.g{background:#E3F7EC;color:#178A4C}.pl.r{background:#FDE7E9;color:#C0392B}.pl.o{background:#FFF1DC;color:#B26A00}.pl.b{background:#E4EEFF;color:#2A5DB0}
+.li .cv{color:#A3AEBD;font-size:24px;font-weight:700;flex:none;margin-left:-4px}
+.li.go .bd{background:#E3F7EC}.li.go .mi b{color:#178A4C}
+.li.warn .bd{background:#FDE7E9}.li.warn .mi b{color:#C0392B}
+.li.lock .bd{filter:grayscale(1);opacity:.7}
+.mini{display:block;height:7px;border-radius:4px;background:#E8ECF2;margin-top:6px;overflow:hidden;max-width:220px}
+.mini i{display:block;height:100%;border-radius:4px}
+.mini.big{height:10px;flex:1;max-width:none;margin:0}
+.prof{text-align:center;padding:16px 16px 14px;background:linear-gradient(#F4F7FC,#fff)}
+.prof .pe{width:72px;height:72px;margin:0 auto 6px;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(20,40,80,.12);display:flex;align-items:center;justify-content:center;font-size:40px}
+.prof h3{font-size:20px;font-weight:800}
+.prof p{font-size:13px;color:var(--mute);margin-top:2px}
+.prof .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.prof .chips>span{font-size:13px;background:#fff;border:1px solid #E8ECF2;border-radius:10px;padding:5px 9px;color:var(--mute)}
+.prof .chips b{color:var(--ink)}
+.prof .pstats{margin:12px auto 0;max-width:320px;display:flex;flex-direction:column;gap:8px}
+.stb{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.stb>span:first-child{width:52px;text-align:left;color:var(--mute)}
+.stb b{min-width:58px;text-align:right;font-size:13px}
+.prof .trait{margin-top:10px}
+.foot{font-size:12px;color:var(--mute);padding:12px 16px}
+.sbar2{position:relative;min-height:58px}
+.sbar2 h2{position:absolute;left:104px;right:104px;text-align:center;pointer-events:none}
+.card.stgc{padding:0}
+.stg{flex:1;min-height:0;overflow-y:auto}
+.stg-h{display:flex;align-items:center;gap:12px;padding:16px}
+.stg-h .pe{font-size:30px;width:52px;height:52px;border-radius:14px;background:#EEF2F8;display:flex;align-items:center;justify-content:center}
+.stg-h h2{font-size:20px}.stg-h p{font-size:13px;color:var(--mute)}
+.stg-f{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.sheet.anim{animation:slide .22s ease both}
 @keyframes slide{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sbar2{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .back{min-height:46px;padding:0 12px;border-radius:12px;background:#EEF1F6;font-weight:800;font-size:15px;color:var(--navy);flex:none}
@@ -164,7 +206,7 @@ q{font-style:italic;quotes:"\201C" "\201D"}
 <script>
 'use strict';
 /* ===== Restaurant Tycoon v11 · BitLife-style, high-stakes dilemmas ===== */
-const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 12, YEAR_DAYS = 84;
+const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 13, YEAR_DAYS = 84;
 const $ = s => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -953,14 +995,6 @@ function nav() {
   const t = (v, e, n) => `<button class="tab${view === v ? ' on' : ''}" data-act="tab" data-arg="${v}"><i>${e}</i>${n}</button>`;
   return `<nav class="nav${sh ? ' sheeton' : ''}">${t('menu', '📋', 'Menu')}${t('staff', '👨‍🍳', 'Staff')}${sh ? '<button class="tab home" data-act="tab" data-arg="journal" id="homebtn"><i>🏠</i>Journal</button>' : `<button class="bigbtn${pulse ? ' pulse' : ''}" id="bigbtn" data-act="big" data-mode="${act}"><i>${ic}</i>${lb.replace(' ', '<br>')}</button>`}${t('upgrades', '🏗️', 'Upgrades')}${t('finances', '📊', 'Finances')}</nav>`;
 }
-function upView() {
-  let h = sheetBar('🏗️ Upgrades') + '<div class="scroll"><div class="sec">Grow your restaurant</div><p class="hint">✨ Gold upgrades unlock exclusive choices on event cards.</p>';
-  Object.entries(UPS).forEach(([k, u]) => { const n = S.up[k], mx = u.max(), lock = S.level < u.lvl, done = n >= mx, cost = done ? 0 : u.cost(n);
-    h += `<div class="row${lock ? ' locked' : ''}"><div class="rtop"><div class="ic">${u.e}</div><div class="mid"><b>${u.n}${mx > 1 ? ` <span class="tagp">${n}/${mx}</span>` : ''}</b><p>${lock ? `🔒 Level ${u.lvl} · ` : ''}${esc(u.d())}</p>${u.perk ? `<p class="perk">✨ Unlocks: ${esc(u.perk)}</p>` : ''}</div>
-      ${done ? '<span class="tagp g">Owned ✅</span>' : lock ? '' : `<button class="btn" data-act="up" data-arg="${k}" ${S.money < cost ? 'disabled' : ''}>Buy $${cost.toLocaleString()}</button>`}</div></div>`; });
-  return h + '</div>';
-}
-
 /* ===== story beats (morning cards, carried over from the v9 campaign) ===== */
 const B = (day, ch, o) => Object.assign({day, ch, tag:'Story'}, o);
 const headChef = () => staffOf('chef').sort((a, b) => b.skill - a.skill)[0];
@@ -1192,60 +1226,152 @@ function render() {
   const nf = $('#feedwrap'); nf.scrollTop = keepScroll; requestAnimationFrame(() => { nf.scrollTo({top:nf.scrollHeight, behavior:'smooth'}); document.querySelectorAll('.fl[data-w]').forEach(f => f.style.width = f.dataset.w + '%'); });
   if (sheetScroll != null) { const sc = $('.sheet .scroll'); if (sc) sc.scrollTop = sheetScroll; sheetScroll = null; }
 }
-let sheetScroll = null;
-function go(v) { view = v; }
-function sheetBar(t) { return `<div class="sbar2"><button class="back" data-act="tab" data-arg="journal">← Back</button><h2>${t}</h2></div>`; }
+let sheetScroll = null, sub = null, lastSheetKey = '';
+function go(v) { view = v; sub = null; }
+const TABN = {menu:'Menu', staff:'Staff', upgrades:'Upgrades', finances:'Finances'};
+function sheetBar(t) { return `<div class="sbar2">${sub ? `<button class="back" data-act="pop" aria-label="Back to ${TABN[view]}">← ${TABN[view]}</button>` : '<button class="back" data-act="tab" data-arg="journal">← Back</button>'}<h2>${t}</h2></div>`; }
 function sheet() {
   const f = {menu:menuView, staff:staffView, upgrades:upView, finances:finView}[view];
-  return f ? '<div class="sheet" id="sheet">' + f() + '</div>' : '';
+  if (!f) return ''; const key = view + ':' + (sub ? sub.t + sub.id : ''), an = key !== lastSheetKey; lastSheetKey = key;
+  return '<div class="sheet' + (sub ? ' drill' : '') + (an ? ' anim' : '') + '" id="sheet">' + f() + '</div>';
 }
+const GH = t => `<div class="gh">${t}</div>`;
+// li: tappable BitLife row. o: {act, arg, e, t, s, pill, pc, dis, cls, chev, bar, bc}
+function LI(o) {
+  const inner = `<span class="bd">${o.e}</span><span class="mi"><b>${o.t}</b>${o.s ? `<span>${o.s}</span>` : ''}${o.bar != null ? `<span class="mini"><i style="width:${clamp(Math.round(o.bar), 0, 100)}%;background:${o.bc || barCol(o.bar)}"></i></span>` : ''}</span>${o.pill ? `<span class="pl ${o.pc || ''}">${o.pill}</span>` : ''}${o.chev ? '<span class="cv">›</span>' : ''}`;
+  return o.act ? `<button class="li ${o.cls || ''}" data-act="${o.act}"${o.arg != null ? ` data-arg="${o.arg}"` : ''}${o.dis ? ' disabled' : ''}>${inner}</button>` : `<div class="li info ${o.cls || ''}">${inner}</div>`;
+}
+const barCol = v => v >= 60 ? '#2ECC71' : v >= 35 ? '#F39C12' : '#D92B3A';
+const STB = (lb, v, txt) => `<div class="stb"><span>${lb}</span><span class="mini big"><i style="width:${clamp(Math.round(v), 0, 100)}%;background:${barCol(v)}"></i></span><b>${txt}</b></div>`;
+const PROF = (e, t, s, extra) => `<div class="prof"><div class="pe">${e}</div><h3>${t}</h3>${s ? `<p>${s}</p>` : ''}${extra || ''}</div>`;
+const grimePct = () => Math.round(clamp((S.wear || 0) / 30, 0, 1) * 100);
+function tagAt(id, p) { const s = S.dishes[id], o = s.price; s.price = p; const t = priceTag(id); s.price = o; return t; }
+const priceLim = id => [Math.max(1, Math.ceil(DISH[id].cost)), Math.round(DISH[id].fair * 2)];
+const pcls = {g:'g', b:'b', y:'o', r:'r'};
 function menuView() {
-  const rc = restockCost(), c = CUISINES[S.cuisine];
-  let h = sheetBar('📋 Menu & Pantry') + '<div class="scroll">';
-  h += `<div class="row" style="margin-top:10px"><div class="rtop"><div class="ic">📦</div><div class="mid"><b>Restock All Needed</b><p>Tops every dish on the menu up to ${stockTarget()} portions.</p></div></div>
-    <div class="rctl"><button class="btn wide" data-act="restockAll" ${rc ? '' : 'disabled'}>${rc ? `Restock all · $${rc}` : '✅ Fully stocked'}</button></div>
-    <div class="rctl"><span class="lbl" style="flex:1">🔁 Auto-restock each morning</span><button class="btn ${S.autoRestock ? '' : 'gray'}" data-act="auto">${S.autoRestock ? 'On' : 'Off'}</button></div></div>`;
-  h += '<div class="sec">Your dishes</div><p class="hint">Price near the "fair" price keeps guests happy. Higher = more profit, but fewer orders.</p>';
-  c.dishes.forEach(d => {
-    const s = S.dishes[d.id];
-    if (!s.learned) {
-      const can = S.level >= d.lvl;
-      h += `<div class="row locked"><div class="rtop"><div class="ic">${d.emoji}</div><div class="mid"><b>${esc(d.name)}</b><p>${can ? `Fair price $${d.fair} · costs $${portion(d).toFixed(1)} to make` : `🔒 Unlocks at Level ${d.lvl}`}</p></div>
-        ${can ? `<button class="btn blue" data-act="learn" data-arg="${d.id}" ${S.money < d.learn ? 'disabled' : ''}>Learn $${d.learn}</button>` : ''}</div></div>`;
-      return;
-    }
-    const pt = priceTag(d.id), profit = s.price - portion(d);
-    h += `<div class="row${s.on ? '' : ' off'}"><div class="rtop"><div class="ic">${d.emoji}</div><div class="mid"><b>${esc(d.name)}</b><p>Sells for $${s.price} (cost $${portion(d).toFixed(1)} → <b class="pos">+$${profit.toFixed(1)}</b>)</p></div>
-      <button class="btn ${s.on ? '' : 'gray'}" data-act="toggle" data-arg="${d.id}">${s.on ? 'On' : 'Off'}</button></div>
-      <div class="rctl"><span class="lbl">Price</span><button class="btn gray sm" data-act="price" data-arg="${d.id}:-1" aria-label="Lower price">−</button><span class="val">$${s.price}</span><button class="btn gray sm" data-act="price" data-arg="${d.id}:1" aria-label="Raise price">+</button><span class="tagp ${pt[1]}">${pt[0]}</span></div>
-      <div class="rctl"><span class="lbl">Stock</span><span class="val${s.stock < 5 ? ' neg' : ''}">${s.stock}</span><button class="btn blue sm" data-act="buy" data-arg="${d.id}:5">+5 · $${Math.ceil(5 * portion(d))}</button><button class="btn blue sm" data-act="buy" data-arg="${d.id}:10">+10 · $${Math.ceil(10 * portion(d))}</button></div></div>`;
-  });
+  if (sub && sub.t === 'dish') return dishView(sub.id);
+  const rc = restockCost(), c = CUISINES[S.cuisine], w = grimePct();
+  let h = sheetBar('📋 Menu & Pantry') + '<div class="scroll lst">' + GH('Quick actions');
+  h += LI({act:'restockAll', e:'📦', t:'Restock All Needed', s:rc ? `Top up active dishes · $${rc}` : 'All stocked ✓', pill:rc ? '$' + rc : '✓', pc:rc ? 'b' : 'g', dis:!rc});
+  h += LI({act:'auto', e:'🔁', t:'Auto-Restock Each Morning', s:'Tops up dishes before you open', pill:S.autoRestock ? 'On' : 'Off', pc:S.autoRestock ? 'g' : ''});
+  h += LI({act:'clean', e:'🧹', t:'Deep Clean Kitchen', s:w < 3 ? `Clean (${w}%)` : `${w >= 35 ? 'Grimy' : 'Getting grubby'} (${w}%) · Quality −${Math.round((S.wear || 0) * 0.8)}`, pill:w < 3 ? '✓' : '$35', pc:w < 3 ? 'g' : w >= 35 ? 'r' : 'o', dis:(S.wear || 0) < 1});
+  const ds = c.dishes.map(d => [d, S.dishes[d.id]]);
+  h += GH('On your menu');
+  ds.filter(([d, s]) => s.learned && s.on).forEach(([d, s]) => { const pt = priceTag(d.id); h += LI({act:'open', arg:'dish:' + d.id, e:d.emoji, t:esc(d.name), s:`$${s.price} · <span class="${s.stock < 5 ? 'neg' : ''}">${s.stock} left</span> · ${pt[0]}`, pill:'On', pc:'g', chev:1}); });
+  h += GH('Off menu & new recipes');
+  ds.filter(([d, s]) => s.learned && !s.on).forEach(([d, s]) => h += LI({act:'open', arg:'dish:' + d.id, e:d.emoji, t:esc(d.name), s:`$${s.price} · ${s.stock} left · not being served`, pill:'Off', chev:1}));
+  ds.filter(([d, s]) => !s.learned).forEach(([d]) => { const lock = S.level < d.lvl; h += LI({act:'open', arg:'dish:' + d.id, e:d.emoji, t:esc(d.name), s:lock ? `🔒 Unlocks at Level ${d.lvl}` : `Learn recipe · $${d.learn} · Lv ${d.lvl}`, pill:lock ? 'Lv ' + d.lvl : '$' + d.learn, pc:lock ? '' : 'b', chev:1, cls:lock ? 'lock' : ''}); });
+  return h + '<p class="foot">Tip: price near "Fair price" keeps guests happy. Higher = more profit, fewer orders.</p></div>';
+}
+function dishView(id) {
+  const d = DISH[id], s = S.dishes[id];
+  let h = sheetBar(esc(d.name)) + '<div class="scroll lst">';
+  if (!s.learned) {
+    const lock = S.level < d.lvl;
+    h += PROF(d.emoji, esc(d.name), lock ? `🔒 Unlocks at Level ${d.lvl}` : 'A new recipe for your menu', `<div class="chips"><span>Fair price <b>$${d.fair}</b></span><span>Cost <b>$${portion(d).toFixed(1)}</b></span></div>`);
+    h += GH('Actions') + LI({act:'learn', arg:id, e:'📖', t:`Learn Recipe · $${d.learn}`, s:lock ? `Reach Level ${d.lvl} first` : 'Adds it to your menu with 10 portions', dis:lock || S.money < d.learn, cls:'go'});
+    return h + '</div>';
+  }
+  const pt = priceTag(id), pr = s.price - portion(d), [lo, hi] = priceLim(id);
+  h += PROF(d.emoji, esc(d.name), s.on ? '✅ On the menu' : '⏸️ Off the menu', `<div class="chips"><span>Price <b>$${s.price}</b> <i class="pl ${pcls[pt[1]]}">${pt[0]}</i></span><span>Profit <b class="pos">+$${pr.toFixed(2)}</b>/dish</span><span>Stock <b class="${s.stock < 5 ? 'neg' : ''}">${s.stock}</b> portions</span></div>`);
+  const up = s.price + 1, dn = s.price - 1;
+  h += GH('Actions');
+  h += LI({act:'price', arg:id + ':1', e:'⬆️', t:'Raise Price (+$1)', s:s.price >= hi ? 'Already at the maximum' : `$${up} · guests: "${tagAt(id, up)[0]}"`, pill:'$' + up, dis:s.price >= hi});
+  h += LI({act:'price', arg:id + ':-1', e:'⬇️', t:'Lower Price (−$1)', s:s.price <= lo ? 'Can\'t go lower than cost' : `$${dn} · guests: "${tagAt(id, dn)[0]}"`, pill:'$' + dn, dis:s.price <= lo});
+  [5, 10].forEach(n => { const c = Math.ceil(n * portion(d)); h += LI({act:'buy', arg:id + ':' + n, e:'📦', t:`Restock +${n} Portions ($${c})`, s:`${s.stock} → ${s.stock + n} portions`, pill:'$' + c, pc:'b', dis:S.money < c}); });
+  h += s.on ? LI({act:'toggle', arg:id, e:'📋', t:'Remove from Menu', s:'Stop serving this dish', cls:'warn'}) : LI({act:'toggle', arg:id, e:'✅', t:'Put on Menu', s:'Start serving it again', cls:'go'});
   return h + '</div>';
 }
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 function staffView() {
-  let h = sheetBar('👨‍🍳 Staff') + '<div class="scroll">';
-  h += `<div class="sec">Your team (${S.staff.length}/${maxStaff()})</div><p class="hint">Wages total $${wages()}/day. Happy staff work faster and cook better.</p>`;
-  if (!S.staff.length) h += '<p class="hint">Nobody works here yet! Hire someone below.</p>';
-  S.staff.forEach(s => { const t = TRAITS[s.trait], mc = s.morale >= 60 ? '#2ECC71' : s.morale >= 35 ? '#F39C12' : '#D92B3A';
-    h += `<div class="row"><div class="rtop"><div class="ic">${s.emoji}</div><div class="mid"><b>${esc(s.name)} · ${ROLES[s.role].n}</b><p>Skill ${'★'.repeat(s.skill)}${'☆'.repeat(5 - s.skill)} · $${s.wage}/day · ${t.e} ${t.n}: ${t.d}</p>
-      <div class="mbar"><i style="width:${s.morale}%;background:${mc}"></i></div><p>Morale ${Math.round(s.morale)}%</p></div></div>
-      <div class="rctl"><button class="btn sm" data-act="praise" data-arg="${s.id}" ${s.praised ? 'disabled' : ''}>👏 Praise</button><button class="btn blue sm" data-act="train" data-arg="${s.id}" ${s.trained || s.skill >= 5 || S.money < 40 * s.skill ? 'disabled' : ''}>📚 Train $${40 * s.skill}</button><button class="btn orange sm" data-act="raise" data-arg="${s.id}">💵 Raise</button><button class="btn red sm" data-act="fire" data-arg="${s.id}">Fire</button></div></div>`; });
-  h += `<div class="sec">Kitchen care</div><div class="row"><div class="rtop"><div class="ic">🧽</div><div class="mid"><b>Deep Clean</b><p>Grime builds up every day. Now costing −${Math.round((S.wear || 0) * 0.8)} Food Quality.</p></div><button class="btn blue" data-act="clean" ${(S.wear || 0) < 1 || S.money < 35 ? 'disabled' : ''}>Clean $35</button></div></div>`;
-  h += '<div class="sec">Hire staff</div><p class="hint">New applicants every week. No signing fee, you just pay the daily wage.</p>';
-  S.hires.forEach(s => { const t = TRAITS[s.trait];
-    h += `<div class="row"><div class="rtop"><div class="ic">${s.emoji}</div><div class="mid"><b>${esc(s.name)} · ${ROLES[s.role].n}</b><p>${s.role === 'chef' ? 'Cooks more plates & boosts Food Quality' : 'Serves more tables & earns bigger tips'} · Skill ${'★'.repeat(s.skill)} · ${t.e} ${t.n}: ${t.d}</p></div>
-      <button class="btn" data-act="hire" data-arg="${s.id}" ${S.staff.length >= maxStaff() ? 'disabled' : ''}>Hire $${s.wage}/d</button></div></div>`; });
-  if (!S.hires.length) h += '<p class="hint">No applicants left this week. New ones arrive on Day ${Math.ceil(S.day / 7) * 7 + 1}.</p>'.replace('${Math.ceil(S.day / 7) * 7 + 1}', Math.ceil(S.day / 7) * 7 + 1);
+  if (sub && (sub.t === 'staff' || sub.t === 'app')) return personView(sub);
+  let h = sheetBar('👨‍🍳 Staff') + '<div class="scroll lst">' + GH(`Your team (${S.staff.length}/${maxStaff()}) · $${wages()}/day`);
+  if (!S.staff.length) h += LI({e:'🫥', t:'Nobody works here yet', s:'Hire someone from the applicants below'});
+  S.staff.forEach(s => h += LI({act:'open', arg:'staff:' + s.id, e:s.emoji, t:`${esc(s.name)} · ${ROLES[s.role].n} · $${s.wage}/day`, bar:s.morale, chev:1, pill:Math.round(s.morale) + '%', pc:s.morale >= 60 ? 'g' : s.morale >= 35 ? 'o' : 'r'}));
+  h += GH('Job applicants');
+  if (!S.hires.length) h += LI({e:'📭', t:'No applicants left', s:`New ones arrive on Day ${Math.ceil(S.day / 7) * 7 + 1}`});
+  S.hires.forEach(s => h += LI({act:'open', arg:'app:' + s.id, e:s.emoji, t:`${esc(s.name)} · ${ROLES[s.role].n}`, s:`$${s.wage}/day · Skill ${s.skill * 20}% · ${TRAITS[s.trait].e} ${TRAITS[s.trait].n}`, chev:1}));
+  return h + '</div>';
+}
+function personView(sb) {
+  const app = sb.t === 'app', s = app ? S.hires.find(x => x.id === sb.id) : st(sb.id);
+  if (!s) { sub = null; return staffView(); }
+  const t = TRAITS[s.trait];
+  let h = sheetBar(esc(s.name)) + '<div class="scroll lst">';
+  h += PROF(s.emoji, esc(s.name), `${ROLES[s.role].n} · $${s.wage}/day · ${t.e} ${t.n}`, `<div class="pstats">${STB('Skill', s.skill * 20, stars(s.skill))}${app ? '' : STB('Morale', s.morale, Math.round(s.morale) + '%')}</div><p class="trait">${t.d}</p>`);
+  if (app) {
+    const full = S.staff.length >= maxStaff();
+    h += GH('Actions') + LI({act:'hire', arg:s.id, e:'✅', t:'Hire', s:full ? `Team is full (${maxStaff()}/${maxStaff()})` : `$${s.wage}/day · no signing fee`, cls:'go', dis:full});
+    return h + '</div>';
+  }
+  const tc = 40 * s.skill;
+  h += GH('Activities');
+  h += LI({act:'praise', arg:s.id, e:'👏', t:'Praise', s:s.praised ? 'Already praised today' : 'Free · Morale +8', dis:!!s.praised});
+  h += LI({act:'train', arg:s.id, e:'🎓', t:'Train', s:s.skill >= 5 ? 'Already at max skill' : s.trained ? 'Already trained today' : `Costs $${tc} · Skill +1 (wage +$3)`, pill:s.skill >= 5 ? '' : '$' + tc, pc:'b', dis:s.trained || s.skill >= 5 || S.money < tc});
+  h += LI({act:'raise', arg:s.id, e:'💵', t:'Give a Raise', s:'+$4/day · Morale +20'});
+  h += LI({act:'fire', arg:s.id, e:'🚪', t:'Fire', s:'Remove from your team (team morale −10)', cls:'warn'});
+  return h + '</div>';
+}
+function upView() {
+  if (sub && sub.t === 'up') return upDetail(sub.id);
+  let h = sheetBar('🏗️ Upgrades') + '<div class="scroll lst">';
+  const E3 = Object.entries(UPS), av = E3.filter(([k, u]) => S.level >= u.lvl && S.up[k] < u.max()), lk = E3.filter(([k, u]) => S.level < u.lvl), own = E3.filter(([k, u]) => S.up[k] >= u.max());
+  h += GH('Available upgrades');
+  if (!av.length) h += LI({e:'🎉', t:'Nothing new right now', s:'Level up to unlock more'});
+  av.forEach(([k, u]) => { const n = S.up[k], c = u.cost(n); h += LI({act:'open', arg:'up:' + k, e:u.e, t:u.n + (u.max() > 1 ? ` <small class="lv">${n}/${u.max()}</small>` : ''), s:u.perk ? 'Unlocks ✨ ' + esc(u.perk.replace(/^\p{Extended_Pictographic}\S*\s/u, '')) : esc(u.d()), pill:'$' + c.toLocaleString(), pc:S.money >= c ? 'g' : '', chev:1}); });
+  if (lk.length) { h += GH('Coming soon'); lk.forEach(([k, u]) => h += LI({act:'open', arg:'up:' + k, e:u.e, t:u.n, s:u.perk ? 'Unlocks ✨ ' + esc(u.perk.replace(/^\p{Extended_Pictographic}\S*\s/u, '')) : esc(u.d()), pill:'🔒 Lv ' + u.lvl, chev:1, cls:'lock'})); }
+  h += GH('Owned upgrades');
+  if (!own.length) h += LI({e:'🏚️', t:'None fully owned yet', s:'Buy upgrades to grow your restaurant'});
+  own.forEach(([k, u]) => h += LI({act:'open', arg:'up:' + k, e:u.e, t:u.n, s:esc(u.d()), pill:'✓ Owned', pc:'g', chev:1}));
+  return h + '</div>';
+}
+function upDetail(k) {
+  const u = UPS[k], n = S.up[k], mx = u.max(), done = n >= mx, lock = S.level < u.lvl, c = done ? 0 : u.cost(n);
+  let h = sheetBar(esc(u.n)) + '<div class="scroll lst">';
+  h += PROF(u.e, esc(u.n), done ? '✓ Owned' : lock ? `🔒 Unlocks at Level ${u.lvl}` : mx > 1 ? `Level ${n} of ${mx}` : 'Not owned yet');
+  h += GH('What it does') + LI({e:'📈', t:'Effect', s:esc(u.d()), cls:'wrap'});
+  if (u.perk) h += LI({e:'✨', t:'Unlocks gold event choices', s:esc(u.perk), cls:'wrap'});
+  h += GH('Actions') + (done ? LI({e:'✅', t:'Fully upgraded', s:'Nothing left to buy here'}) : LI({act:'up', arg:k, e:'🛒', t:`Buy Upgrade · $${c.toLocaleString()}`, s:lock ? `Reach Level ${u.lvl} first` : S.money < c ? `You need $${(c - Math.floor(S.money)).toLocaleString()} more` : `You have ${fmt(S.money)}`, cls:'go', dis:lock || S.money < c}));
   return h + '</div>';
 }
 function finView() {
+  if (sub && sub.t === 'fin') return finDetail(sub.id);
+  const days = S.stats.days, last = days[days.length - 1], sc = forkScore();
+  let h = sheetBar('📊 Finances') + '<div class="scroll lst">' + GH('Cash & debt');
+  h += LI({e:'💵', t:'Cash on Hand', s:'Updated after every action', pill:fmt(S.money), pc:S.money < 0 ? 'r' : 'g'});
+  if (S.story.devDebt > 0) h += LI({act:'open', arg:'fin:loan', e:'👴', t:'Uncle Dev\'s Loan', s:`${fmt(S.story.devDebt)} owed · $25/day`, chev:1});
+  else if (F().devDeferred && !S.story.devPaid) h += LI({act:'open', arg:'fin:loan', e:'👴', t:'Uncle Dev\'s Loan', s:'$1,200 due on Day 84', chev:1});
+  h += LI({e:'🏠', t:'Daily Rent & Bills', s:`Wages $${wages()}/day on top`, pill:'$' + bills() + '/day'});
+  h += GH('Performance');
+  h += LI({act:'open', arg:'fin:yday', e:'📊', t:'Yesterday\'s Summary', s:last ? `Day ${last.d} · ${sfmt(last.profit)} profit` : 'Finish a day first', chev:1});
+  h += LI({act:'open', arg:'fin:week', e:'📈', t:'Last 7 Days', s:days.length ? `${sfmt(days.slice(-7).reduce((a, d) => a + d.profit, 0))} total profit` : 'No days yet', chev:1});
+  h += LI({act:'open', arg:'fin:camp', e:'🏆', t:'Campaign & Golden Fork', s:`Week ${weekOf(cday())} of 12 · Fork ${sc.total}/70`, chev:1});
+  h += LI({act:'open', arg:'fin:ach', e:'🎖️', t:`Achievements (${S.ach.length}/${ACH.length})`, s:'Badges you\'ve earned', chev:1});
+  return h + '</div>';
+}
+function finDetail(id) {
   const days = S.stats.days, last = days[days.length - 1], ch = chapter(), sc = forkScore();
-  let h = sheetBar('📊 Finances') + '<div class="scroll">';
-  h += '<div class="sec">Yesterday at a glance</div><div class="row">' + (last ? `<div class="kv"><span>🍽️ Food & Drinks</span><b class="pos">+$${last.food}</b></div><div class="kv"><span>💁 Tips</span><b class="pos">+$${last.tips}</b></div><div class="kv"><span>🧾 Costs (food, rent, wages)</span><b class="neg">−$${last.cogs + last.bills + last.wages}</b></div><div class="kv tot"><span>Net Profit (Day ${last.d})</span><b class="${last.profit >= 0 ? 'pos' : 'neg'}">${sfmt(last.profit)}</b></div>` : '<p class="hint" style="margin:4px">Finish your first day to see your numbers here.</p>') + `<div class="kv"><span>💰 Cash on hand</span><b>${fmt(S.money)}</b></div><div class="kv"><span>🏠 Daily bills · wages</span><b>$${bills()} · $${wages()}</b></div>${S.story.devDebt > 0 ? `<div class="kv"><span>👨🏽‍🦳 Owed to Uncle Dev<br><small class="hint" style="margin:0">$25 is repaid automatically every night</small></span><b>${fmt(S.story.devDebt)}</b></div><div class="rctl"><button class="btn orange wide" data-act="payDev" ${S.money < S.story.devDebt ? 'disabled' : ''}>Pay off early · ${fmt(S.story.devDebt)}</button></div>` : F().devDeferred && !S.story.devPaid ? '<div class="kv"><span>👨🏽‍🦳 Due to Uncle Dev on Day 84</span><b>$1,200</b></div>' : ''}</div>`;
-  if (days.length) h += '<div class="sec">Last 7 days</div><div class="row">' + days.slice(-7).reverse().map(d => `<div class="kv"><span>Day ${d.d} · ${d.served} guests</span><b class="${d.profit >= 0 ? 'pos' : 'neg'}">${sfmt(d.profit)}</b></div>`).join('') + '</div>';
-  h += `<div class="sec">Story & career</div><div class="row"><div class="kv"><span>📅 Campaign</span><b>Week ${weekOf(cday())} of 12</b></div><div class="kv"><span>📖 Chapter ${CHAPTERS.indexOf(ch) + 1}</span><b>${esc(ch.n)}</b></div><p class="hint" style="margin:6px 2px">🎯 ${esc(ch.goal())} by Day ${ch.to}<br>${esc(ch.prog())}</p>
-    <div class="kv"><span>🎓 Level ${S.level}</span><b>${S.xp} / ${xpNeed()} XP</b></div><div class="kv"><span>💖 Regulars</span><b>${S.regulars}</b></div><div class="kv"><span>🍽️ Guests served (all time)</span><b>${S.stats.served.toLocaleString()}</b></div><div class="kv"><span>🍴 Golden Fork estimate</span><b>${sc.total} / 70</b></div></div>`;
-  h += '<div class="sec">Achievements (' + S.ach.length + '/' + ACH.length + ')</div><div class="row">' + ACH.map(a => `<div class="kv"><span>${S.ach.includes(a.id) ? a.e : '🔒'} <b>${a.n}</b> · ${a.d}</span><b>${S.ach.includes(a.id) ? '✅' : ''}</b></div>`).join('') + '</div>';
+  const T = {loan:'Uncle Dev\'s Loan', yday:'Yesterday\'s Summary', week:'Last 7 Days', camp:'Campaign', ach:'Achievements'}[id] || 'Finances';
+  let h = sheetBar(T) + '<div class="scroll lst">';
+  const KV = (e, t, v, cls) => LI({e, t, pill:v, pc:cls});
+  if (id === 'loan') {
+    h += PROF('👴', 'Uncle Dev\'s Loan', S.story.devDebt > 0 ? '$25 is repaid automatically every night' : 'Due in full on Awards Night (Day 84)');
+    h += GH('Balance') + KV('💳', 'Still owed', fmt(S.story.devDebt > 0 ? S.story.devDebt : 1200), 'o') + KV('💵', 'Your cash', fmt(S.money));
+    if (S.story.devDebt > 0) h += GH('Actions') + LI({act:'payDev', e:'🤝', t:`Pay Off Early · ${fmt(S.story.devDebt)}`, s:'Dev will be thrilled (relationship +2)', cls:'go', dis:S.money < S.story.devDebt});
+  } else if (id === 'yday') {
+    if (!last) h += LI({e:'🕐', t:'No days yet', s:'Finish your first day to see numbers'});
+    else h += GH('Day ' + last.d) + KV('🍽️', 'Food & Drinks', '+$' + last.food, 'g') + KV('💁', 'Tips', '+$' + last.tips, 'g') + KV('🥕', 'Ingredients', '−$' + last.cogs, 'r') + KV('🏠', 'Rent & bills', '−$' + last.bills, 'r') + KV('👨‍🍳', 'Wages', '−$' + last.wages, 'r') + (last.ev ? KV('🎲', 'Choices', sfmt(last.ev), last.ev >= 0 ? 'g' : 'r') : '') + KV('🧾', 'Net Profit', sfmt(last.profit), last.profit >= 0 ? 'g' : 'r') + KV('🍴', 'Guests served', String(last.served));
+  } else if (id === 'week') {
+    h += GH('Most recent first');
+    if (!days.length) h += LI({e:'🕐', t:'No days yet'});
+    days.slice(-7).reverse().forEach(d => h += KV(d.profit >= 0 ? '📈' : '📉', `Day ${d.d} · ${d.served} guests`, sfmt(d.profit), d.profit >= 0 ? 'g' : 'r'));
+  } else if (id === 'camp') {
+    h += GH('Campaign') + KV('📅', 'Week', `${weekOf(cday())} / 12`) + LI({e:'📖', t:`Chapter ${CHAPTERS.indexOf(ch) + 1}: ${esc(ch.n)}`, s:`🎯 ${esc(ch.goal())} by Day ${ch.to} · ${esc(ch.prog())}`, cls:'wrap'});
+    h += GH('Career') + KV('🎓', 'Level ' + S.level, `${S.xp}/${xpNeed()} XP`) + KV('💖', 'Regulars', String(S.regulars)) + KV('🍽️', 'Guests served', S.stats.served.toLocaleString());
+    h += GH('Golden Fork (need 70)') + sc.rows.map(r => KV(r[0].split(' ')[0], r[0].replace(/^\S+\s/, ''), `${r[1]}/${r[2]}`)).join('') + KV('🍴', 'Estimate', `${sc.total}/100`, sc.total >= 70 ? 'g' : 'o');
+  } else if (id === 'ach') {
+    h += GH(`Earned ${S.ach.length} of ${ACH.length}`) + ACH.map(a => LI({e:S.ach.includes(a.id) ? a.e : '🔒', t:a.n, s:a.d, pill:S.ach.includes(a.id) ? '✓' : '', pc:'g', cls:S.ach.includes(a.id) ? '' : 'lock'})).join('');
+  }
   return h + '</div>';
 }
 /* ===== start screen ===== */
@@ -1261,9 +1387,9 @@ function showStart() {
     <p class="hint" style="text-align:center;margin-top:12px">12 weeks · 84 days · one shot at the Golden Fork 🍴</p></div></div>`;
 }
 /* ===== input ===== */
-document.addEventListener('click', ev => {
-  const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
-  const a = el.dataset.act, arg = el.dataset.arg;
+document.addEventListener('click', ev => { const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return; doAct(el.dataset.act, el.dataset.arg, el); });
+function doAct(a, arg, el) {
+  el = el || {dataset:{}};
   if (a === 'cuisine') { startCuisine = arg; document.querySelectorAll('.cuis').forEach(c => c.classList.toggle('sel', c.dataset.arg === arg)); return; }
   if (a === 'start') { const nm = ($('#rname').value || '').trim().slice(0, 24) || "Keval's Kitchen"; newGame(nm, startCuisine); render(); return; }
   if (!S) return;
@@ -1272,16 +1398,20 @@ document.addEventListener('click', ev => {
   if (a === 'big') { const m = el.dataset.mode; go('journal');
     if (m === 'open') openDay(); else if (m === 'dinner') startDinner(); else if (m === 'next') nextDay(); else if (m === 'pending') { render(); showPending(); } else if (m === 'summary') showSummary(); else if (m === 'ending') showEnding();
     return; }
-  if (a === 'tab') { view = (view === arg ? 'journal' : arg); sheetScroll = null; render(); return; }
-  if (a === 'menu') { view = 'menu'; sheetScroll = null; render(); return; }
+  if (a === 'tab') { if (arg === 'journal') { view = 'journal'; sub = null; } else if (view === arg) { if (sub) sub = null; else view = 'journal'; } else { view = arg; sub = null; } sheetScroll = null; render(); return; }
+  if (a === 'menu') { view = 'menu'; sub = null; sheetScroll = null; render(); return; }
+  if (a === 'open') { const i = arg.indexOf(':'); sub = {t:arg.slice(0, i), id:arg.slice(i + 1)}; sheetScroll = null; render(); return; }
+  if (a === 'pop') { sub = null; sheetScroll = null; render(); return; }
   if (a === 'sumok') { const sm = S.summary; S.summary = null; hideModal(); save(); render();
     if (S.pendingEnding) { const e = S.pendingEnding; S.pendingEnding = null; finishEnding(e); return; }
     if (sm && sm.chap) showChapter(sm.chap); return; }
   if (a === 'closeModal') { hideModal(); return; }
-  if (a === 'settings') { showModal(`<span class="ctag">Settings</span><div class="cbig">⚙️</div><h2>${esc(S.name)}</h2><p class="txt">Your game saves automatically after every action.</p>
-      <div class="row" style="text-align:left"><b>How to play</b><p class="hint" style="margin:4px 0 0">1. Tap the green button to open each day.<br>2. Make quick choices when something happens.<br>3. Between days, use Menu, Staff and Upgrades to grow.<br>4. Hit each chapter goal and win the Golden Fork on Day 84!</p></div>
-      <button class="btn wide ${MUTE ? 'gray' : 'blue'}" data-act="mute" style="margin-bottom:10px">${MUTE ? '🔇 Sound: Off' : '🔊 Sound: On'}</button><button class="btn wide red" data-act="askReset">🆕 New game</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Close</button>`); return; }
-  if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); const mb = modal.querySelector('[data-act="mute"]'); if (mb) { mb.textContent = MUTE ? '🔇 Sound: Off' : '🔊 Sound: On'; mb.classList.toggle('gray', MUTE); mb.classList.toggle('blue', !MUTE); mb.setAttribute('aria-pressed', MUTE ? 'false' : 'true'); } return; }
+  if (a === 'settings') { showModal(`<div class="stg"><div class="stg-h"><span class="pe">⚙️</span><div><h2>Settings</h2><p>${esc(S.name)} · Day ${S.day}</p></div></div>
+      ${GH('Game')}${LI({act:'mute', e:MUTE ? '🔇' : '🔊', t:'Sound', s:'Effects & fanfares', pill:MUTE ? 'Off' : 'On', pc:MUTE ? '' : 'g'})}${LI({e:'💾', t:'Save status', s:'Saved automatically after every action', pill:'✓ Saved', pc:'g'})}
+      ${GH('How to play')}${LI({e:'1️⃣', t:'Open each day', s:'Tap the big green button', cls:'wrap'})}${LI({e:'2️⃣', t:'Make quick choices', s:'Event cards pop up during service', cls:'wrap'})}${LI({e:'3️⃣', t:'Grow between days', s:'Menu, Staff & Upgrades tabs', cls:'wrap'})}${LI({e:'🍴', t:'Win the Golden Fork', s:'Hit chapter goals by Day 84', cls:'wrap'})}
+      ${GH('Danger zone')}${LI({act:'askReset', e:'🆕', t:'New Game', s:'Delete this restaurant and start over', cls:'warn'})}</div>
+      <div class="stg-f"><button class="btn wide gray" data-act="closeModal">Close</button></div>`, 'sticky stgc'); return; }
+  if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); const mb = modal.querySelector('[data-act="mute"]'); if (mb) { const pl = mb.querySelector('.pl'), bd = mb.querySelector('.bd'); if (pl) { pl.textContent = MUTE ? 'Off' : 'On'; pl.classList.toggle('g', !MUTE); } if (bd) bd.textContent = MUTE ? '🔇' : '🔊'; mb.setAttribute('aria-pressed', MUTE ? 'false' : 'true'); } return; }
   if (a === 'askReset') { showModal(`<div class="cbig">⚠️</div><h2>Start over?</h2><p class="txt">This deletes ${esc(S.name)} and all progress.</p><button class="btn wide red" data-act="newGame">Yes, start a new restaurant</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Cancel</button>`); return; }
   if (a === 'newGame') { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} showStart(); return; }
   if (a === 'freePlay') { S.freePlay = true; hideModal(); save(); render(); return; }
@@ -1298,16 +1428,16 @@ document.addEventListener('click', ev => {
   else if (a === 'train') { const s = st(arg), c = 40 * s.skill; if (S.money >= c && s.skill < 5) { S.money -= c; s.skill++; s.trained = 1; s.wage += 3; floatCash(-c); toast(`${s.name} is now skill ${s.skill}! (wage +$3)`); log('📚', `Trained <b>${esc(s.name)}</b> to skill ${s.skill}.`); } }
   else if (a === 'raise') { const s = st(arg); s.wage += 4; s.morale = clamp(s.morale + 20, 0, 100); toast(`${s.name} got a raise! Morale +20`); }
   else if (a === 'fire') { const s = st(arg); showModal(`<div class="cbig">${s.emoji}</div><h2>Let ${esc(s.name)} go?</h2><p class="txt">The rest of the team will be a bit shaken (−10 morale).</p><button class="btn wide red" data-act="fireYes" data-arg="${s.id}">Yes, let them go</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Keep them</button>`); return; }
-  else if (a === 'fireYes') { const s = st(arg); S.staff = S.staff.filter(x => x !== s); E.morale(-10); log('👋', `You let <b>${esc(s.name)}</b> go.`, 'bad'); hideModal(); }
-  else if (a === 'hire') { const s = S.hires.find(x => x.id === arg); if (s && S.staff.length < maxStaff()) { S.staff.push(s); S.hires = S.hires.filter(x => x !== s); log(s.emoji, `Hired <b>${esc(s.name)}</b> as a ${ROLES[s.role].n} ($${s.wage}/day).`, 'good'); toast(`Welcome aboard, ${s.name}!`); checkAch(); } }
+  else if (a === 'fireYes') { const s = st(arg); S.staff = S.staff.filter(x => x !== s); E.morale(-10); log('👋', `You let <b>${esc(s.name)}</b> go.`, 'bad'); hideModal(); sub = null; }
+  else if (a === 'hire') { const s = S.hires.find(x => x.id === arg); if (s && S.staff.length < maxStaff()) { S.staff.push(s); S.hires = S.hires.filter(x => x !== s); log(s.emoji, `Hired <b>${esc(s.name)}</b> as a ${ROLES[s.role].n} ($${s.wage}/day).`, 'good'); toast(`Welcome aboard, ${s.name}!`); checkAch(); sub = null; } }
   else if (a === 'up') { const u = UPS[arg], n = S.up[arg], c = u.cost(n); if (S.money >= c && n < u.max() && S.level >= u.lvl) { S.money -= c; S.up[arg]++; floatCash(-c); sfx('good'); if (arg === 'oven' || arg === 'woodoven') S.wear = 0; log(u.e, `Bought <b>${u.n}</b>${u.max() > 1 ? ' (level ' + S.up[arg] + ')' : ''}!`, 'good'); toast(`${u.n} upgraded!`); S.goal = S.phase === 'morning' ? goalFor() : S.goal; } }
   save(); render();
-});
+}
 /* ===== boot ===== */
 const FUV = {infl_post:c => c.comped ? 25 : -25, critic_review:c => c.vip ? 30 : 5, raise_special:() => 70, raise_walk:() => -90, steve_inspect:() => -140, cater_result:() => 100, mag_result:c => c.pr ? 80 : 50, rival_war:() => -70, rival_caught:() => 40};
 function evalOpt(o) { const v = e => { if (!e) return 0; let x = scash(e.c || 0) + scash(e.sc || 0) - (e.g || 0) * 4 + (e.ax ? ((e.ax.integrity || 0) * 30 + (e.ax.community || 0) * 10) : 0) + (e.r || 0) * 450 + (e.m || 0) * 2.2 * Math.max(1, e.who ? 1 : S.staff.length) + (e.h || 0) * 2.5 + (e.q || 0) * 3 + (e.reg || 0) * 45; const m = e.mod || {}; if (m.tips) x += (m.tips - 1) * 40; if (m.guests) x += (m.guests - 1) * 160; if (m.price) x += (m.price - 1) * 60; if (m.cap) x += (m.cap - 1) * 160; if (m.rating) x += m.rating * 120; if (e.fu) x += FUV[e.fu[0]] ? FUV[e.fu[0]](e.fu[3] || {}) : 0; return x; };
   if (o.f) return 0; let x = v(o); if (o.risk) { const p = pOf(o.risk.p); x += p * v(o.risk.win) + (1 - p) * v(o.risk.lose); } return x; }
-window.RT = {get S() { return S; }, save, render, score:() => S && S.pending ? shown(S.pending).map(evalOpt) : []};
+window.RT = {get S() { return S; }, DISH, save, render, act:(a, arg) => doAct(a, arg), UPS, get sub() { return sub; }, score:() => S && S.pending ? shown(S.pending).map(evalOpt) : []};
 (function boot() {
   const d = load();
   if (d) { S = d; renderedSeq = S.seq; render(); if (S.summary) showSummary(); else if (S.pending) showPending(); else if (S.ending && !S.freePlay) showEnding(); }
