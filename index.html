@@ -201,12 +201,30 @@ button.li:active{background:#F1F5FB}
 .conf{position:absolute;top:-30px;font-size:24px;animation:conf 1.7s ease-in both}
 @keyframes conf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(300deg)}}
 @media (max-height:700px){.stats{padding:6px 14px 28px;gap:3px}.hdr{min-height:58px}.cbig{font-size:50px}}
+
+#intro{position:fixed;inset:0;z-index:200;background:#1a1c2c;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:opacity .3s}
+#intro.out{opacity:0}
+#intro canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#iskip,.cskip{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:22px;border:2px solid rgba(255,255,255,.35);z-index:3;pointer-events:auto}
+#coach{position:fixed;inset:0;z-index:90;pointer-events:none}
+#coach .cskip{top:calc(128px + env(safe-area-inset-top));background:rgba(26,28,44,.8)}
+#coach .hole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(12,14,28,.66);outline:3px solid #ffcd75;outline-offset:0;transition:left .25s,top .25s,width .25s,height .25s;overflow:hidden;animation:cring 1.2s ease-in-out infinite}
+#coach.idle .hole,#coach.idle .chand{opacity:0;box-shadow:none}
+#coach .sweep{display:none;position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,232,194,.55),transparent);animation:csw 1.3s linear infinite}
+#coach .hole.sw .sweep{display:block}
+#coach .chand{position:fixed;width:48px;height:48px;transition:left .3s,top .3s;animation:chb .8s ease-in-out infinite}
+#coach .chand canvas{width:48px;height:48px;image-rendering:pixelated;display:block}
+#coach .chand.flip canvas{transform:rotate(180deg)}
+@keyframes chb{50%{transform:translateY(-7px)}}
+@keyframes cring{50%{outline-color:#fff}}
+@keyframes csw{from{left:-40%}to{left:100%}}
+@media (prefers-reduced-motion:reduce){#coach .chand{animation:none}#coach .hole{animation:none}#coach .sweep{animation-duration:3s}}
 </style></head><body>
 <div id="app"></div><div id="conf"></div><div id="modal" class="hidden"></div><div id="fx"></div>
 <script>
 'use strict';
 /* ===== Restaurant Tycoon v11 · BitLife-style, high-stakes dilemmas ===== */
-const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 13, YEAR_DAYS = 84;
+const SAVE_KEY = 'restoTycoon_v10', OLD_KEY = 'restoTycoon_v1', VERSION = 14, YEAR_DAYS = 84;
 const $ = s => document.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -1391,7 +1409,7 @@ document.addEventListener('click', ev => { const el = ev.target.closest('[data-a
 function doAct(a, arg, el) {
   el = el || {dataset:{}};
   if (a === 'cuisine') { startCuisine = arg; document.querySelectorAll('.cuis').forEach(c => c.classList.toggle('sel', c.dataset.arg === arg)); return; }
-  if (a === 'start') { const nm = ($('#rname').value || '').trim().slice(0, 24) || "Keval's Kitchen"; newGame(nm, startCuisine); render(); return; }
+  if (a === 'start') { const nm = ($('#rname').value || '').trim().slice(0, 24) || "Keval's Kitchen"; newGame(nm, startCuisine); render(); setTimeout(startCoach, 450); return; }
   if (!S) return;
   const sc = $('.sheet .scroll'); sheetScroll = sc ? sc.scrollTop : null;
   if (a === 'choose') return choose(+arg);
@@ -1407,11 +1425,12 @@ function doAct(a, arg, el) {
     if (sm && sm.chap) showChapter(sm.chap); return; }
   if (a === 'closeModal') { hideModal(); return; }
   if (a === 'settings') { showModal(`<div class="stg"><div class="stg-h"><span class="pe">⚙️</span><div><h2>Settings</h2><p>${esc(S.name)} · Day ${S.day}</p></div></div>
-      ${GH('Game')}${LI({act:'mute', e:MUTE ? '🔇' : '🔊', t:'Sound', s:'Effects & fanfares', pill:MUTE ? 'Off' : 'On', pc:MUTE ? '' : 'g'})}${LI({e:'💾', t:'Save status', s:'Saved automatically after every action', pill:'✓ Saved', pc:'g'})}
+      ${GH('Game')}${LI({act:'mute', e:MUTE ? '🔇' : '🔊', t:'Sound', s:'Effects & fanfares', pill:MUTE ? 'Off' : 'On', pc:MUTE ? '' : 'g'})}${LI({act:'replayIntro', e:'▶️', t:'Replay Intro', s:'Watch the wordless story again', chev:1})}${LI({e:'💾', t:'Save status', s:'Saved automatically after every action', pill:'✓ Saved', pc:'g'})}
       ${GH('How to play')}${LI({e:'1️⃣', t:'Open each day', s:'Tap the big green button', cls:'wrap'})}${LI({e:'2️⃣', t:'Make quick choices', s:'Event cards pop up during service', cls:'wrap'})}${LI({e:'3️⃣', t:'Grow between days', s:'Menu, Staff & Upgrades tabs', cls:'wrap'})}${LI({e:'🍴', t:'Win the Golden Fork', s:'Hit chapter goals by Day 84', cls:'wrap'})}
       ${GH('Danger zone')}${LI({act:'askReset', e:'🆕', t:'New Game', s:'Delete this restaurant and start over', cls:'warn'})}</div>
       <div class="stg-f"><button class="btn wide gray" data-act="closeModal">Close</button></div>`, 'sticky stgc'); return; }
   if (a === 'mute') { MUTE = !MUTE; try { localStorage.setItem('restoTycoon_mute', MUTE ? '1' : '0'); } catch (e) {} if (!MUTE) sfx('good'); const mb = modal.querySelector('[data-act="mute"]'); if (mb) { const pl = mb.querySelector('.pl'), bd = mb.querySelector('.bd'); if (pl) { pl.textContent = MUTE ? 'Off' : 'On'; pl.classList.toggle('g', !MUTE); } if (bd) bd.textContent = MUTE ? '🔇' : '🔊'; mb.setAttribute('aria-pressed', MUTE ? 'false' : 'true'); } return; }
+  if (a === 'replayIntro') { hideModal(); playIntro(() => { if (S) render(); }); return; }
   if (a === 'askReset') { showModal(`<div class="cbig">⚠️</div><h2>Start over?</h2><p class="txt">This deletes ${esc(S.name)} and all progress.</p><button class="btn wide red" data-act="newGame">Yes, start a new restaurant</button><button class="btn wide gray" data-act="closeModal" style="margin-top:10px">Cancel</button>`); return; }
   if (a === 'newGame') { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} showStart(); return; }
   if (a === 'freePlay') { S.freePlay = true; hideModal(); save(); render(); return; }
@@ -1433,6 +1452,353 @@ function doAct(a, arg, el) {
   else if (a === 'up') { const u = UPS[arg], n = S.up[arg], c = u.cost(n); if (S.money >= c && n < u.max() && S.level >= u.lvl) { S.money -= c; S.up[arg]++; floatCash(-c); sfx('good'); if (arg === 'oven' || arg === 'woodoven') S.wear = 0; log(u.e, `Bought <b>${u.n}</b>${u.max() > 1 ? ' (level ' + S.up[arg] + ')' : ''}!`, 'good'); toast(`${u.n} upgraded!`); S.goal = S.phase === 'morning' ? goalFor() : S.goal; } }
   save(); render();
 }
+
+/* ===== v14: wordless pixel-art story intro + coach marks ===== */
+const IW = 120, IH = 212;
+const PAL = {ink:'#1a1c2c', night:'#202a4a', navy:'#29366f', blue:'#3b5dc9', sky:'#41a6f6', ice:'#73eff7', white:'#f4f4f4', lg:'#94b0c2', gr:'#566c86', dg:'#333c57',
+  plum:'#5d275d', red:'#b13e53', orange:'#ef7d57', gold:'#ffcd75', lime:'#a7f070', green:'#38b764', teal:'#257179', brown:'#8f563b', dbrown:'#5a3a28', skin:'#f2c79c', skin2:'#c68657', pink:'#f7a8b8', cream:'#ffe8c2', wall:'#6b4a5e'};
+const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+let IX = null;
+const R = (x, y, w, h, c) => { IX.fillStyle = PAL[c] || c; IX.fillRect(Math.round(x), Math.round(y), w, h); };
+const hsh = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const ease = v => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
+const lerp = (a, b, v) => a + (b - a) * clamp(v, 0, 1);
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+// tiny pixel icons: chars map to palette
+const ICM = {k:'ink', w:'white', r:'red', o:'orange', y:'gold', b:'brown', d:'dbrown', g:'green', l:'lg', s:'sky', i:'ice', p:'pink', n:'navy', c:'cream', G:'gr'};
+const ICONS = {
+  shop:['....rr....', '...rrrr...', '..rrrrrr..', '.rrrrrrrr.', 'rrrrrrrrrr', '.yyyyyyyy.', '.cccccccc.', '.cyyccddc.', '.cyyccddc.', '.cccccddc.'],
+  heart:['.rr.rr.', 'rpprrrr', 'rprrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...'],
+  coin:['.yyyy.', 'yyoyyy', 'yoyyoy', 'yoyyoy', 'yyoyyy', '.yyyy.'],
+  key:['.yy.....', 'y..y....', 'y..yyyyy', '.yy..y.y'],
+  star:['...y...', '...y...', '.yyyyy.', '..yyy..', '.yy.yy.', '.y...y.'],
+  pizza:['oooooooo', '.yryyry.', '.yyyyyy.', '..yryy..', '..yyyy..', '...yy...', '...y....'],
+  dish:['..l..l..', '.l..l...', '........', 'wwwwwwww', '.wooorw.', '..wwww..'],
+  cold:['...i...', '.i.i.i.', '..iii..', 'iiiiiii', '..iii..', '.i.i.i.', '...i...'],
+  pouch:['..dd..', '.dyyd.', 'dbbbbd', 'bbybbb', 'bbbbbb', '.bbbb.'],
+  hand:['...ww....', '..wkkw...', '..wkcw...', '..wkcw...', '..wkcwww.', 'wwwkckckw', 'wkwkcccckw', 'wkccccccckw', '.wkcccccckw', '..wkccccckw', '...wkcccckw', '....wkkkkw.'],
+};
+function icon(n, x, y) { const a = ICONS[n]; for (let j = 0; j < a.length; j++) for (let i = 0; i < a[j].length; i++) { const ch = a[j][i]; if (ch !== '.') R(x + i, y + j, 1, 1, ICM[ch]); } }
+const iconW = n => Math.max(...ICONS[n].map(r => r.length)), iconH = n => ICONS[n].length;
+function bubble(x, y, n, pop) { // x,y = tail tip (above a head)
+  const s = RM ? 1 : ease(pop == null ? 1 : pop); if (s <= 0) return;
+  const w = iconW(n) + 6, h = iconH(n) + 6, bx = Math.round(x - w / 2), by = Math.round(y - 8 - h * s);
+  R(x - 1, y - 2, 2, 2, 'white'); R(x + 1, y - 6, 3, 3, 'white');
+  if (s < 0.6) { R(bx + w / 2 - 3, y - 12, 6, 5, 'white'); return; }
+  R(bx + 1, by, w - 2, h, 'white'); R(bx, by + 1, w, h - 2, 'white');
+  R(bx + 1, by + h, w - 2, 1, 'lg');
+  icon(n, bx + 3, by + 3);
+}
+function sparkle(x, y, t, c) { const f = Math.floor(t / 120) % 4; c = c || 'gold'; R(x, y, 1, 1, 'white');
+  if (f !== 3) { const l = f === 1 ? 2 : 1; R(x - l, y, l, 1, c); R(x + 1, y, l, 1, c); R(x, y - l, 1, l, c); R(x, y + 1, 1, l, c); } }
+// ---- characters: x = centre, y = feet baseline
+const CAST = {
+  cook:{skin:'skin', hair:'dbrown', hs:'short', shirt:'orange', pants:'navy', band:'red'},
+  dev:{skin:'skin2', hair:'lg', hs:'bald', shirt:'green', pants:'dbrown', stache:'lg', hat:'beanie', hatC:'red', cane:1},
+  marco:{skin:'skin', hair:'ink', hs:'short', shirt:'white', pants:'dg', stache:'ink', hat:'chef'},
+  priya:{skin:'skin2', hair:'ink', hs:'long', shirt:'teal', pants:'ink', apron:1},
+  g1:{skin:'skin', hair:'brown', hs:'short', shirt:'blue', pants:'dg', hat:'beanie', hatC:'gold', scarf:'red'},
+  g2:{skin:'skin2', hair:'ink', hs:'long', shirt:'red', pants:'navy', hat:'beanie', hatC:'ice', scarf:'white'},
+  g3:{skin:'skin', hair:'gold', hs:'short', shirt:'plum', pants:'dg', scarf:'green'},
+  f1:{skin:'skin2', hair:'ink', hs:'short', shirt:'sky', pants:'dg'},
+  f2:{skin:'skin', hair:'orange', hs:'long', shirt:'pink', pants:'navy'},
+};
+function person(who, x, y, o) {
+  const c = Object.assign({}, CAST[who], o || {}); x = Math.round(x); y = Math.round(y);
+  const st = c.step || 0, bob = (st === 1 || st === 3) && !RM ? -1 : 0; y += bob + (c.jump ? -Math.round(c.jump) : 0);
+  if (!c.seated) { // legs
+    const lu = st === 1 ? 1 : 0, ru = st === 3 ? 1 : 0;
+    R(x - 3, y - 5, 3, 5 - lu, c.pants); R(x + 1, y - 5, 3, 5 - ru, c.pants);
+    R(x - 4, y - 1 - lu, 4, 1, 'ink'); R(x + 1, y - 1 - ru, 4, 1, 'ink');
+  }
+  R(x - 4, y - 14, 8, 9, c.shirt); R(x - 4, y - 6, 8, 1, 'ink');
+  if (c.shirt === 'white') { R(x - 1, y - 13, 1, 1, 'lg'); R(x - 1, y - 10, 1, 1, 'lg'); }
+  if (c.apron) { R(x - 3, y - 11, 6, 6, 'white'); R(x - 3, y - 12, 6, 1, 'lg'); }
+  if (c.scarf) { R(x - 4, y - 14, 8, 2, c.scarf); R(x + 1, y - 12, 2, 4, c.scarf); }
+  // arms
+  const arm = (side, mode) => { const ax = side < 0 ? x - 6 : x + 4;
+    if (mode === 'up') { R(ax, y - 21, 2, 8, c.shirt); R(ax, y - 23, 2, 2, c.skin); }
+    else if (mode === 'out') { const ex = side < 0 ? x - 10 : x + 4; R(ex, y - 13, 6, 2, c.shirt); R(side < 0 ? ex - 2 : ex + 6, y - 13, 2, 2, c.skin); }
+    else if (mode === 'stir') { const dy = Math.round(Math.sin((c.armT || 0) / 140) * 1.5); R(ax, y - 14, 2, 4, c.shirt); R(side < 0 ? x - 9 : x + 4, y - 11 + dy, 5, 2, c.shirt); R(side < 0 ? x - 11 : x + 9, y - 11 + dy, 2, 2, c.skin); }
+    else if (mode === 'eat') { const up = Math.floor((c.armT || 0) / 400) % 2; R(ax, y - 14, 2, up ? 3 : 6, c.shirt); if (up) R(ax, y - 17, 2, 3, c.skin); else R(ax, y - 8, 2, 2, c.skin); }
+    else { R(ax, y - 14, 2, 7, c.shirt); R(ax, y - 7, 2, 2, c.skin); } };
+  arm(-1, c.armL || 'down'); arm(1, c.armR || 'down');
+  // head
+  R(x - 4, y - 22, 8, 8, c.skin); R(x - 5, y - 19, 1, 2, c.skin); R(x + 4, y - 19, 1, 2, c.skin);
+  if (c.hs === 'short') { R(x - 4, y - 23, 8, 3, c.hair); R(x - 4, y - 20, 1, 2, c.hair); R(x + 3, y - 20, 1, 1, c.hair); }
+  if (c.hs === 'long') { R(x - 4, y - 23, 8, 3, c.hair); R(x - 5, y - 21, 2, 9, c.hair); R(x + 3, y - 21, 2, 9, c.hair); }
+  if (c.hs === 'bald') { R(x - 5, y - 20, 2, 3, c.hair); R(x + 3, y - 20, 2, 3, c.hair); R(x - 2, y - 23, 4, 1, c.skin); }
+  if (c.band) R(x - 4, y - 21, 8, 1, c.band);
+  if (c.hat === 'chef') { R(x - 4, y - 25, 8, 3, 'white'); R(x - 5, y - 30, 10, 5, 'white'); R(x - 3, y - 31, 6, 1, 'white'); R(x - 4, y - 23, 8, 1, 'lg'); }
+  if (c.hat === 'beanie') { R(x - 4, y - 25, 8, 3, c.hatC); R(x - 3, y - 26, 6, 1, c.hatC); R(x - 1, y - 28, 2, 2, 'white'); R(x - 4, y - 23, 8, 1, 'white'); }
+  // face
+  const bl = c.blink || (!RM && ((c.armT || 0) + x * 37) % 3200 < 120);
+  if (bl) { R(x - 3, y - 18, 2, 1, 'ink'); R(x + 1, y - 18, 2, 1, 'ink'); }
+  else { R(x - 2, y - 19, 1, 2, 'ink'); R(x + 1, y - 19, 1, 2, 'ink'); }
+  if (c.stache) R(x - 2, y - 16, 4, 1, c.stache);
+  const f = c.face || 'smile';
+  if (f === 'smile') { R(x - 2, y - 16 + (c.stache ? 1 : 0), 1, 1, 'ink'); R(x + 1, y - 16 + (c.stache ? 1 : 0), 1, 1, 'ink'); R(x - 1, y - 15, 2, 1, 'ink'); }
+  if (f === 'frown') { R(x - 1, y - 16 + (c.stache ? 1 : 0), 2, 1, 'ink'); R(x - 2, y - 15, 1, 1, 'ink'); R(x + 1, y - 15, 1, 1, 'ink'); R(x - 3, y - 21, 2, 1, 'ink'); R(x + 1, y - 21, 2, 1, 'ink'); }
+  if (f === 'joy') { R(x - 1, y - 16, 2, 2, 'red'); R(x - 3, y - 17, 1, 1, 'pink'); R(x + 2, y - 17, 1, 1, 'pink'); }
+  if (f === 'flat') R(x - 1, y - 15, 2, 1, 'ink');
+  if (c.cane) { R(x + 7, y - 11, 1, 11, 'dbrown'); R(x + 6, y - 11, 2, 1, 'dbrown'); }
+  if (c.hold) icon(c.hold, x + 5, y - 17);
+}
+const stepAt = (t, speed) => RM ? 0 : Math.floor(t / (speed || 150)) % 4;
+// ---- shared backdrops
+function snow(t, x0, y0, w, h, n, sp) {
+  for (let k = 0; k < n; k++) { const s = (6 + hsh(k) * 10) * (RM ? 0.5 : 1) * (sp || 1), px = x0 + ((hsh(k + 9) * w + Math.sin(t / 900 + k) * 3) % w + w) % w, py = y0 + (hsh(k + 3) * h + t * s / 1000) % h;
+    R(px, py, hsh(k + 5) > 0.8 ? 2 : 1, hsh(k + 5) > 0.8 ? 2 : 1, hsh(k + 7) > 0.5 ? 'white' : 'lg'); }
+}
+function skyline(t, x0, y0, w, h, lit) {
+  R(x0, y0, w, h, 'night');
+  for (let k = 0; k < 6; k++) { const sx = x0 + ((hsh(k + 40) * w + t * 0.002) % w); R(sx, y0 + 2 + hsh(k) * 10, 1, 1, (Math.floor(t / 500) + k) % 5 ? 'lg' : 'white'); }
+  const off = RM ? 0 : (t / 400) % 8;
+  for (let b = -1; b < w / 10 + 1; b++) { const bh = 12 + hsh(b + 21) * (h * 0.55), bx = x0 + b * 10 - off;
+    R(bx, y0 + h - bh, 9, bh, 'dg');
+    for (let wy = y0 + h - bh + 3; wy < y0 + h - 2; wy += 4) for (let wx = 2; wx < 8; wx += 3) if (hsh(b * 13 + wy * 3 + wx) > (lit ? 0.45 : 0.75)) R(bx + wx, wy, 1, 2, 'gold'); }
+}
+function windowFrame(x, y, w, h, t, lit) {
+  IX.save(); IX.beginPath(); IX.rect(x, y, w, h); IX.clip();
+  skyline(t, x, y, w, h, lit); snow(t, x, y, w, h, 18);
+  IX.restore();
+  R(x - 2, y - 2, w + 4, 2, 'dbrown'); R(x - 2, y + h, w + 4, 3, 'dbrown'); R(x - 2, y, 2, h, 'dbrown'); R(x + w, y, 2, h, 'dbrown');
+  R(x + w / 2 - 1, y, 2, h, 'dbrown'); R(x, y + h / 2 - 1, w, 2, 'dbrown'); R(x - 3, y + h + 3, w + 6, 2, 'brown');
+}
+function floor(y, c1, c2) { R(0, y, IW, IH - y, c1); for (let yy = y + 5; yy < IH; yy += 7) R(0, yy, IW, 1, c2); for (let k = 0; k < 14; k++) R(hsh(k + y) * IW, y + 1 + Math.floor(hsh(k * 3) * 6) * 7, 1, 5, c2); }
+function wallpaper(y1, c1, c2) { R(0, 0, IW, y1, c1); for (let x = 3; x < IW; x += 8) R(x, 0, 1, y1, c2); R(0, y1 - 4, IW, 4, 'dbrown'); }
+function lamp(x, y, t, on) { R(x, 0, 1, y, 'ink'); R(x - 4, y, 9, 3, 'dg'); const fl = on * (RM ? 1 : (hsh(Math.floor(t / 90)) > 0.06 ? 1 : 0.5));
+  if (fl > 0) { IX.globalAlpha = 0.18 * fl; IX.fillStyle = PAL.gold; IX.beginPath(); IX.moveTo(x - 3, y + 3); IX.lineTo(x - 26, y + 70); IX.lineTo(x + 27, y + 70); IX.lineTo(x + 4, y + 3); IX.fill(); IX.globalAlpha = 1; R(x - 2, y + 3, 5, 2, 'gold'); } }
+function steam(x, y, t, n, big) { for (let k = 0; k < n; k++) { const ph = ((t / (RM ? 1600 : 900)) + k / n) % 1, sx = x + Math.round(Math.sin(ph * 6 + k) * 2) + (k % 3 - 1) * 2, sy = y - ph * (big ? 26 : 14);
+  IX.globalAlpha = 1 - ph; R(sx, sy, big ? 2 : 1, big ? 2 : 1, 'white'); IX.globalAlpha = 1; } }
+function table(x, y, w) { R(x, y, w, 3, 'brown'); R(x, y + 3, w, 1, 'dbrown'); R(x + 2, y + 4, 2, 12, 'dbrown'); R(x + w - 4, y + 4, 2, 12, 'dbrown'); }
+function stove(x, y, t) { R(x, y, 26, 30, 'gr'); R(x, y, 26, 2, 'lg'); R(x + 3, y + 8, 20, 14, 'dg'); R(x + 5, y + 10, 16, 2, 'ink'); R(x + 4, y + 4, 3, 2, 'red'); R(x + 19, y + 4, 3, 2, 'red');
+  R(x + 6, y - 7, 14, 7, 'dg'); R(x + 5, y - 8, 16, 2, 'gr'); IX.globalAlpha = 0.6 + 0.4 * Math.sin(t / 80); R(x + 7, y - 1, 12, 1, 'orange'); IX.globalAlpha = 1; steam(x + 13, y - 10, t, 9, 1); }
+function shopFront(x, t, lit, sign, doorOpen, night) {
+  const top = 70, base = 172;
+  R(x, top, 104, base - top, 'red'); for (let yy = top + 3; yy < base; yy += 4) for (let xx = (yy / 4) % 2 ? 0 : 4; xx < 104; xx += 8) R(x + xx, yy, 7, 1, 'plum');
+  R(x - 2, top - 4, 108, 5, 'dbrown');
+  // awning
+  for (let i = 0; i < 13; i++) R(x + i * 8, 100, 8, 7, i % 2 ? 'white' : 'green'); for (let i = 0; i < 13; i++) R(x + i * 8 + 1, 107, 6, 1, i % 2 ? 'white' : 'green');
+  // window + door
+  const wl = lit ? 'gold' : night ? 'ink' : 'dg';
+  R(x + 8, 112, 54, 44, 'dbrown'); R(x + 10, 114, 50, 40, wl);
+  if (lit) { R(x + 14, 140, 12, 2, 'brown'); R(x + 40, 140, 12, 2, 'brown'); R(x + 18, 128, 4, 12, 'orange'); R(x + 44, 130, 4, 10, 'red'); }
+  else { R(x + 12, 116, 6, 1, 'gr'); R(x + 50, 150, 8, 1, 'gr'); }
+  R(x + 34, 114, 2, 40, 'dbrown');
+  R(x + 70, 110, 26, 62, 'dbrown'); R(x + 72, 112, 22, 60, doorOpen ? 'gold' : 'brown'); if (!doorOpen) { R(x + 75, 116, 16, 20, lit ? 'cream' : 'dg'); R(x + 89, 142, 2, 3, 'gold'); }
+  // sign
+  if (sign > 0) { const sy = Math.round(lerp(-30, 76, ease(sign)) + (sign < 1 || RM ? 0 : 0)); R(x + 30, sy - 6, 1, 6, 'ink'); R(x + 74, sy - 6, 1, 6, 'ink');
+    R(x + 20, sy, 64, 18, 'dbrown'); R(x + 22, sy + 2, 60, 14, lit || sign >= 1 ? 'navy' : 'dg');
+    const glow = lit ? (RM ? 1 : 0.75 + 0.25 * Math.sin(t / 200)) : 0.6; IX.globalAlpha = glow; icon('shop', x + 27, sy + 4); icon('star', x + 41, sy + 5); icon('dish', x + 51, sy + 6); icon('heart', x + 63, sy + 5); IX.globalAlpha = 1; }
+}
+function streetGround(y) { R(0, y, IW, IH - y, 'white'); R(0, y, IW, 2, 'lg'); for (let k = 0; k < 20; k++) R(hsh(k + 77) * IW, y + 6 + hsh(k) * (IH - y - 8), 3, 1, 'lg'); }
+// ---- scenes (t in ms)
+const SCENES = [
+ {d:8500, f:[60, 120], c:'night', draw(t) { // 1 dream
+   wallpaper(170, 'wall', '#73536a'); windowFrame(8, 34, 40, 50, t, false); lamp(64, 24, t, 1);
+   floor(170, 'brown', 'dbrown'); stove(80, 140, t);
+   person('f1', 16, 166, {seated:1, armR:'eat', armT:t, face:t > 2000 ? 'joy' : 'smile'}); person('f2', 42, 166, {seated:1, armL:'eat', armT:t + 300, face:t > 2400 ? 'joy' : 'smile'});
+   table(6, 152, 48); icon('dish', 12, 147); icon('dish', 36, 147); steam(16, 146, t, 4); steam(40, 146, t, 4);
+   person('cook', 70, 170, {armR:t < 3500 ? 'stir' : 'down', armT:t, face:t > 5500 ? 'joy' : 'smile'});
+   if (t > 2000) bubble(16, 126, 'heart', seg(t, 2000, 2400)); if (t > 2400) bubble(42, 126, 'heart', seg(t, 2400, 2800));
+   if (t > 3600) { bubble(70, 140, 'shop', seg(t, 3600, 4200)); if (t > 4400) { sparkle(58, 112, t); sparkle(84, 118, t + 200); } }
+ }},
+ {d:8500, f:[60, 130], c:'night', draw(t) { // 2 uncle dev
+   wallpaper(170, 'wall', '#73536a'); windowFrame(8, 34, 40, 50, t, false); lamp(64, 24, t, 1); floor(170, 'brown', 'dbrown');
+   const open = t > 400; R(98, 106, 20, 64, 'dbrown'); R(100, 108, 16, 62, open ? 'gold' : 'brown'); if (!open) R(112, 140, 2, 3, 'gold');
+   if (open) { IX.globalAlpha = 0.25; IX.fillStyle = PAL.gold; IX.beginPath(); IX.moveTo(100, 170); IX.lineTo(116, 170); IX.lineTo(86, 212); IX.lineTo(58, 212); IX.fill(); IX.globalAlpha = 1; }
+   const dx = lerp(110, 80, seg(t, 600, 2800)), walking = t > 600 && t < 2800;
+   const give = seg(t, 4600, 5600), key = seg(t, 6000, 6900), jump = t > 7000 && !RM ? Math.abs(Math.sin((t - 7000) / 160)) * 4 : 0;
+   person('cook', 40, 170, {armR:t > 1200 && t < 2600 ? 'up' : give > 0 ? 'out' : 'down', face:t > 6000 ? 'joy' : 'smile', jump});
+   person('dev', dx, 170, {step:walking ? stepAt(t, 170) : 0, armL:t > 4400 && t < 7000 ? 'out' : 'down', face:'smile', armT:t});
+   if (t > 2900 && t < 4500) bubble(40, 142, 'shop', seg(t, 2900, 3300)); if (t > 3500 && t < 4500) bubble(dx, 142, 'heart', seg(t, 3500, 3900));
+   if (give > 0 && t < 6000) { const px = lerp(dx - 13, 46, give); icon('pouch', px, 151 - Math.sin(give * Math.PI) * 6); if (give >= 1) icon('coin', 48, 140 - (RM ? 0 : (t / 20) % 6)); }
+   if (key > 0) { const kx = lerp(dx - 13, 47, key); icon('key', kx, 154 - Math.sin(key * Math.PI) * 10); sparkle(kx + 8, 150 - Math.sin(key * Math.PI) * 10, t); }
+   if (t > 7000) { bubble(40, 140 - jump, 'key', seg(t, 7000, 7300)); sparkle(30, 128, t); sparkle(54, 124, t + 300); }
+ }},
+ {d:9500, f:[60, 120], c:'ink', draw(t) { // 3 empty shop -> sign goes up
+   if (t < 6600) {
+     const paint = seg(t, 4300, 6300), px = Math.round(paint * IW);
+     R(0, 0, IW, 170, 'gr'); if (paint > 0) { R(0, 0, px, 170, 'cream'); for (let x = 3; x < px; x += 8) R(x, 0, 1, 170, '#f3d9b0'); }
+     R(0, 166, IW, 4, 'dbrown'); floor(170, 'brown', 'dbrown');
+     // window to street
+     IX.save(); IX.beginPath(); IX.rect(10, 40, 46, 56); IX.clip(); R(10, 40, 46, 56, 'lg'); snow(t, 10, 40, 46, 56, 14); R(10, 84, 46, 12, 'white'); IX.restore();
+     R(8, 38, 50, 2, 'dbrown'); R(8, 96, 50, 3, 'dbrown'); R(8, 38, 2, 60, 'dbrown'); R(56, 38, 2, 60, 'dbrown');
+     if (paint < 1) { [[0, 0], [IW - 12, 0]].forEach(([cx, cy]) => { for (let i = 0; i < 12; i++) { R(cx + (cx ? 12 - i : i), cy + i, 1, 1, 'lg'); } R(cx + (cx ? 4 : 6), cy + 2, 1, 6, 'lg'); }); }
+     // dust specks cleared as the broom passes
+     const sweep = seg(t, 1600, 4200), bx = lerp(100, 14, sweep);
+     for (let k = 0; k < 40; k++) { const dx = 4 + hsh(k + 3) * 112, dy = 172 + hsh(k + 8) * 36; if (sweep === 0 || dx < bx) R(dx, dy, 2, 1, 'lg'); }
+     for (let k = 0; k < 12; k++) { const dx = 8 + hsh(k + 30) * 104, dy = 110 + hsh(k + 31) * 50; if (paint === 0) R(dx, dy, 1, 1, 'lg'); }
+     // door + light
+     R(100, 106, 18, 64, 'dbrown'); R(102, 108, 14, 62, t > 300 ? 'gold' : 'brown');
+     const cx = t < 1600 ? lerp(112, 96, seg(t, 400, 1500)) : t < 4300 ? bx + 10 : lerp(30, 100, paint);
+     const walking = t > 400 && t < 1500 || (t > 1600 && t < 4200) || (paint > 0 && paint < 1);
+     if (t > 1600 && t < 4300) { R(cx - 12, 150, 1, 20, 'brown'); R(cx - 15, 168, 7, 3, 'gold'); for (let k = 0; k < 4; k++) { const ph = ((t / 500) + k / 4) % 1; IX.globalAlpha = 1 - ph; R(cx - 18 + k * 3 + ph * 6, 166 - ph * 10, 3, 2, 'lg'); IX.globalAlpha = 1; } }
+     person('cook', cx, 170, {step:walking ? stepAt(t, 160) : 0, armL:t > 1600 && t < 4300 ? 'out' : 'down', armR:paint > 0 && paint < 1 ? 'up' : 'down', face:paint >= 1 ? 'joy' : t < 1600 ? 'flat' : 'smile'});
+     if (t < 1600) { sparkle(cx + 7, 152, t); icon('key', cx + 5, 155); }
+     if (paint > 0 && paint < 1) { R(cx + 3, 131, 8, 3, 'orange'); R(cx + 6, 134, 1, 12, 'dbrown'); }
+     if (t < 400) { IX.globalAlpha = 0.6; R(0, 0, IW, IH, 'ink'); IX.globalAlpha = 1; }
+   } else {
+     const u = t - 6600; R(0, 0, IW, 172, 'lg'); for (let k = 0; k < 8; k++) R(hsh(k + 2) * IW, 6 + hsh(k) * 50, 12, 2, 'white');
+     shopFront(8, u, false, seg(u, 300, 1300), false, false); streetGround(172); snow(u, 0, 0, IW, IH, 40);
+     const j = u > 1400 && !RM ? Math.abs(Math.sin((u - 1400) / 170)) * 4 : 0;
+     person('cook', 60, 196, {armL:u > 1300 ? 'up' : 'down', armR:u > 1300 ? 'up' : 'down', face:u > 1300 ? 'joy' : 'smile', jump:j});
+     if (u > 1400) { sparkle(28, 74, u); sparkle(92, 70, u + 250); sparkle(60, 64, u + 500); }
+   }
+ }},
+ {d:8500, f:[60, 150], c:'lg', draw(t) { // 4 hiring
+   R(0, 0, IW, 172, 'lg'); for (let k = 0; k < 8; k++) R(hsh(k + 2) * IW, 6 + hsh(k) * 50, 12, 2, 'white');
+   shopFront(8, t, false, 1, false, false); streetGround(172); snow(t, 0, 0, IW, IH, 30);
+   const mx = lerp(-12, 36, seg(t, 200, 2600)), py = lerp(134, 86, seg(t, 900, 3300));
+   const hi = t > 4600 && t < 5400, joy = t > 4600;
+   person('cook', 60, 196, {armL:hi ? 'up' : 'down', armR:hi ? 'up' : 'down', face:joy ? 'joy' : 'smile', jump:t > 5400 && !RM ? Math.abs(Math.sin((t - 5400) / 170)) * 3 : 0});
+   person('marco', mx, 198, {step:t > 200 && t < 2600 ? stepAt(t, 150) : 0, armR:hi ? 'up' : 'down', face:joy ? 'joy' : 'smile', armT:t});
+   person('priya', py, 198, {step:t > 900 && t < 3300 ? stepAt(t + 70, 150) : 0, armL:hi ? 'up' : 'down', face:joy ? 'joy' : 'smile', armT:t + 500});
+   if (t > 2700 && t < 4500) bubble(mx, 166, 'pizza', seg(t, 2700, 3000)); if (t > 3400 && t < 4500) bubble(py, 166, 'dish', seg(t, 3400, 3700));
+   if (t > 2900 && t < 4500) bubble(60, 164, 'heart', seg(t, 3900, 4200));
+   if (hi) { const f = seg(t, 4600, 5400); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = 4 + f * 14; R(48 + Math.cos(a) * rr, 172 + Math.sin(a) * rr, 2, 2, k % 2 ? 'gold' : 'white'); } R(70 + 0, 172, 1, 1, 'white'); }
+   if (t > 5400) { sparkle(36, 160, t); sparkle(60, 156, t + 200); sparkle(86, 160, t + 400); }
+ }},
+ {d:9000, f:[86, 150], c:'night', draw(t) { // 5 opening night
+   R(0, 0, IW, 172, 'night'); for (let k = 0; k < 14; k++) R(hsh(k) * IW, hsh(k + 1) * 64, 1, 1, (Math.floor(t / 400) + k) % 4 ? 'lg' : 'white');
+   const flick = t < 1000 ? 0 : t < 2600 ? (RM ? seg(t, 1000, 2600) > 0.5 : hsh(Math.floor(t / 110)) > 0.45) : 1;
+   shopFront(8, t, !!flick, 1, t > 3200, true);
+   streetGround(172);
+   if (flick) { IX.globalAlpha = 0.35; IX.fillStyle = PAL.gold; IX.beginPath(); IX.moveTo(18, 172); IX.lineTo(68, 172); IX.lineTo(80, 196); IX.lineTo(10, 196); IX.fill(); if (t > 3200) { IX.beginPath(); IX.moveTo(80, 172); IX.lineTo(102, 172); IX.lineTo(112, 200); IX.lineTo(76, 200); IX.fill(); } IX.globalAlpha = 1; }
+   // lamp post
+   R(4, 92, 2, 80, 'ink'); R(1, 88, 8, 4, 'ink'); IX.globalAlpha = 0.5; R(2, 92, 6, 2, 'gold'); IX.globalAlpha = 1;
+   snow(t, 0, 0, IW, IH, 46);
+   [['g1', 3400], ['g2', 4300], ['g3', 5200]].forEach(([g, t0], i) => { const p = seg(t, t0, t0 + 2600); if (p <= 0 || p >= 1) return; const gx = lerp(-10, 92, p);
+     for (let k = 0; k < 6; k++) { const fx = gx - 6 - k * 9; if (fx > -4) R(fx, 199 + (k % 2), 2, 1, 'lg'); }
+     person(g, gx, 198 - (i % 2), {step:stepAt(t + i * 90, 150), face:'smile', armT:t + i * 700}); });
+   if (t > 6000) { sparkle(30, 82, t); sparkle(84, 86, t + 300); }
+ }},
+ {d:10500, f:[40, 150], c:'ink', draw(t) { // 6 first rush
+   R(0, 0, IW, 170, 'cream'); for (let x = 3; x < IW; x += 8) R(x, 0, 1, 170, '#f3d9b0'); R(0, 166, IW, 4, 'dbrown'); floor(170, 'brown', 'dbrown');
+   windowFrame(8, 30, 32, 40, t, true); lamp(30, 20, t, 1); lamp(96, 20, t, 1);
+   // kitchen pass + stove
+   R(70, 120, 50, 50, 'lg'); R(70, 118, 50, 3, 'gr'); stove(88, 140, t + 3000);
+   person('marco', 82, 170, {armR:'stir', armT:t, face:'smile'});
+   R(66, 134, 6, 36, 'dbrown'); R(64, 132, 10, 3, 'brown');
+   // guest at table
+   const cold = t > 2800 && t < 6400, happy = t > 6400;
+   person('g2', 22, 166, {seated:1, face:cold ? 'frown' : happy ? 'joy' : 'smile', armT:t});
+   table(10, 152, 34);
+   // priya delivering then dish
+   const pp = t < 2600 ? lerp(62, 40, seg(t, 300, 2400)) : lerp(40, 52, seg(t, 2800, 4000));
+   person('priya', pp, 172, {step:(t > 300 && t < 2400) || (t > 2800 && t < 4000) ? stepAt(t, 140) : 0, armL:t < 2600 ? 'out' : 'down', face:t > 6400 ? 'joy' : 'smile', armT:t + 900});
+   if (t < 2600) icon('dish', pp - 18, 151);
+   if (t >= 2600 && t < 6000) { icon('dish', 20, 147); IX.globalAlpha = 0.9; R(22, 146, 4, 1, 'ice'); IX.globalAlpha = 1; }
+   if (cold) bubble(22, 126, 'cold', seg(t, 3000, 3400));
+   // cook sprint with hot plate
+   const sp = seg(t, 4200, 5800), cx = lerp(110, 38, ease(sp));
+   if (t > 3600) { person('cook', cx, 172, {step:sp > 0 && sp < 1 ? stepAt(t, 70) : 0, armL:t < 6000 ? 'out' : 'down', face:t > 6400 ? 'joy' : 'smile', armT:t});
+     if (sp > 0 && sp < 1 && !RM) for (let k = 0; k < 3; k++) R(cx + 8 + k * 3, 152 + k * 5, 5, 1, 'lg');
+     if (t < 6000) { icon('dish', cx - 18, 151); steam(cx - 14, 150, t, 5); } }
+   if (t >= 6000) { icon('dish', 20, 147); steam(24, 146, t, 6); }
+   if (happy) { bubble(22, 126, 'heart', seg(t, 6400, 6700));
+     const fl = seg(t, 7000, 9300); if (fl > 0) { icon('coin', lerp(26, 100, fl), lerp(140, 10, ease(fl))); icon('star', lerp(14, 104, fl), lerp(138, 22, ease(fl))); sparkle(lerp(30, 106, fl), lerp(136, 12, ease(fl)), t); } }
+   // coin & star meters (icon-only)
+   icon('coin', 92, 6); icon('star', 92, 16); const m = seg(t, 9000, 9800); R(100, 7, 16, 4, 'dg'); R(100, 7, Math.round(6 + 10 * m), 4, 'gold'); R(100, 17, 16, 4, 'dg'); R(100, 17, Math.round(5 + 9 * m), 4, 'orange');
+ }},
+ {d:9000, f:[60, 140], c:'ink', draw(t) { // 7 closing
+   R(0, 0, IW, 170, 'cream'); for (let x = 3; x < IW; x += 8) R(x, 0, 1, 170, '#f3d9b0'); R(0, 166, IW, 4, 'dbrown'); floor(170, 'brown', 'dbrown');
+   // big window with moon rising
+   IX.save(); IX.beginPath(); IX.rect(14, 22, 92, 58); IX.clip(); R(14, 22, 92, 58, 'night'); for (let k = 0; k < 12; k++) R(14 + hsh(k + 5) * 92, 22 + hsh(k + 6) * 40, 1, 1, (Math.floor(t / 400) + k) % 4 ? 'lg' : 'white');
+   const my = lerp(84, 34, ease(seg(t, 300, 6500))); R(70, my, 12, 12, 'cream'); R(69, my + 2, 14, 8, 'cream'); R(72, my - 1, 8, 14, 'cream'); R(74, my + 3, 2, 2, 'gold'); R(78, my + 7, 3, 2, 'gold');
+   snow(t, 14, 22, 92, 58, 12, 0.5); R(14, 72, 92, 8, 'white'); IX.restore();
+   R(12, 20, 96, 2, 'dbrown'); R(12, 80, 96, 3, 'dbrown'); R(12, 20, 2, 62, 'dbrown'); R(106, 20, 2, 62, 'dbrown'); R(59, 22, 2, 58, 'dbrown');
+   // till on counter
+   R(90, 132, 30, 38, 'dbrown'); R(90, 130, 30, 3, 'brown'); R(98, 118, 16, 12, 'gr'); R(100, 120, 12, 4, 'lime'); R(98, 128, 16, 2, 'dg');
+   if (t > 4000) { sparkle(106, 112, t); sparkle(112, 118, t + 260); sparkle(100, 108, t + 520); }
+   const sit = (who, x, o) => person(who, x, 168, Object.assign({seated:1, armT:t + x * 50, face:t > 3500 ? 'joy' : 'smile'}, o || {}));
+   sit('priya', 18); sit('cook', 40, {armL:t > 2000 && t < 3500 ? 'up' : 'down'}); sit('marco', 62); sit('dev', 82, {armR:t > 2000 && t < 3500 ? 'up' : 'down'});
+   table(6, 152, 86); icon('dish', 34, 147); icon('dish', 58, 147); steam(38, 146, t, 3);
+   if (t > 3500) { bubble(40, 124, 'heart', seg(t, 3500, 3800)); bubble(72, 126, 'star', seg(t, 3900, 4200)); }
+   // lamp dims
+   IX.globalAlpha = 0.5 * seg(t, 5500, 8800); R(0, 0, IW, IH, 'ink'); IX.globalAlpha = 1;
+ }},
+];
+const IN = {on:false};
+function introSeen() { try { return localStorage.getItem('restoTycoon_intro') === '1'; } catch (e) { return true; } }
+function idraw(i, t) {
+  const sc = SCENES[i]; R(0, 0, IW, IH, sc.c === 'lg' ? 'lg' : 'ink'); sc.draw(t);
+  // transitions: iris (or fade when reduced motion)
+  const TR = 650, inn = clamp(t / TR, 0, 1), out = clamp((sc.d - t) / TR, 0, 1), v = Math.min(inn, out);
+  if (v < 1) { if (RM) { IX.globalAlpha = 1 - v; R(0, 0, IW, IH, 'ink'); IX.globalAlpha = 1; }
+    else { const [cx, cy] = sc.f, rr = ease(v) * 230; for (let y = 0; y < IH; y++) { const dy = y - cy, h = rr * rr - dy * dy; if (h <= 0) R(0, y, IW, 1, 'ink'); else { const dx = Math.sqrt(h); R(0, y, Math.max(0, Math.round(cx - dx)), 1, 'ink'); R(Math.round(cx + dx), y, IW, 1, 'ink'); } } } }
+  // icon-only tap cue (pulsing pixel hand + chevron)
+  if (t > 1800 && t < sc.d - TR && Math.floor(t / 450) % 2 === 0) { const a = ICONS.hand; for (let j = 0; j < a.length; j++) for (let k = 0; k < a[j].length; k++) { const ch = a[j][k]; if (ch !== '.') R(IW - 16 + k, IH - 16 + j, 1, 1, ICM[ch]); } }
+  // progress pips
+  for (let k = 0; k < SCENES.length; k++) R(4 + k * 6, IH - 6, 4, 2, k < i ? 'gold' : k === i ? 'white' : 'gr');
+}
+// chiptune motif per scene (silent if muted / blocked)
+const MOTIF = [[523, 659, 784, 659], [392, 523, 659, 784], [440, 554, 659, 880], [523, 659, 784, 1047], [330, 392, 494, 659], [659, 784, 988, 1175], [784, 659, 523, 392]];
+let IAC = null;
+function ichime(i) { if (MUTE) return; try { if (!IAC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; IAC = new C(); } if (IAC.state === 'suspended') { IAC.resume().catch(() => {}); return; }
+  const n0 = IAC.currentTime; (MOTIF[i] || MOTIF[0]).forEach((f, k) => { const o = IAC.createOscillator(), g = IAC.createGain(); o.type = k % 2 ? 'triangle' : 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, n0 + k * 0.16); g.gain.exponentialRampToValueAtTime(0.035, n0 + k * 0.16 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, n0 + k * 0.16 + 0.22); o.connect(g); g.connect(IAC.destination); o.start(n0 + k * 0.16); o.stop(n0 + k * 0.16 + 0.25); }); } catch (e) {} }
+function playIntro(done) {
+  if (IN.on) return; const el = document.createElement('div'); el.id = 'intro';
+  el.innerHTML = '<canvas id="icv" width="' + IW + '" height="' + IH + '" aria-hidden="true"></canvas><button id="iskip" aria-label="Skip intro">⏭</button>';
+  document.body.appendChild(el); const cv = el.querySelector('canvas'); IX = cv.getContext('2d'); IX.imageSmoothingEnabled = false;
+  const fit = () => { const s = Math.max(1, Math.floor(Math.min(innerWidth / IW, innerHeight / IH))); cv.style.width = IW * s + 'px'; cv.style.height = IH * s + 'px'; IN.scale = s; };
+  fit(); addEventListener('resize', fit);
+  Object.assign(IN, {on:true, i:0, t0:performance.now(), el, done, fit}); ichime(0);
+  const finish = () => { if (!IN.on) return; IN.on = false; cancelAnimationFrame(IN.raf); removeEventListener('resize', fit); try { localStorage.setItem('restoTycoon_intro', '1'); } catch (e) {} el.classList.add('out'); setTimeout(() => el.remove(), RM ? 10 : 350); if (done) done(); };
+  IN.finish = finish;
+  el.querySelector('#iskip').addEventListener('click', e => { e.stopPropagation(); finish(); });
+  el.addEventListener('click', e => { if (e.target.id === 'iskip') return; ichime(IN.i); const t = performance.now() - IN.t0, d = SCENES[IN.i].d; if (t < d - 700) IN.t0 = performance.now() - (d - 700); });
+  const loop = () => { if (!IN.on) return; let t = performance.now() - IN.t0;
+    if (t >= SCENES[IN.i].d) { if (IN.i >= SCENES.length - 1) return finish(); IN.i++; IN.t0 = performance.now(); t = 0; ichime(IN.i); }
+    IX = cv.getContext('2d'); idraw(IN.i, t); IN.raf = requestAnimationFrame(loop); };
+  loop();
+}
+window.RTI = {get state() { return {on:IN.on, i:IN.i, scale:IN.scale}; }, skip:() => IN.finish && IN.finish(), frame(i, t) { const cv = document.createElement('canvas'); cv.width = IW; cv.height = IH; IX = cv.getContext('2d'); idraw(i, t); return cv.toDataURL('image/png'); }, scenes:() => SCENES.map(s => s.d), jump(i) { if (IN.on) { IN.i = i; IN.t0 = performance.now(); } }};
+/* ---- wordless coach marks ---- */
+const CO = {on:false};
+function coachSeen() { try { return localStorage.getItem('restoTycoon_coach') === '1'; } catch (e) { return true; } }
+function handCanvas() { const c = document.createElement('canvas'); c.width = 12; c.height = 12; const x = c.getContext('2d'); const a = ICONS.hand; for (let j = 0; j < a.length; j++) for (let k = 0; k < a[j].length; k++) { const ch = a[j][k]; if (ch !== '.') { x.fillStyle = PAL[ICM[ch]]; x.fillRect(k, j, 1, 1); } } return c; }
+const COACH = [
+  {sel:() => $('#bigbtn'), tap:true},
+  {sel:() => modal.querySelector('.card'), opts:true, tap:true, needModal:true},
+  {sel:() => $('#stats'), sweep:true, auto:4200, noModal:true},
+  {sel:() => $('.tab[data-arg="menu"]'), tap:true, noModal:true, endOnOutside:true},
+  {sel:() => $('#homebtn'), tap:true, noModal:true},
+];
+function startCoach() {
+  if (CO.on || coachSeen()) return;
+  const el = document.createElement('div'); el.id = 'coach'; el.innerHTML = '<div class="hole"><i class="sweep"></i></div><div class="chand"></div><button class="cskip" aria-label="Skip tutorial">⏭</button>';
+  el.querySelector('.chand').appendChild(handCanvas()); document.body.appendChild(el);
+  Object.assign(CO, {on:true, step:0, el, t0:performance.now(), miss:0});
+  el.querySelector('.cskip').addEventListener('click', e => { e.stopPropagation(); endCoach(); });
+  CO.raf = requestAnimationFrame(coachLoop);
+}
+function endCoach() { if (!CO.on) return; CO.on = false; cancelAnimationFrame(CO.raf); CO.el.remove(); try { localStorage.setItem('restoTycoon_coach', '1'); } catch (e) {} }
+function coachNext() { CO.step++; CO.t0 = performance.now(); CO.miss = 0; if (CO.step >= COACH.length) endCoach(); }
+function coachState() { const s = COACH[CO.step]; if (!s) return {wait:true}; const mo = !modal.classList.contains('hidden');
+  if ((s.noModal && mo) || (s.needModal && !(mo && modal.querySelector('.opt')))) return {wait:true}; const t = s.sel(); return t && t.getBoundingClientRect().width ? {s, t} : {wait:true}; }
+function coachLoop() {
+  if (!CO.on) return; const st = coachState(), el = CO.el, hole = el.querySelector('.hole'), hand = el.querySelector('.chand');
+  el.classList.toggle('idle', !!st.wait);
+  if (st.wait) { if (++CO.miss > 60 * 12) coachNext(); }
+  else { CO.miss = 0; const r = st.t.getBoundingClientRect(), pad = 6, now = performance.now() - CO.t0;
+    Object.assign(hole.style, {left:r.left - pad + 'px', top:r.top - pad + 'px', width:r.width + pad * 2 + 'px', height:r.height + pad * 2 + 'px'});
+    hole.classList.toggle('sw', !!st.s.sweep);
+    let hx = r.left + r.width / 2 - 8, hy = r.bottom - 6;
+    if (st.s.opts) { const os = [...st.t.querySelectorAll('.opt')]; if (os.length) { const k = RM ? 0 : Math.floor(now / 1100) % os.length, orr = os[k].getBoundingClientRect(); hx = orr.right - 60; hy = orr.top + orr.height / 2 - 4; } }
+    if (st.s.sweep) { hx = r.right - 64; hy = r.top + r.height / 2 - 10; }
+    const flip = !st.s.opts && !st.s.sweep && hy + 52 > innerHeight; if (flip) hy = r.top - 46;
+    hand.classList.toggle('flip', flip); Object.assign(hand.style, {left:Math.round(clamp(hx, 4, innerWidth - 52)) + 'px', top:Math.round(clamp(hy, 4, innerHeight - 50)) + 'px'});
+    if (st.s.auto && now > st.s.auto) coachNext(); }
+  CO.raf = requestAnimationFrame(coachLoop);
+}
+document.addEventListener('click', e => {
+  if (!CO.on || e.target.closest('#coach') || e.target.closest('#intro')) return; const st = coachState(); if (st.wait) return;
+  if (st.t.contains(e.target)) { if (st.s.tap) setTimeout(coachNext, 60); return; }
+  e.stopPropagation(); e.preventDefault(); if (st.s.endOnOutside) endCoach(); else coachNext();
+}, true);
+
 /* ===== boot ===== */
 const FUV = {infl_post:c => c.comped ? 25 : -25, critic_review:c => c.vip ? 30 : 5, raise_special:() => 70, raise_walk:() => -90, steve_inspect:() => -140, cater_result:() => 100, mag_result:c => c.pr ? 80 : 50, rival_war:() => -70, rival_caught:() => 40};
 function evalOpt(o) { const v = e => { if (!e) return 0; let x = scash(e.c || 0) + scash(e.sc || 0) - (e.g || 0) * 4 + (e.ax ? ((e.ax.integrity || 0) * 30 + (e.ax.community || 0) * 10) : 0) + (e.r || 0) * 450 + (e.m || 0) * 2.2 * Math.max(1, e.who ? 1 : S.staff.length) + (e.h || 0) * 2.5 + (e.q || 0) * 3 + (e.reg || 0) * 45; const m = e.mod || {}; if (m.tips) x += (m.tips - 1) * 40; if (m.guests) x += (m.guests - 1) * 160; if (m.price) x += (m.price - 1) * 60; if (m.cap) x += (m.cap - 1) * 160; if (m.rating) x += m.rating * 120; if (e.fu) x += FUV[e.fu[0]] ? FUV[e.fu[0]](e.fu[3] || {}) : 0; return x; };
@@ -1441,7 +1807,7 @@ window.RT = {get S() { return S; }, DISH, save, render, act:(a, arg) => doAct(a,
 (function boot() {
   const d = load();
   if (d) { S = d; renderedSeq = S.seq; render(); if (S.summary) showSummary(); else if (S.pending) showPending(); else if (S.ending && !S.freePlay) showEnding(); }
-  else showStart();
+  else { showStart(); if (!introSeen()) playIntro(); }
 })();
 </script>
 </body></html>
